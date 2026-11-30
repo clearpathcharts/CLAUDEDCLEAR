@@ -19,7 +19,6 @@ import ChooseYourPath from './ChooseYourPath';
 import CeoHiddenFeatures from './CeoHiddenFeatures';
 import MarketingCampaignDesk from './MarketingCampaignDesk';
 import MarketingDepartment from './marketing/MarketingDepartment';
-import CeoBrentOutreachBento from './ceo/CeoBrentOutreachBento';
 import CeoCommunityOutreachAdmin from './ceo/CeoCommunityOutreachAdmin';
 import { navigateToDesk, TRADER_DESK_STORAGE_KEY } from '../lib/traderDesks';
 
@@ -931,8 +930,6 @@ export default function CeoDashboard() {
       <ChooseYourPath onChoosePath={navigateToDesk} />
 
       <MarketingCampaignDesk getHeaders={founderApiHeaders} />
-
-      <CeoBrentOutreachBento getHeaders={founderApiHeaders} />
 
       <CeoCommunityOutreachAdmin getHeaders={founderApiHeaders} />
 

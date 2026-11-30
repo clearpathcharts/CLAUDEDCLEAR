@@ -10,9 +10,6 @@ export function isPublicIdentityPath(pathname: string): boolean {
     path === '/ceo-statement' ||
     path === '/press' ||
     path === '/press-kit' ||
-    path === '/technology-opportunity' ||
-    path === '/invest' ||
-    path === '/communications' ||
     path === '/community-outreach'
   );
 }

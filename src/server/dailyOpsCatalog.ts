@@ -268,14 +268,6 @@ export const CATALOG: CatalogItem[] = [
     cadence: "daily",
     section: "site",
   },
-  {
-    id: "auto_investor",
-    title: "Today’s researched investor (VC / angel / seed)",
-    why: "One real firm per day with public-source notes — no invented AUM",
-    kind: "auto",
-    cadence: "daily",
-    section: "outreach",
-  },
 
   // —— Human site ——
   {
@@ -439,20 +431,11 @@ export const CATALOG: CatalogItem[] = [
     section: "marketing",
   },
 
-  // —— Outreach: researched investor is auto; one extra human send ——
-  {
-    id: "human_investor_send",
-    title: "Send (or skip) today’s researched investor note — copy from the desk, do not auto-mail",
-    why: "Writes need a human. The desk researches; you send. Nothing auto-emails.",
-    kind: "human",
-    cadence: "daily",
-    survival: true,
-    section: "outreach",
-  },
+  // —— Outreach ——
   {
     id: "human_demo_followup",
     title: "Follow up one demo / trial request (or mark none pending)",
-    why: "Warm inbound beats cold VC on conversion",
+    why: "Warm inbound converts better than cold outreach",
     kind: "human",
     cadence: "rotate",
     weekdays: [1],

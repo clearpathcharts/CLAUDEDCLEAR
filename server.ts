@@ -53,7 +53,6 @@ import {
 } from './src/server/contractorBadges';
 import { ROBOTS_TXT } from './src/server/robotsTxt';
 import { createMarketingDepartmentRouter } from './src/server/marketingDepartmentRoutes';
-import { createBrentOutreachRouter } from './src/server/brentOutreachRoutes';
 import {
   createAdminCommunityOutreachRouter,
   createPublicCommunityOutreachRouter,
@@ -205,8 +204,6 @@ import {
   getLatestDailyOpsReport,
   runDailyOpsSweep,
   completeDailyOpsItem,
-  recordInvestorAction,
-  pinInvestorResearch,
   startDailyOpsScheduler,
 } from './src/server/dailyOpsService';
 import {
@@ -520,7 +517,7 @@ async function startServer() {
   }
 
   // Retired dashboard deep link — canonical membership is /plans (301 for crawlers).
-  // Retired public data-room URLs — downloads removed; do not serve SPA shell (was 200).
+  // Removed pitch, broker, and investor-relations URLs answer 404 (never the SPA shell).
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     const pathLower = req.path.toLowerCase();
@@ -531,16 +528,18 @@ async function startServer() {
       }
     }
     if (
-      pathLower === '/data-room' ||
-      pathLower === '/investor-data-room' ||
-      pathLower.startsWith('/data-room/') ||
-      pathLower.startsWith('/investor-data-room/')
-    ) {
-      return res.redirect(301, '/technology-opportunity');
-    }
-    if (
       pathLower === '/pitch' ||
       pathLower.startsWith('/pitch/') ||
+      pathLower === '/technology-opportunity' ||
+      pathLower.startsWith('/technology-opportunity/') ||
+      pathLower === '/invest' ||
+      pathLower.startsWith('/invest/') ||
+      pathLower === '/communications' ||
+      pathLower.startsWith('/communications/') ||
+      pathLower === '/data-room' ||
+      pathLower.startsWith('/data-room/') ||
+      pathLower === '/investor-data-room' ||
+      pathLower.startsWith('/investor-data-room/') ||
       pathLower === '/brokers' ||
       pathLower.startsWith('/brokers/') ||
       pathLower === '/broker-connect' ||
@@ -903,9 +902,6 @@ async function startServer() {
     requireFounderActionHeader,
     createMarketingDepartmentRouter()
   );
-
-  // Brent CCO communications desk — separate from CEO marketing. Send still needs founder-action header.
-  app.use('/api/communications', requireFounderOrCatalogAdmin, createBrentOutreachRouter());
 
 
   // Clear Path Community Outreach — public snapshot/inquiry + founder-only status admin.
@@ -3128,9 +3124,7 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
 
   app.post('/api/admin/daily-ops/run', requireFounderOrCatalogAdmin, requireFounderActionHeader, async (req, res) => {
     try {
-      const investorId =
-        typeof req.body?.investorId === 'string' ? req.body.investorId.trim() : '';
-      const report = await runDailyOpsSweep(true, investorId || undefined);
+      const report = await runDailyOpsSweep(true);
       res.json(report);
     } catch (e: any) {
       res.status(500).json({
@@ -3155,30 +3149,6 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
         res.status(400).json({
           error: 'DAILY_OPS_COMPLETE_FAILED',
           message: e?.message || 'Could not save checklist item',
-        });
-      }
-    }
-  );
-
-  app.post(
-    '/api/admin/daily-ops/investor/research',
-    requireFounderOrCatalogAdmin,
-    requireFounderActionHeader,
-    async (req, res) => {
-      try {
-        const query = String(req.body?.investorId || req.body?.query || '').trim();
-        if (!query) {
-          return res.status(400).json({
-            error: 'BAD_INVESTOR',
-            message: 'investorId or query required (name or catalog id).',
-          });
-        }
-        const report = await pinInvestorResearch(query);
-        res.json(report);
-      } catch (e: any) {
-        res.status(400).json({
-          error: 'DAILY_OPS_INVESTOR_RESEARCH_FAILED',
-          message: e?.message || 'Could not research that investor',
         });
       }
     }
@@ -3250,33 +3220,6 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
         res.status(400).json({
           error: 'DAILY_PATTERN_REVIEW_PUBLISH_FAILED',
           message: e?.message || 'Could not publish briefing',
-        });
-      }
-    }
-  );
-
-  app.post(
-    '/api/admin/daily-ops/investor',
-    requireFounderOrCatalogAdmin,
-    requireFounderActionHeader,
-    (req, res) => {
-      try {
-        const investorId = String(req.body?.investorId || '');
-        const status = String(req.body?.status || '');
-        if (!investorId || !['contacted', 'skipped', 'followup', 'queued'].includes(status)) {
-          return res.status(400).json({ error: 'BAD_PIPELINE', message: 'investorId and status required.' });
-        }
-        const report = recordInvestorAction({
-          investorId,
-          status: status as 'contacted' | 'skipped' | 'followup' | 'queued',
-          notes: typeof req.body?.notes === 'string' ? req.body.notes : undefined,
-          followUpDate: typeof req.body?.followUpDate === 'string' ? req.body.followUpDate : undefined,
-        });
-        res.json(report);
-      } catch (e: any) {
-        res.status(400).json({
-          error: 'DAILY_OPS_INVESTOR_FAILED',
-          message: e?.message || 'Could not update investor pipeline',
         });
       }
     }

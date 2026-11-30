@@ -1,8 +1,8 @@
 /**
  * Daily Ops — once-per-Pacific-day sweep for the CEO Dashboard.
  *
- * Combines: live site checks, GitHub Actions, vendor pings, leftover-grant
- * scan, and one researched investor. Human items are stored as checkboxes
+ * Combines: live site checks, GitHub Actions, vendor pings, and leftover-grant
+ * scan. Human items are stored as checkboxes
  * and never auto-marked done.
  */
 
@@ -27,17 +27,6 @@ import {
   OPEN_SITE_WORK,
   type CatalogItem,
 } from "./dailyOpsCatalog";
-import {
-  researchInvestorForDate,
-  readPipeline,
-  updatePipeline,
-  getInvestorCatalog,
-  type InvestorResearch,
-  type InvestorSeed,
-  type PipelineRow,
-  type PipelineStatus,
-} from "./investorDesk";
-
 export type AutoCheck = {
   id: string;
   ok: boolean;
@@ -60,10 +49,6 @@ export type DailyOpsReport = {
   auto: AutoCheck[];
   items: CatalogItem[];
   human: Record<string, HumanState>;
-  investor: InvestorResearch | null;
-  /** Live catalog for the pin-by-name picker. Filled on read; not used as research source. */
-  investorCatalog?: Array<Pick<InvestorSeed, "id" | "name" | "kind" | "stage">>;
-  pipeline: PipelineRow[];
   shipped: typeof SHIPPED_AS_OF_2026_08_18;
   openWork: typeof OPEN_SITE_WORK;
   nextDueHint: string;
@@ -108,12 +93,6 @@ function withCatalog(report: DailyOpsReport): DailyOpsReport {
     ...report,
     siteStatus: report.siteStatus || overallOf(auto),
     failingAuto: report.failingAuto || failingAutoNames(auto),
-    investorCatalog: getInvestorCatalog().map((s) => ({
-      id: s.id,
-      name: s.name,
-      kind: s.kind,
-      stage: s.stage,
-    })),
   };
 }
 
@@ -557,10 +536,10 @@ function overallOf(auto: AutoCheck[]): DailyOpsReport["overall"] {
   return "green";
 }
 
-export async function runDailyOpsSweep(force = false, investorId?: string): Promise<DailyOpsReport> {
+export async function runDailyOpsSweep(force = false): Promise<DailyOpsReport> {
   const date = pacificDateKey();
   const existing = loadFromDisk(date);
-  if (!force && !investorId && existing?.auto?.length && existing.investor) {
+  if (!force && existing?.auto?.length) {
     existing.items = itemsForDay();
     latest = withCatalog(existing);
     return latest;
@@ -569,26 +548,6 @@ export async function runDailyOpsSweep(force = false, investorId?: string): Prom
   running = true;
   try {
     const auto = await runAutoChecks();
-    let investor: InvestorResearch | null = existing?.investor || null;
-    try {
-      investor = await researchInvestorForDate(new Date(), investorId);
-    } catch (e: any) {
-      auto.push({
-        id: "auto_investor",
-        ok: false,
-        severity: "warn",
-        detail: e?.message || "Investor research failed",
-      });
-    }
-    if (investor) {
-      auto.push({
-        id: "auto_investor",
-        ok: investor.warnings.length === 0 || Boolean(investor.wikiExtract || investor.siteTitle),
-        severity: investor.sources.length > 1 ? "info" : "warn",
-        detail: `${investor.investor.name} · sources: ${investor.sources.join(", ")}`,
-      });
-    }
-
     const report: DailyOpsReport = {
       date,
       ranAt: new Date().toISOString(),
@@ -597,8 +556,6 @@ export async function runDailyOpsSweep(force = false, investorId?: string): Prom
       auto,
       items: itemsForDay(),
       human: existing?.human || {},
-      investor,
-      pipeline: readPipeline(),
       shipped: SHIPPED_AS_OF_2026_08_18,
       openWork: OPEN_SITE_WORK,
       nextDueHint: "Automatic sweep once per Pacific day (re-runs after midnight LA, or Run now)",
@@ -634,56 +591,6 @@ export function completeDailyOpsItem(
     },
   };
   const next = { ...report, human: nextHuman, items: itemsForDay() };
-  return persist(next);
-}
-
-export function recordInvestorAction(input: {
-  investorId: string;
-  status: PipelineStatus;
-  notes?: string;
-  followUpDate?: string;
-}): DailyOpsReport {
-  updatePipeline(input.investorId, {
-    status: input.status,
-    notes: input.notes,
-    followUpDate: input.followUpDate,
-    lastDate: pacificDateKey(),
-  });
-  const date = pacificDateKey();
-  const report = loadFromDisk(date) || latest;
-  if (!report) throw new Error("No daily ops report yet — run the sweep first.");
-  const next = { ...report, pipeline: readPipeline(), items: itemsForDay() };
-  return persist(next);
-}
-
-/** Replace today's researched investor without re-running site pings. */
-export async function pinInvestorResearch(investorId: string): Promise<DailyOpsReport> {
-  const date = pacificDateKey();
-  const report = loadFromDisk(date) || latest;
-  const investor = await researchInvestorForDate(new Date(), investorId);
-  const auto = (report?.auto || []).filter((c) => c.id !== "auto_investor");
-  auto.push({
-    id: "auto_investor",
-    ok: investor.warnings.length === 0 || Boolean(investor.wikiExtract || investor.siteTitle),
-    severity: investor.sources.length > 1 ? "info" : "warn",
-    detail: `${investor.investor.name} · sources: ${investor.sources.join(", ")}`,
-  });
-  const next: DailyOpsReport = {
-    date,
-    ranAt: new Date().toISOString(),
-    timezone: "America/Los_Angeles",
-    overall: overallOf(auto),
-    auto,
-    items: itemsForDay(),
-    human: report?.human || {},
-    investor,
-    pipeline: readPipeline(),
-    shipped: SHIPPED_AS_OF_2026_08_18,
-    openWork: OPEN_SITE_WORK,
-    nextDueHint: report?.nextDueHint || "Pinned named investor for today — copy the draft, do not auto-mail.",
-    siteStatus: overallOf(auto),
-    failingAuto: failingAutoNames(auto),
-  };
   return persist(next);
 }
 

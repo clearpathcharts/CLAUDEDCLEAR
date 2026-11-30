@@ -141,7 +141,8 @@ for (const route of [
 }
 
 assert.match(serverSrc, /clientSuppliedVendorKey/, 'FRED/FMP proxies must reject client-supplied API keys');
-assert.match(serverSrc, /\/data-room/, 'retired data-room paths must redirect away from SPA shell');
+assert.match(serverSrc, /pathLower === '\/data-room'/, 'retired data-room paths must 404 instead of serving the SPA shell');
+assert.doesNotMatch(serverSrc, /redirect\(301, '\/technology-opportunity'\)/, 'data-room paths must not redirect to a removed investor page');
 
 const apiNotFound = serverSrc.indexOf("app.use('/api', (_req, res) => {");
 assert.ok(apiNotFound > 0 && apiNotFound < serverSrc.indexOf('// 4. Vite / Static Serving'), 'unknown /api paths must 404 before the SPA shell');

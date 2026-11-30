@@ -5,7 +5,7 @@ type EmailPayload = {
   subject: string;
   html: string;
   text: string;
-  /** Optional From override (e.g. Brent CCO outreach). Falls back to SMTP_FROM. */
+  /** Optional From override. Falls back to SMTP_FROM. */
   from?: string;
 };
 

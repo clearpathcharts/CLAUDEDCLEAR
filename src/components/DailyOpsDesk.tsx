@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Activity,
-  Building2,
   Check,
   ClipboardList,
   HeartPulse,
@@ -30,30 +29,6 @@ type CatalogItem = {
 
 type HumanState = { done: boolean; note?: string; at?: string };
 
-type InvestorResearch = {
-  date: string;
-  investor: {
-    id: string;
-    name: string;
-    kind: string;
-    website: string;
-    linkedin?: string;
-    outreachHint?: string;
-    stage: string;
-    thesis: string;
-    whyClearPath: string;
-    suggestedAngle: string;
-  };
-  wikiExtract?: string;
-  wikiUrl?: string;
-  siteTitle?: string;
-  siteDescription?: string;
-  groqFit?: string;
-  sources: string[];
-  draftNote: string;
-  warnings: string[];
-};
-
 export type DailyOpsReport = {
   date: string;
   ranAt: string;
@@ -61,9 +36,6 @@ export type DailyOpsReport = {
   auto: AutoCheck[];
   items: CatalogItem[];
   human: Record<string, HumanState>;
-  investor: InvestorResearch | null;
-  investorCatalog?: Array<{ id: string; name: string; kind: string; stage: string }>;
-  pipeline: Array<{ investorId: string; status: string; notes?: string }>;
   shipped: Array<{ id: string; title: string; evidence: string }>;
   openWork: Array<{ id: string; title: string; why: string }>;
   nextDueHint: string;
@@ -104,9 +76,7 @@ export default function DailyOpsDesk({
   const [survivalOnly, setSurvivalOnly] = useState(true);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
-  const [investorNotes, setInvestorNotes] = useState("");
   const [showShipped, setShowShipped] = useState(false);
-  const [pinId, setPinId] = useState("baird_augustine");
 
   const load = async () => {
     setLoading(true);
@@ -169,51 +139,6 @@ export default function DailyOpsDesk({
     }
   };
 
-  const markInvestor = async (status: "contacted" | "skipped" | "followup") => {
-    if (!report?.investor) return;
-    try {
-      const headers = await getHeaders();
-      const res = await fetch("/api/admin/daily-ops/investor", {
-        method: "POST",
-        headers,
-        credentials: "include",
-        body: JSON.stringify({
-          investorId: report.investor.investor.id,
-          status,
-          notes: investorNotes,
-        }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.message || body.error || "Pipeline save failed");
-      setReport(body as DailyOpsReport);
-    } catch (e: any) {
-      setError(e?.message || "Could not update investor pipeline");
-    }
-  };
-
-  const pinInvestor = async () => {
-    const query = pinId.trim();
-    if (!query) return;
-    setBusy(true);
-    setError(null);
-    try {
-      const headers = await getHeaders();
-      const res = await fetch("/api/admin/daily-ops/investor/research", {
-        method: "POST",
-        headers,
-        credentials: "include",
-        body: JSON.stringify({ investorId: query }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.message || body.error || "Research failed");
-      setReport(body as DailyOpsReport);
-    } catch (e: any) {
-      setError(e?.message || "Could not research that name");
-    } finally {
-      setBusy(false);
-    }
-  };
-
   useEffect(() => {
     void load();
   }, []);
@@ -248,8 +173,7 @@ export default function DailyOpsDesk({
             </h2>
             <p className="text-white/55 text-sm max-w-2xl">
               Site health is automatic (live HTTP, secrets, Groq, Stripe, GitHub). Your boxes are a
-              separate todo list — they never turn the banner red. Investor research is copy-draft
-              only. Nothing auto-emails. Website service: clear-path-markets-science in europe-west1
+              separate todo list — they never turn the banner red. Nothing auto-emails. Website service: clear-path-markets-science in europe-west1
               (Belgium). Do not Edit & deploy clearpath-voice-os unless you mean Ava.
             </p>
           </div>
@@ -389,194 +313,13 @@ export default function DailyOpsDesk({
       )}
 
       {report && (
-        <div className="bg-[#1a1a2e] p-6 rounded-lg border-2 border-[#FF00FF]/25">
-          <h3 className="text-[#FF00FF] font-black uppercase tracking-widest text-sm mb-1 flex items-center gap-2">
-            <Building2 size={16} />
-            Today’s investor — {report.investor?.investor.name || "none yet"}
-          </h3>
-          <p className="text-white/50 text-xs font-mono mb-3">
-            {report.investor
-              ? `${report.investor.investor.kind} · ${report.investor.investor.stage} · sources: ${report.investor.sources.join(", ")}`
-              : "Pin a name from the catalog, or run today’s sweep."}
-            {report.investorCatalog?.length ? (
-              <>
-                {" "}
-                · roster {report.investorCatalog.length} (VC{" "}
-                {report.investorCatalog.filter((s) => s.kind === "vc").length} · seed{" "}
-                {report.investorCatalog.filter((s) => s.kind === "seed").length} · angel{" "}
-                {report.investorCatalog.filter((s) => s.kind === "angel").length} · IB{" "}
-                {report.investorCatalog.filter((s) => s.kind === "ib").length})
-              </>
-            ) : null}
-          </p>
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <select
-              value={pinId}
-              onChange={(e) => setPinId(e.target.value)}
-              className="flex-1 min-w-[220px] bg-black/50 border border-white/15 rounded-md px-3 py-2 text-xs text-white"
-            >
-              {(report.investorCatalog || []).map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} ({s.kind})
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() => void pinInvestor()}
-              disabled={busy || !pinId}
-              className="px-3 py-2 rounded-md border border-[#FF00FF]/40 text-[#FF00FF] text-xs font-bold uppercase disabled:opacity-50"
-            >
-              Research this name
-            </button>
-          </div>
-          {report.investor ? (
-          <div className="space-y-6">
-            <div>
-              <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block mb-1">
-                Outbound letter — this is the send
-              </span>
-              <p className="text-white/40 text-xs mb-2">
-                {report.investor.draftNote.trim().split(/\s+/).filter(Boolean).length} words · copy,
-                then send yourself. Not auto-sent.
-              </p>
-              <textarea
-                readOnly
-                value={report.investor.draftNote}
-                className="w-full min-h-[36rem] h-[40rem] bg-black/50 border border-white/15 rounded-md p-4 text-sm leading-relaxed text-zinc-100 whitespace-pre-wrap"
-              />
-              <div className="flex flex-wrap gap-2 mt-3">
-                <button
-                  type="button"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(report.investor!.draftNote);
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 2000);
-                    } catch {
-                      setError("Clipboard blocked — copy from the box.");
-                    }
-                  }}
-                  className="px-3 py-2 rounded-md border border-[#00FFFF]/40 text-[#00FFFF] text-xs font-bold uppercase"
-                >
-                  {copied ? "Copied" : "Copy letter"}
-                </button>
-                <input
-                  value={investorNotes}
-                  onChange={(e) => setInvestorNotes(e.target.value)}
-                  placeholder="Your send notes (optional)"
-                  className="flex-1 min-w-[140px] bg-black/40 border border-white/15 rounded-md px-3 py-2 text-xs text-white"
-                />
-                <button
-                  type="button"
-                  onClick={() => void markInvestor("contacted")}
-                  className="px-3 py-2 rounded-md border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase"
-                >
-                  Mark sent
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void markInvestor("skipped")}
-                  className="px-3 py-2 rounded-md border border-white/20 text-white/70 text-xs font-bold uppercase"
-                >
-                  Skip
-                </button>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-3 text-sm text-white/80">
-              <p>
-                <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">Website</span>
-                <a className="text-[#00FFFF] underline" href={report.investor.investor.website} target="_blank" rel="noreferrer">
-                  {report.investor.investor.website}
-                </a>
-              </p>
-              {report.investor.investor.linkedin && (
-                <p>
-                  <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">LinkedIn</span>
-                  <a className="text-[#00FFFF] underline" href={report.investor.investor.linkedin} target="_blank" rel="noreferrer">
-                    {report.investor.investor.linkedin}
-                  </a>
-                </p>
-              )}
-              {report.investor.investor.outreachHint && (
-                <p>
-                  <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">How to reach (do not auto-send)</span>
-                  {report.investor.investor.outreachHint}
-                </p>
-              )}
-              <p>
-                <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">Our seed thesis</span>
-                {report.investor.investor.thesis}
-              </p>
-              <p>
-                <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">Why ClearPath</span>
-                {report.investor.investor.whyClearPath}
-              </p>
-              <p>
-                <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">Suggested angle</span>
-                {report.investor.investor.suggestedAngle}
-              </p>
-              {report.investor.wikiExtract && (
-                <p>
-                  <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">Wikipedia</span>
-                  {report.investor.wikiExtract}
-                  {report.investor.wikiUrl && (
-                    <>
-                      {" "}
-                      <a className="text-[#00FFFF] underline" href={report.investor.wikiUrl} target="_blank" rel="noreferrer">
-                        source
-                      </a>
-                    </>
-                  )}
-                </p>
-              )}
-              {(report.investor.siteTitle || report.investor.siteDescription) && (
-                <p>
-                  <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">Homepage</span>
-                  {report.investor.siteTitle}
-                  {report.investor.siteDescription ? ` — ${report.investor.siteDescription}` : ""}
-                </p>
-              )}
-              {report.investor.groqFit && (
-                <p>
-                  <span className="text-zinc-500 uppercase text-[10px] font-black tracking-widest block">
-                    Groq summary of those sources only
-                  </span>
-                  {report.investor.groqFit}
-                </p>
-              )}
-              {report.investor.warnings.length > 0 && (
-                <p className="text-amber-300 font-mono text-xs">{report.investor.warnings.join(" · ")}</p>
-              )}
-            </div>
-            <div className="space-y-3 text-sm text-white/70">
-              <p className="text-zinc-500 uppercase text-[10px] font-black tracking-widest">
-                Founder notes (not in the letter)
-              </p>
-              <p>
-                Suggested angle and skip rules stay here. The box above is the only copy that
-                should leave the building.
-              </p>
-            </div>
-            </div>
-          </div>
-          ) : (
-            <p className="text-white/45 text-xs">
-              No researched note yet — pick a name and tap Research this name. Nothing auto-emails.
-            </p>
-          )}
-        </div>
-      )}
-
-      {report && (
         <div className="bg-[#1a1a2e] p-6 rounded-lg border border-white/10">
           <h3 className="text-white font-black uppercase tracking-widest text-sm mb-1 flex items-center gap-2">
             <HeartPulse size={16} className="text-[#39FF14]" />
             Human list for today
           </h3>
           <p className="text-white/45 text-xs mb-5">
-            Survival set (default): site walk, money glance, one outreach, one investor note.
+            Survival set (default): site walk, money glance, one outreach.
             The rest is parked behind “Low-energy day”. Unchecked todos never mean the site is down.
           </p>
           {[...grouped.entries()].map(([section, items]) => (

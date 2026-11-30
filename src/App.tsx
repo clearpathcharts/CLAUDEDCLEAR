@@ -14,8 +14,6 @@ import {
 } from './lib/traderDesks';
 import ExternalAboutPage from './components/ExternalAboutPage';
 import TradingReimaginedLanding from './components/TradingReimaginedLanding';
-import TechnologyInvestmentOpportunityPage from './components/investor/TechnologyInvestmentOpportunityPage';
-import BrentMarketingDepartment from './components/investor/BrentMarketingDepartment';
 import CommunityOutreachPage from './components/community/CommunityOutreachPage';
 import PressKitPage from './components/PressKitPage';
 import CompanyPage from './components/CompanyPage';
@@ -176,16 +174,6 @@ function isFundamentalDeskPath(path: string): boolean {
 function isCeoPath(path: string): boolean {
   const p = path.toLowerCase().trim().replace(/\/$/, '') || '/';
   return p === '/ceo' || p === '/ceo-dashboard';
-}
-
-function isTechnologyOpportunityPath(path: string): boolean {
-  const p = path.toLowerCase().trim().replace(/\/$/, '') || '/';
-  return p === '/technology-opportunity' || p === '/invest';
-}
-
-function isCommunicationsPath(path: string): boolean {
-  const p = path.toLowerCase().trim().replace(/\/$/, '') || '/';
-  return p === '/communications';
 }
 
 function isCommunityOutreachPath(path: string): boolean {
@@ -438,10 +426,6 @@ export default function App() {
     content = <PublicMemberProfile />;
   } else if (currentPath === TRADING_REIMAGINED_PATH || currentPath === TRADING_REIMAGINED_SHORT_PATH) {
     content = <TradingReimaginedLanding />;
-  } else if (isTechnologyOpportunityPath(currentPath)) {
-    content = <TechnologyInvestmentOpportunityPage />;
-  } else if (isCommunicationsPath(currentPath)) {
-    content = <BrentMarketingDepartment />;
   } else if (isCommunityOutreachPath(currentPath)) {
     // Public institutional portal — no trading desks, charts, or membership shell.
     content = <CommunityOutreachPage />;
