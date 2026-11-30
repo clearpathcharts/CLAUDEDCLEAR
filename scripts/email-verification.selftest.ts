@@ -87,7 +87,7 @@ async function main() {
   const seeded = await auth.provisionPrivateUser({ email: 'seeded.member@gmail.com', password, displayName: 'Seeded Member', skipIdentityRisk: true });
   assert.equal(seeded.kind, 'ok', 'founder seed / recovery paths are not gated');
 
-  const registerRoute = serverSrc.slice(serverSrc.indexOf("app.post('/api/auth/private/register'"), serverSrc.indexOf("app.use('/api/broker'"));
+  const registerRoute = serverSrc.slice(serverSrc.indexOf("app.post('/api/auth/private/register'"), serverSrc.indexOf("app.use('/api/communities'"));
   assert.doesNotMatch(registerRoute, /grantFreshSession/, 'signup must not grant a session before the email link');
   assert.match(registerRoute, /sendAccountExistsEmail/, 'existing-email signup gets a notice email, not a 409');
   assert.match(registerRoute, /status\(202\)/);

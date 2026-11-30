@@ -1,7 +1,7 @@
 /**
  * Site Doctor — hourly internal sweep (detect + report, not auto-rewrite).
  *
- * TradingView / Alpaca stay reliable because they:
+ * Reliable production platforms stay healthy because they:
  *  1) detect failures continuously
  *  2) page humans / page systems
  *  3) roll back / feature-flag

@@ -11,7 +11,6 @@ import {
 import { useFounderAccess } from '../../hooks/useFounderAccess';
 import { DESK_DISCLAIMER } from '../../content/traderDesksCopy';
 import { BrandMark } from '../brand/BrandMark';
-import BrokerDeskChip from '../broker/BrokerDeskChip';
 import { useDeskAppearance } from './DeskAppearanceContext';
 import DeskScreensMenu from './DeskScreensMenu';
 import { DESK_SCREEN_PANE_LABEL, type DeskScreenPane } from '../../lib/deskMonitorTree';
@@ -86,7 +85,6 @@ export default function TraderDeskChrome({ active, satellitePane = null }: Props
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <BrokerDeskChip />
           <SessionLogoutButton />
           <p className="font-mono text-sm font-bold tabular-nums text-zinc-300">{utcStamp}</p>
           <DeskScreensMenu deskId={active} accent={meta.accent} paper={paper} />

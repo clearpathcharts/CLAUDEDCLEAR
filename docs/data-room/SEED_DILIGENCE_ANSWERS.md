@@ -4,7 +4,6 @@
 **Companion letter:** `NON_BROKER_PLATFORM_LETTER.md`  
 **Live product:** https://clearpathtrader.com  
 **Tech diligence page:** https://clearpathtrader.com/technology-opportunity  
-**Pitch:** https://clearpathtrader.com/pitch  
 **Prepared:** November 15–16, 2026 (America/Los_Angeles)  
 **Prepared for:** Richard Floyd / Clear Path Markets Science Corp. seed data room  
 
@@ -20,7 +19,6 @@ This pack turns the FTFC-style *Seed Stage Data Room Checklist* (universal + ver
 | Product / brand | ClearPath Trader (clearpathtrader.com) |
 | What we sell | Software: market data visualization, analytics, education, API-key integrations |
 | What we are not | Not a broker-dealer, not FINRA member, not an introducing broker, not a custodian, not personalized investment advice |
-| Proposed raise (pitch) | $1.5M seed via SAFE · $15M valuation cap · 20% discount |
 
 ---
 
@@ -49,7 +47,7 @@ This pack turns the FTFC-style *Seed Stage Data Room Checklist* (universal + ver
 | Cap table (fully diluted) | Required | **Need** |
 | Founder vesting agreements | Required | **Need** |
 | IP assignment (founders + early contractors) | Required | **Critical gap** — most commonly missing per FTFC; confirm Clear Path Markets Science Corp. owns all ClearPath Trader software and IP |
-| Prior financing (SAFEs, notes, equity) | Required | Only if any exist; pitch proposes first institutional SAFE structure above |
+| Prior financing (SAFEs, notes, equity) | Required | Only if any exist (private diligence only) |
 | Investor side letters / pro-rata | Required if applicable | N/A unless prior deals |
 | Trademark or patent filings | Recommended | None documented as filed |
 | NDAs with key vendors/partners/employees | Recommended | Assemble if any |
@@ -62,11 +60,11 @@ This pack turns the FTFC-style *Seed Stage Data Room Checklist* (universal + ver
 
 | Document | Priority | ClearPath answer |
 |----------|----------|------------------|
-| Pitch deck (current) | Required | **Have** — live at `/pitch` |
+| Pitch deck (current) | Required | **Private only** — public `/pitch` route removed; share offline in private diligence |
 | Executive summary / one-pager | Required | **Partial** — `/technology-opportunity` covers tech diligence; still worth a short dedicated one-pager PDF |
 | Financial model (24–36 month) | Required | **Need** |
 | Historical P&L | Required | **Need** (include confidential note on ~$8,500 Gold membership accommodation impact if diligence deepens) |
-| Use of funds breakdown | Required | **Have in pitch** — Product & engineering 45% · Growth & community 25% · Data & compliance 20% · Operations 10% |
+| Use of funds breakdown | Required | **Private diligence only** |
 | Unit economics (CAC, LTV, margin, payback) | Required | **Gap** — rebuild recurring-revenue metrics after accommodations |
 | Key metrics dashboard | Required | **Gap** for investor pack (MoM growth, churn, retention, revenue) |
 | Market size (TAM / SAM / SOM) | Recommended | Not yet a formal memo |
@@ -131,7 +129,7 @@ FTFC says fintech carries higher regulatory burden. ClearPath’s answer is **so
 | Money transmitter licenses / banking partners | Required if applicable | **N/A** — we do not transmit customer funds or bank as ClearPath |
 | Regulatory pack (CFPB, SEC, FINRA, state licenses) | Required if applicable | **No FINRA BD membership.** We are not a broker-dealer. Do not invent licenses we do not hold. Put the Non-Broker Platform Letter in Legal instead |
 | Payment processor agreements | Required | **Stripe** — place Stripe agreement in Legal |
-| BSA / AML program | Recommended | N/A for ClearPath as non-custodial software; licensed pass-through brokers handle their own KYC/AML |
+| BSA / AML program | Recommended | N/A for ClearPath as non-custodial analytics and education software |
 | Transaction volume / revenue per transaction | Required if lending/payments core | Membership SaaS revenue — use SaaS metrics, not lending unit economics |
 | Fraud rate / loss rate | Required if applicable | Only if payment fraud history exists; otherwise N/A or thin |
 | Interchange / spread revenue | Required if applicable | **N/A** |
@@ -144,7 +142,7 @@ FTFC says fintech carries higher regulatory burden. ClearPath’s answer is **so
 
 **ClearPath does not have anything to do with FINRA membership as a broker-dealer.**
 
-FINRA appears on the FTFC fintech checklist for companies that *are* broker-dealers or similarly regulated. ClearPath Trader is a **data / analytics / education / API platform**. We do not custody funds, do not execute as a broker, and do not give personalized investment advice. Optional Alpaca (or similar) OAuth is **pass-through** to a licensed broker; that broker does KYC/AML and execution.
+FINRA appears on the FTFC fintech checklist for companies that *are* broker-dealers or similarly regulated. ClearPath Trader is a **data / analytics / education / API platform**. We do not custody funds, do not execute trades, do not route orders, and do not give personalized investment advice.
 
 See also: `NON_BROKER_PLATFORM_LETTER.md` (permanent policy).
 
@@ -178,7 +176,7 @@ Full letter: `NON_BROKER_PLATFORM_LETTER.md` · Live: `/technology-opportunity#n
 1. We are a **data, analytics, education, and API-key platform**.
 2. We are **not** and **will not become** a broker-dealer, FCM, RIA, exchange, bank, MSB, custodian, or signal shop.
 3. We are **not** an introducing broker and will **never** use IB links or broker referral kickbacks.
-4. Optional pass-through to a licensed broker does **not** make ClearPath the broker.
+4. We do **not** connect brokerage accounts, route orders, or execute trades.
 5. We do **not** seek FINRA broker-dealer membership as a product roadmap item.
 
 ---
@@ -193,7 +191,7 @@ Full letter: `NON_BROKER_PLATFORM_LETTER.md` · Live: `/technology-opportunity#n
 6. Share **Required** first; add **Recommended** (SOC 2, patents, full churn) as diligence deepens.
 7. Skip CPG / marketplace / biotech tables entirely.
 
-Honest bottom line: **product and narrative diligence are ahead of corporate and commercial diligence.** Live terminal + `/technology-opportunity` + `/pitch` are real; legal ownership paperwork and recurring-revenue metrics still need to land before the room looks seed-complete.
+Honest bottom line: **product and narrative diligence are ahead of corporate and commercial diligence.** Live terminal + `/technology-opportunity` are real; legal ownership paperwork and recurring-revenue metrics still need to land before the room looks seed-complete.
 
 ---
 

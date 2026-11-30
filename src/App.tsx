@@ -14,9 +14,6 @@ import {
 } from './lib/traderDesks';
 import ExternalAboutPage from './components/ExternalAboutPage';
 import TradingReimaginedLanding from './components/TradingReimaginedLanding';
-import PitchIntroLanding from './components/pitch/PitchIntroLanding';
-import InvestorPitchDeck from './components/pitch/InvestorPitchDeck';
-import { parsePitchPath } from './pitch/pitchDeckData';
 import TechnologyInvestmentOpportunityPage from './components/investor/TechnologyInvestmentOpportunityPage';
 import BrentMarketingDepartment from './components/investor/BrentMarketingDepartment';
 import CommunityOutreachPage from './components/community/CommunityOutreachPage';
@@ -47,7 +44,6 @@ const EncyclopediaOfIndicators = lazy(() => import('./components/EncyclopediaOfI
 const ClearPathEducation = lazy(() => import('./education/ClearPathEducation'));
 const LiteracyOSPage = lazy(() => import('./literacy/LiteracyOSPage'));
 const FundamentalLandingPage = lazy(() => import('./components/desks/FundamentalLandingPage'));
-const UsBrokerNetworkPage = lazy(() => import('./components/broker/UsBrokerNetworkPage'));
 const MembershipPricingPage = lazy(() => import('./components/membership/MembershipPricingPage'));
 const CommunityHub = lazy(() => import('./components/community/CommunityHub'));
 const BoardPortal = lazy(() => import('./components/MeetTheBoard'));
@@ -180,16 +176,6 @@ function isFundamentalDeskPath(path: string): boolean {
 function isCeoPath(path: string): boolean {
   const p = path.toLowerCase().trim().replace(/\/$/, '') || '/';
   return p === '/ceo' || p === '/ceo-dashboard';
-}
-
-function isBrokerNetworkPath(path: string): boolean {
-  const p = path.toLowerCase().trim().replace(/\/$/, '') || '/';
-  return p === '/brokers' || p === '/broker-connect';
-}
-
-function isPitchPath(path: string): boolean {
-  const p = path.toLowerCase().trim().replace(/\/$/, '') || '/';
-  return p === '/pitch' || p.startsWith('/pitch/');
 }
 
 function isTechnologyOpportunityPath(path: string): boolean {
@@ -452,14 +438,6 @@ export default function App() {
     content = <PublicMemberProfile />;
   } else if (currentPath === TRADING_REIMAGINED_PATH || currentPath === TRADING_REIMAGINED_SHORT_PATH) {
     content = <TradingReimaginedLanding />;
-  } else if (isPitchPath(currentPath)) {
-    const pitch = parsePitchPath(currentPath);
-    content =
-      pitch.mode === 'deck' ? (
-        <InvestorPitchDeck slideId={pitch.slideId} />
-      ) : (
-        <PitchIntroLanding />
-      );
   } else if (isTechnologyOpportunityPath(currentPath)) {
     content = <TechnologyInvestmentOpportunityPage />;
   } else if (isCommunicationsPath(currentPath)) {
@@ -467,18 +445,6 @@ export default function App() {
   } else if (isCommunityOutreachPath(currentPath)) {
     // Public institutional portal — no trading desks, charts, or membership shell.
     content = <CommunityOutreachPage />;
-  } else if (isBrokerNetworkPath(currentPath)) {
-    content = (
-      <Suspense
-        fallback={
-          <div className="min-h-screen bg-[#050d1c] flex items-center justify-center text-cyan-200 font-mono text-xs uppercase tracking-widest">
-            Opening broker network…
-          </div>
-        }
-      >
-        <UsBrokerNetworkPage />
-      </Suspense>
-    );
   } else if (isCommunitiesPath(currentPath)) {
     content = (
       <div className="min-h-screen w-full bg-[#050505] text-white">

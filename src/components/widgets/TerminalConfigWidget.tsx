@@ -233,7 +233,7 @@ export default function TerminalConfigWidget() {
             <span>Session Market Telemetry:</span>
             <span className="text-emerald-400 font-mono text-[8.5px] flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Broker Sync
+              Feed Sync
             </span>
           </div>
 

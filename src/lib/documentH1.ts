@@ -2,7 +2,7 @@
  * One crawlable <h1> per document.
  *
  * index.html ships a static #seo-document-h1 outside #root so non-JS crawlers always
- * see a heading. SPA subpages (/about, /plans, /brokers, ...) render their own <h1>
+ * see a heading. SPA subpages (/about, /plans, ...) render their own <h1>
  * inside #root, which made two <h1>s once React mounted. This guard demotes the static
  * heading to a <p> while the app owns an <h1>, and restores it when the app has none
  * (home, desks, dashboards), so the live DOM always has exactly one.

@@ -433,11 +433,7 @@ export default function AdditionalTermsOfService({ onBack, profile }: Additional
               </p>
 
               <p className="border-l-2 border-[#00D9FF] pl-3 italic text-zinc-300">
-                ClearPathTrader.com may display, advertise, integrate with, or link to third-party financial platforms, brokers, exchanges, trading tools, or financial service providers. Such references do not constitute endorsements, recommendations, guarantees, solicitations, investment advice, or partnerships creating agency relationships.
-              </p>
-
-              <p className="border-l-2 border-[#FF00C8] pl-3 text-zinc-300">
-                <strong className="text-white">Pass-through broker connect (optional):</strong> ClearPathTrader.com is not a broker-dealer and will never become one. Licensed broker pass-throughs may be shown as available. No brokerage account is connected, and the platform does not send orders or store broker authorization. The platform remains analytics and education only.
+                ClearPathTrader.com may display, advertise, integrate with, or link to third-party financial platforms, exchanges, market-data tools, or financial information providers. Such references do not constitute endorsements, recommendations, guarantees, solicitations, investment advice, or partnerships creating agency relationships.
               </p>
 
               <h4 className="text-[#00D9FF] text-[10px] font-black uppercase tracking-widest pt-2">User Responsibility</h4>

@@ -1,5 +1,5 @@
 /**
- * Identity + plans + brokers pages must ship SSR metadata and bot HTML.
+ * Identity + plans pages must ship SSR metadata and bot HTML.
  * Run: npm run test:identity-pages-seo
  */
 import assert from 'node:assert/strict';
@@ -18,7 +18,6 @@ const paths = [
   '/ceo-statement',
   '/press',
   '/plans',
-  '/brokers',
 ] as const;
 
 for (const p of paths) {
@@ -62,7 +61,8 @@ assert.match(statementMeta, /datePublished": "2026-09-13"/);
 const server = fs.readFileSync(path.join(process.cwd(), 'server.ts'), 'utf8');
 const siteRegistry = fs.readFileSync(path.join(process.cwd(), 'src/server/siteRegistry.ts'), 'utf8');
 assert.match(siteRegistry, /\['\/plans'/);
-assert.match(siteRegistry, /\['\/brokers'/);
+assert.doesNotMatch(siteRegistry, /\['\/brokers'/);
+assert.equal(renderStaticIdentityPageForBots('/brokers'), null, '/brokers bot page must be removed');
 assert.match(siteRegistry, /\['\/ceo-statement'/);
 assert.match(server, /redirect\(301, `\/plans/);
 

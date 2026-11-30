@@ -32,17 +32,7 @@ export const NON_BROKER_LETTER = {
     'An introducing broker (IB), finder for brokerages, or recipient of broker referral / IB kickbacks',
   ],
   finraNote:
-    'Because ClearPath is not a broker-dealer and does not hold customer securities accounts, ClearPath is not a FINRA member firm and does not maintain a FINRA broker-dealer compliance pack. Optional pass-through connectivity does not change that identity.',
-  passThrough: {
-    title: 'Optional pass-through broker connect',
-    body: 'Users may optionally OAuth-link an account they already hold at a licensed third-party broker (for example Alpaca). The licensed broker performs KYC/AML, holds funds, and executes orders. ClearPath may transmit instructions the user explicitly submits. Without a connected broker, ClearPath remains analytics and education only.',
-    notList: [
-      'ClearPath acting as the broker',
-      'ClearPath introducing the user to a broker for compensation',
-      'ClearPath operating IB links, affiliate broker signup funnels, or residual payouts for opening brokerage accounts',
-      'ClearPath custodying money or guaranteeing fills',
-    ],
-  },
+    'Because ClearPath is not a broker-dealer and does not hold customer securities accounts, ClearPath is not a FINRA member firm and does not maintain a FINRA broker-dealer compliance pack.',
   permanence: [
     'We sell and operate a platform of data, analytics, education, and API integrations',
     'We do not sell brokerage, custody, or personalized investment advice',

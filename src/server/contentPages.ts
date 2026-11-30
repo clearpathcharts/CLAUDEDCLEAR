@@ -65,7 +65,6 @@ import {
   ORG_PRODUCT_HISTORY_YEARS,
 } from '../content/organizationPublic';
 import { MEMBERSHIP_PLANS } from '../content/membershipPricing';
-import { NEVER_BROKER_DEALER } from '../lib/passThroughBrokerModel';
 import {
   CEO_COMMITMENT_DETAILS,
   CEO_COMMITMENT_INTRO,
@@ -1819,14 +1818,6 @@ function renderIdentityPlansBody(): string {
 <p><a href="/?live=1">Open the terminal</a> to compare features when signed in.</p>`;
 }
 
-function renderIdentityBrokersBody(): string {
-  return `${breadcrumbHtml([{ name: 'Home', url: '/' }, { name: 'Brokers' }])}
-<h1>US broker connections</h1>
-<p class="lead">Connect an existing United States brokerage account through broker-authorized pass-through integrations.</p>
-<p>${escapeHtml(NEVER_BROKER_DEALER)}</p>
-<p><a href="/plans">Plans</a> · <a href="/desk">Trader desks</a></p>`;
-}
-
 function renderCommunityOutreachBody(): string {
   return `${breadcrumbHtml([{ name: 'Home', url: '/' }, { name: 'Community Outreach' }])}
 <h1>Clear Path Community Outreach</h1>
@@ -1845,7 +1836,6 @@ const IDENTITY_BOT_PATHS: Record<string, () => string> = {
   '/press': renderIdentityPressBody,
   '/press-kit': renderIdentityPressBody,
   '/plans': renderIdentityPlansBody,
-  '/brokers': renderIdentityBrokersBody,
   '/community-outreach': renderCommunityOutreachBody,
 };
 

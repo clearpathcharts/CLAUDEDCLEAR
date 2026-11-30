@@ -69,9 +69,6 @@ export default function TechnologyInvestmentOpportunityPage() {
             <a href={PRODUCT_URL} className="hover:text-white">
               Live site
             </a>
-            <a href="/pitch" className="hover:text-white">
-              Pitch slides
-            </a>
             <a href="/press-kit" className="hover:text-white">
               Press kit
             </a>
@@ -517,15 +514,6 @@ export default function TechnologyInvestmentOpportunityPage() {
             </ul>
             <p>{NON_BROKER_LETTER.finraNote}</p>
 
-            <h3 className="text-white font-bold pt-2">{NON_BROKER_LETTER.passThrough.title}</h3>
-            <p>{NON_BROKER_LETTER.passThrough.body}</p>
-            <p className="text-white font-medium">Pass-through is not:</p>
-            <ul className="list-disc pl-5 space-y-1.5">
-              {NON_BROKER_LETTER.passThrough.notList.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-
             <h3 className="text-white font-bold pt-2">Permanence</h3>
             <ul className="list-disc pl-5 space-y-1.5">
               {NON_BROKER_LETTER.permanence.map((item) => (
@@ -580,12 +568,6 @@ export default function TechnologyInvestmentOpportunityPage() {
                 className="inline-flex px-5 py-2.5 text-xs font-black uppercase tracking-widest bg-[#00E5FF] text-black"
               >
                 Open the live product
-              </a>
-              <a
-                href="/pitch"
-                className="inline-flex px-5 py-2.5 text-xs font-black uppercase tracking-widest border border-white/20"
-              >
-                Open pitch slides
               </a>
             </div>
           </Section>
