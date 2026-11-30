@@ -59,9 +59,9 @@ export default function TermsAndConditions({ onBack, isBackend = false }: TermsP
   const sections = [
     {
       id: 'finra',
-      title: 'FINRA Compliance',
+      title: 'Non-Broker Software Posture',
       icon: Building,
-      description: 'Compliance with the Financial Industry Regulatory Authority (FINRA) rules governing brokers and dealers, ensuring market integrity and investor protection.'
+      description: 'ClearPath Trader is an independent charting, analytics, and educational software platform — not a FINRA member, broker-dealer, or investment adviser.'
     },
     {
       id: 'sec',

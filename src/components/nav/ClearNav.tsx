@@ -5,7 +5,6 @@ import {
   Crown,
   BookOpen,
   Home,
-  Landmark,
   LogOut,
   MessageSquare,
   Newspaper,
@@ -50,13 +49,6 @@ const PAGE_LINKS: {
   /** Explain Mode play badge + CEO slot `nav.*` (see videoSlots.ts). */
   explainContentId?: string;
 }[] = [
-  {
-    href: "/brokers",
-    icon: Landmark,
-    label: "BROKERS",
-    classes: "text-[#00E5FF] border border-[#00E5FF]/60 hover:bg-[#00E5FF]/20",
-    testId: "nav-brokers-link",
-  },
   {
     href: "/plans",
     icon: Crown,

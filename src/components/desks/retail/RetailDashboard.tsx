@@ -47,7 +47,6 @@ import {
   type RetailWatchlist,
 } from './retailStore';
 import type { Candle } from '../../../types/indicators';
-import PassThroughTradePanel from '../../broker/PassThroughTradePanel';
 import { TimeframeMenu } from '../../charts/TimeframeMenu';
 import { ALL_CHART_TIMEFRAMES } from '../../../constants/chartTimeframes';
 const CHART_TYPES: { id: PriceSeriesType; label: string }[] = [
@@ -856,7 +855,6 @@ export default function RetailDashboard() {
               </DeskChartFill>
             ))}
           </div>
-          {layout === 1 ? <PassThroughTradePanel symbol={symbol} /> : null}
           <p
             className="shrink-0 border-t border-[#ff4500]/80 bg-black px-3 py-2 text-sm font-black uppercase tracking-wider text-[#ff6a00]"
             style={{ textShadow: '0 0 10px rgba(255, 69, 0, 0.95), 0 0 18px rgba(255, 140, 0, 0.55)' }}

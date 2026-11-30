@@ -47,22 +47,7 @@ Clear Path Markets Science Corp. and ClearPath Trader are **not**, and **will no
 6. A signal service whose product identity is “buy / sell / hold” directives;
 7. An **introducing broker (IB)**, finder for brokerages, or recipient of broker referral / IB kickbacks or soft-dollar arrangements tied to routing customers into brokerage accounts.
 
-**FINRA:** Because ClearPath is not a broker-dealer and does not hold customer securities accounts, ClearPath is not a FINRA member firm and does not maintain a FINRA broker-dealer compliance pack. Optional pass-through connectivity (below) does not change that identity.
-
-## Optional pass-through broker connect (and what it is not)
-
-Users may optionally OAuth-link an account they already hold at a **licensed third-party broker** (for example Alpaca). In that configuration:
-
-- The **licensed broker** performs KYC/AML, holds funds, and executes orders;
-- ClearPath may transmit instructions the user explicitly submits to that broker (pass-through);
-- Without a connected broker, ClearPath remains analytics and education only.
-
-Pass-through is **not**:
-
-- ClearPath acting as the broker;
-- ClearPath introducing the user to a broker for compensation;
-- ClearPath operating IB links, affiliate broker signup funnels, or residual payouts for opening brokerage accounts;
-- ClearPath custodying money or guaranteeing fills.
+**FINRA:** Because ClearPath is not a broker-dealer and does not hold customer securities accounts, ClearPath is not a FINRA member firm and does not maintain a FINRA broker-dealer compliance pack.
 
 This company will **never** adopt introducing-broker economics, broker referral commissions, or IB deep links as part of the business model.
 
@@ -75,16 +60,13 @@ This posture is intentional and permanent for Clear Path Markets Science Corp. a
 - We do **not** seek FINRA broker-dealer membership as a product roadmap item;
 - We do **not** plan IB, introducing-broker, or broker-kickback revenue.
 
-Any future optional connectivity to additional licensed brokers will remain pass-through only and will not convert ClearPath into a broker or an IB.
-
 ## Consistency with public materials
 
 This letter is consistent with:
 
 - Product identity and “not a brokerage” disclosures on clearpathtrader.com;
-- Terms of Service / additional terms (software and technology platform; pass-through disclaimer);
-- Investor technology page (`/technology-opportunity` and `/invest`);
-- Pitch materials (`/pitch`).
+- Terms of Service / additional terms (software and technology platform);
+- Investor technology page (`/technology-opportunity` and `/invest`).
 
 If any marketing draft ever conflicts with this letter, **this letter and the live legal terms control** until counsel revises them in writing.
 

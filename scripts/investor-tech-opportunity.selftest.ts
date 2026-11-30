@@ -155,7 +155,7 @@ assert.match(
   'Firestore send-log must orderBy sentAt desc so newest rows are not dropped by limit',
 );
 
-// Pitch deck must not advertise the removed affiliate program.
-assert.doesNotMatch(read('src/pitch/pitchDeckData.ts'), /Affiliate network with cookie attribution/);
+// Public pitch deck is permanently removed.
+assert.equal(fs.existsSync(path.join(root, 'src/pitch/pitchDeckData.ts')), false);
 
 console.log('investor-tech-opportunity.selftest: ok');

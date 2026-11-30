@@ -656,9 +656,7 @@ These are licensed broker or prop interfaces — charts serve order entry, optio
 
 ### How ClearPath Trader fits (honestly)
 
-ClearPath Trader is a **chart-first analytics and education site**, not a brokerage. It emphasizes calmer default layouts — including free [neurodivergent desks](/desk/neurodivergent) — built-in [education](/education), and optional [automatic pattern overlay](/guides/automatic-chart-pattern-recognition) on paid tiers. It does **not** replace Pine Script communities, MetaTrader expert advisors, institutional TT stacks, or Bloomberg-grade macro data. Where a vendor feed is missing, fields stay **DATA UNAVAILABLE** instead of being guessed.
-
-Pass-through broker OAuth (Alpaca-first) is designed for the same model chart platforms use with licensed brokers: you maintain the brokerage account; ClearPath remains the interface. The Platform Scope page (site footer) explains the compliance framing.
+ClearPath Trader is a **chart-first analytics and education site**, not a brokerage. It emphasizes calmer default layouts — including free [neurodivergent desks](/desk/neurodivergent) — built-in [education](/education), and optional [automatic pattern overlay](/guides/automatic-chart-pattern-recognition) on paid tiers. It does **not** replace Pine Script communities, MetaTrader expert advisors, institutional TT stacks, or Bloomberg-grade macro data. Where a vendor feed is missing, fields stay **DATA UNAVAILABLE** instead of being guessed. The Platform Scope page (site footer) explains the compliance framing.
 
 ### Tracking competitors in Metricool (founder ops)
 

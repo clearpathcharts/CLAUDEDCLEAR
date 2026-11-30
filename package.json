@@ -28,7 +28,6 @@
     "test:trader-desks": "tsx scripts/trader-desks.selftest.ts",
     "test:neuro-render-loop": "tsx scripts/neuro-desk-render-loop.selftest.ts",
     "test:scale-resilience": "tsx scripts/scale-resilience.selftest.ts",
-    "test:broker-oauth": "tsx scripts/broker-oauth.selftest.ts",
     "test:desk-seo": "tsx scripts/desk-seo.selftest.ts",
     "test:desk-monitor-tree": "tsx scripts/desk-monitor-tree.selftest.ts",
     "test:desk-color-chart": "tsx scripts/desk-color-chart.selftest.ts",

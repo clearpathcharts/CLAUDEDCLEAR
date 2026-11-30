@@ -127,7 +127,6 @@ import { appendFrontendError } from './src/server/frontendErrorLog';
 const SEMANTIC_LINK_MAX_CHARS = 5000;
 const INDICATOR_MAX_CANDLES = 5000;
 const INDICATOR_MAX_SETTING = 1000;
-import { createBrokerRouter } from './src/server/broker/brokerRoutes';
 import { createCommunityRouter } from './src/server/communityRoutes';
 import { createCeoVideoRouter } from './src/server/ceoVideoRoutes';
 import { createPublicVideoSlotRouter } from './src/server/videoSlotRoutes';
@@ -137,7 +136,6 @@ import {
   createPublicMarketingRouter,
 } from './src/server/marketingFunnelRoutes';
 import { MARKETING_ATTRIBUTION_COOKIE, recordMarketingSignup } from './src/server/marketingFunnelService';
-import { hydrateBrokerConnectionsFromFirestore } from './src/server/broker/brokerConnectionStore';
 import {
   createMembershipCheckoutSession,
   createMembershipPortalSession,
@@ -540,6 +538,23 @@ async function startServer() {
     ) {
       return res.redirect(301, '/technology-opportunity');
     }
+    if (
+      pathLower === '/pitch' ||
+      pathLower.startsWith('/pitch/') ||
+      pathLower === '/brokers' ||
+      pathLower.startsWith('/brokers/') ||
+      pathLower === '/broker-connect' ||
+      pathLower.startsWith('/broker-connect/')
+    ) {
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      return res
+        .status(404)
+        .type('text/html; charset=utf-8')
+        .send(
+          '<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>404 — Not Found | ClearPath Trader</title><meta name="robots" content="noindex,nofollow" /></head><body style="background:#050505;color:#e4e4e7;font-family:system-ui,sans-serif;padding:48px 24px;max-width:640px;margin:0 auto"><h1>404 — Page Not Found</h1><p>This page has been permanently removed from ClearPath Trader.</p><p><a href="/" style="color:#00e5ff">Return to ClearPath Trader</a></p></body></html>'
+        );
+    }
     return next();
   });
 
@@ -868,7 +883,6 @@ async function startServer() {
     }
   });
 
-  app.use('/api/broker', createBrokerRouter());
   app.use('/api/communities', createCommunityRouter());
   app.use('/go', createMarketingConnectorRouter());
   app.use('/api/marketing', createPublicMarketingRouter());
@@ -4341,7 +4355,6 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
     '/press',
     '/press-kit',
     '/plans',
-    '/brokers',
     '/if-trading-and-chatgpt-had-a-baby',
     '/trading-ai',
     '/macro',
@@ -4716,12 +4729,6 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
         console.log(`[STARTUP] Chart pulse subscriptions hydrated from Firestore → count=${pulse}`);
       } catch (e: any) {
         console.warn('[STARTUP] Chart pulse hydrate skipped:', e?.message || e);
-      }
-      try {
-        const brokers = await hydrateBrokerConnectionsFromFirestore();
-        console.log(`[STARTUP] Broker OAuth connections hydrated from Firestore → count=${brokers}`);
-      } catch (e: any) {
-        console.warn('[STARTUP] Broker connections hydrate skipped:', e?.message || e);
       }
       try {
         const seeded = await seedIndependentContractorBadges();

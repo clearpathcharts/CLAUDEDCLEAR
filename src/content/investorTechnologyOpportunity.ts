@@ -54,7 +54,6 @@ export const TECH_OPP_POSITIONING = {
     'Neuro-adaptive interface development',
     'A free Financial Education Center',
     'An integrated Encyclopedia of Finance',
-    'Optional third-party broker connectivity',
   ],
   notAbout: [
     'Trading signals as a product identity',
@@ -96,7 +95,7 @@ export const TECH_OPP_VALUE_LAYERS = [
     id: 'supporting-ecosystem',
     title: 'The Analytical Environment',
     role: 'Delivery + supporting systems',
-    body: 'Charting infrastructure, Gold Bar, CPT Buddy, education, encyclopedia, and optional broker connectivity support the experience. They matter — but the central intellectual proposition is the methodology made measurable inside the environment.',
+    body: 'Charting infrastructure, Gold Bar, CPT Buddy, education, and the encyclopedia support the experience. They matter — but the central intellectual proposition is the methodology made measurable inside the environment.',
   },
 ];
 
@@ -188,10 +187,6 @@ export const TECH_OPP_PLATFORM = [
   {
     title: 'Charting & analytical infrastructure',
     body: 'Interactive charts, lightweight candle rendering, pattern scanner panels, forming-pattern watch, HUD, drawings, Fibonacci, timeframe and zoom controls, preferences, dismissal controls, and replay/timeframe tests. The chart is where analytical systems interact — not only a display surface.',
-  },
-  {
-    title: 'Broker connectivity',
-    body: 'Optional Alpaca OAuth modules exist. Business model: ClearPath does not custody customer funds, does not operate as a brokerage, users connect a chosen licensed broker, and broker referral / introducing-broker kickbacks are not part of the model. Exact order-transmission permissions should be documented carefully before absolute public claims.',
   },
 ];
 
@@ -299,7 +294,6 @@ export const TECH_OPP_VALUATION = {
     'Encyclopedia of Finance',
     'Market-data integration architecture',
     'Charting infrastructure',
-    'Optional broker connectivity',
     'Membership / subscription infrastructure',
     'Application and backend architecture',
   ],
@@ -391,7 +385,7 @@ export const TECH_OPP_SWOT = {
     'Platform complexity across many subsystems',
     'Commercial traction must be re-established after complimentary Gold accommodations',
     'Third-party dependencies (data, cloud, AI, payments)',
-    'Regulatory complexity around education, commentary, and optional broker connectivity',
+    'Regulatory complexity around financial education and market commentary',
   ],
   opportunities: [
     'Recognize pattern scanner and Gold Bar as named analytical products',
@@ -466,7 +460,6 @@ export const TECH_OPP_VERIFICATION: Array<{ area: string; needed: string }> = [
   { area: 'CPT Buddy', needed: 'Actual output restrictions across every visible pathway' },
   { area: 'Neuro-adaptive system', needed: 'Implemented modes and behavioral differences' },
   { area: 'Market data', needed: 'Provider mappings and instrument integrity' },
-  { area: 'Broker', needed: 'Exact permissions and order-transmission behavior' },
   { area: 'Security', needed: 'Authentication, authorization, encryption, and deployment' },
   { area: 'Tests', needed: 'Which tests pass in the current clean environment' },
 ];

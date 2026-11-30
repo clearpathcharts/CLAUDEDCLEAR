@@ -323,7 +323,7 @@ for (const rel of srcFiles) {
     assert.match(text, /min-h-\[70vh\]/);
     assert.match(text, /Information & analytics only/);
     assert.match(text, /DATA UNAVAILABLE/);
-    assert.match(text, /PassThroughTradePanel/);
+    assert.doesNotMatch(text, /PassThroughTradePanel/);
     assert.match(text, /useDedicatedPatternPanel=\{i === 0 && !scanHeld\}/);
     assert.match(text, /hidePatternOverlays=\{i !== 0\}/);
     assert.doesNotMatch(text, /You should buy|You should sell|Place order|broker routing/i);
@@ -358,8 +358,8 @@ for (const rel of srcFiles) {
     assert.match(text, /CeoAlwaysOnMonitor/);
     assert.match(text, /useFounderAccess/);
     assert.match(text, /\/ceo/);
-    // Standalone pages must be reachable from the founder console.
-    assert.match(text, /data-ceo-brokers-link/);
+    // Standalone pages must be reachable from the founder console (removed /brokers must not be linked).
+    assert.doesNotMatch(text, /data-ceo-brokers-link/);
     assert.match(text, /data-ceo-plans-link/);
     assert.match(text, /data-ceo-kick-sessions/);
     assert.match(text, /data-ceo-kick-bar/);
@@ -446,7 +446,7 @@ for (const rel of srcFiles) {
     assert.match(text, /clearpath-set-profile/);
   }
   if (rel === 'src/components/desks/TraderDeskChrome.tsx') {
-    assert.match(text, /BrokerDeskChip/);
+    assert.doesNotMatch(text, /BrokerDeskChip/);
     assert.match(text, /replace\(' Traders', ''\)\.replace\(' Trader', ''\)/);
     assert.match(text, /White screen/);
     assert.match(text, /togglePaper/);

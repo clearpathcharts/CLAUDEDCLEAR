@@ -529,24 +529,6 @@ export function enrichHtmlWithMetadata(
       description,
       isPartOf: { '@type': 'WebSite', url: baseUrl, name: 'ClearPathTrader' },
     });
-  } else if (pathClean === '/brokers') {
-    title = 'US Broker Connections | ClearPath Trader';
-    description =
-      'Connect an existing United States brokerage account to ClearPath through secure broker-authorized pass-through integrations. ClearPath is not a broker-dealer.';
-    keywords = 'ClearPath Trader brokers, Alpaca OAuth, pass-through broker connection, not a broker-dealer';
-    schemas.push(makeBreadcrumb([
-      { name: 'Home', url: '' },
-      { name: 'Brokers', url: '/brokers' },
-    ]));
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${baseUrl}/brokers#webpage`,
-      url: `${baseUrl}/brokers`,
-      name: title,
-      description,
-      isPartOf: { '@type': 'WebSite', url: baseUrl, name: 'ClearPathTrader' },
-    });
   } else if (pathClean === '/press' || pathClean === '/press-kit') {
     title = 'Press Kit | Richard Floyd, Founder of ClearPath Trader';
     description =

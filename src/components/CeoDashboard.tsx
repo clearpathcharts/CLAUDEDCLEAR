@@ -855,8 +855,6 @@ export default function CeoDashboard() {
         <span className="mx-2 text-zinc-600">·</span>
         Deep link <a href="/ceo" className="text-[#00FFFF] underline-offset-2 hover:underline">/ceo</a>
         <span className="mx-2 text-zinc-600">·</span>
-        Brokers <a href="/brokers" data-ceo-brokers-link className="text-[#00FFFF] underline-offset-2 hover:underline">/brokers</a>
-        <span className="mx-2 text-zinc-600">·</span>
         Plans <a href="/plans" data-ceo-plans-link className="text-[#FFD700] underline-offset-2 hover:underline">/plans</a>
       </p>
 
@@ -1520,7 +1518,7 @@ export default function CeoDashboard() {
                   Site Doctor — Hourly Pulse
                 </h2>
                 <p className="text-white/55 text-sm max-w-2xl">
-                  Detect + report only (no auto code rewrites). Same model TradingView/Alpaca use: continuous checks, human fix, rollback when needed.
+                  Detect + report only (no auto code rewrites): continuous checks, human fix, rollback when needed.
                 </p>
               </div>
               <div className="flex items-center gap-2">

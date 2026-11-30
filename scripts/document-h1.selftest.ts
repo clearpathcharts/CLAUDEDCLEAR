@@ -1,7 +1,7 @@
 /**
  * SPA subpages must end up with exactly one <h1> in the live DOM.
  * index.html ships a static #seo-document-h1 for crawlers; when React renders its own page <h1>
- * (e.g. /about, /plans, /brokers) the guard demotes the static one, and restores it if the app h1 leaves.
+ * (e.g. /about, /plans) the guard demotes the static one, and restores it if the app h1 leaves.
  *
  * Run: npx tsx scripts/document-h1.selftest.ts
  */
@@ -16,7 +16,7 @@ const countH1 = (html: string) => (html.match(/<h1[\s>]/gi) || []).length;
 const indexHtml = fs.readFileSync(path.resolve('index.html'), 'utf8');
 
 assert.equal(countH1(indexHtml), 1, 'index.html must keep exactly one static <h1> for non-JS crawlers');
-for (const route of ['/', '/about', '/plans', '/brokers', '/desk/fundamental', '/privacy']) {
+for (const route of ['/', '/about', '/plans', '/desk/fundamental', '/privacy']) {
   const html = enrichHtmlWithMetadata(indexHtml, route);
   assert.ok(countH1(html) >= 1, `SSR ${route} must keep a crawlable <h1>`);
   assert.equal(countH1(html), 1, `SSR ${route} must not ship more than one <h1> (got ${countH1(html)})`);
@@ -62,10 +62,10 @@ async function main() {
   root.innerHTML = '<section><h1>Plans</h1></section>';
   await tick();
   assert.equal(h1Count(), 1);
-  root.innerHTML = '<section><h1>Brokers</h1></section>';
+  root.innerHTML = '<section><h1>About</h1></section>';
   await tick();
   assert.equal(h1Count(), 1);
-  assert.equal(doc.querySelector('h1')?.textContent, 'Brokers');
+  assert.equal(doc.querySelector('h1')?.textContent, 'About');
 
   stop();
   root.innerHTML = '';

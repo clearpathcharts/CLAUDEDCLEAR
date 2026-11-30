@@ -617,7 +617,7 @@ export default function ClearPathSentinel({ onClose }: { onClose?: () => void })
           </p>
           <div className="flex flex-wrap gap-3 font-mono text-[9px] text-[#FF1493] font-black pt-1">
             <span className="border border-[#FF1493]/35 bg-[#FF1493]/10 px-3 py-1 rounded-full uppercase shadow-[0_0_10px_rgba(255,20,147,0.2)]">
-              ✓ COVERS FINRA CORE BROKER LAWS
+              ✓ EDUCATIONAL ANALYTICS TRANSPARENCY
             </span>
             <span className="border border-[#FF1493]/35 bg-[#FF1493]/10 px-3 py-1 rounded-full uppercase shadow-[0_0_10px_rgba(255,20,147,0.2)]">
               ✓ COMPLIANT SEC FULL DISCLOSURE DIRECT

@@ -210,51 +210,6 @@ export function getBoardAccessCode(): string {
   return first(process.env.BOARD_ACCESS_CODE, process.env.VITE_BOARD_ACCESS_CODE);
 }
 
-/** Pass-through broker OAuth (Alpaca-first) — server only. */
-export function getAlpacaClientId(): string {
-  return first(process.env.ALPACA_CLIENT_ID);
-}
-
-export function getAlpacaClientSecret(): string {
-  return first(process.env.ALPACA_CLIENT_SECRET);
-}
-
-export function getBrokerTokenEncryptionKey(): string {
-  return first(process.env.BROKER_TOKEN_ENCRYPTION_KEY);
-}
-
-export function isAlpacaPaperMode(): boolean {
-  const raw = String(process.env.ALPACA_PAPER ?? '1').trim().toLowerCase();
-  return raw !== '0' && raw !== 'false' && raw !== 'live';
-}
-
-export function getAlpacaOAuthScope(): string {
-  return (
-    first(process.env.ALPACA_OAUTH_SCOPE) ||
-    'account:read trading:read trading:write'
-  );
-}
-
-export function getAlpacaApiBase(environment: 'paper' | 'live'): string {
-  if (environment === 'paper') {
-    return (process.env.ALPACA_PAPER_API_BASE || 'https://paper-api.alpaca.markets').replace(/\/$/, '');
-  }
-  return (process.env.ALPACA_LIVE_API_BASE || 'https://api.alpaca.markets').replace(/\/$/, '');
-}
-
-export function isAlpacaOAuthConfigured(): boolean {
-  return Boolean(getAlpacaClientId() && getAlpacaClientSecret());
-}
-
-/**
- * Legal hold. Pass-throughs stay listed in the product and stay disconnected
- * until this is explicitly turned on. Alpaca keys alone do not enable it.
- */
-export function isBrokerPassThroughEnabled(): boolean {
-  const raw = String(process.env.BROKER_PASS_THROUGH_ENABLED ?? '').trim().toLowerCase();
-  return raw === '1' || raw === 'true' || raw === 'yes';
-}
-
 /** Safe boolean presence flags for diagnostics — never include key material. */
 export function getSecretPresenceReport(): Record<string, boolean> {
   return {
@@ -287,9 +242,6 @@ export function getSecretPresenceReport(): Record<string, boolean> {
     SMTP_HOST: Boolean(clean(process.env.SMTP_HOST)),
     TWILIO_ACCOUNT_SID: Boolean(clean(process.env.TWILIO_ACCOUNT_SID)),
     TWILIO_FROM: Boolean(clean(process.env.TWILIO_FROM) || clean(process.env.TWILIO_PHONE_NUMBER)),
-    ALPACA_CLIENT_ID: Boolean(getAlpacaClientId()),
-    ALPACA_CLIENT_SECRET: Boolean(getAlpacaClientSecret()),
-    BROKER_TOKEN_ENCRYPTION_KEY: Boolean(getBrokerTokenEncryptionKey()),
   };
 }
 

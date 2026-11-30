@@ -1188,7 +1188,7 @@ export default function YoursPageHub() {
                     }`}
                   >
                     <Send size={10} />
-                    <span>TRANSMIT BROKER</span>
+                    <span>TRANSMIT POST</span>
                   </button>
                 </div>
               </form>

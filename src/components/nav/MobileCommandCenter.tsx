@@ -5,7 +5,6 @@ import {
   Cpu,
   Crown,
   Home,
-  Landmark,
   LogOut,
   MessageSquare,
   Newspaper,
@@ -123,12 +122,6 @@ const PAGE_LINKS: {
   colorClass: string;
   explainContentId?: string;
 }[] = [
-  {
-    href: "/brokers",
-    icon: Landmark,
-    label: "US BROKER NETWORK",
-    colorClass: "text-[#00E5FF] border-[#00E5FF]/30 hover:bg-[#00E5FF]/10",
-  },
   {
     href: "/plans",
     icon: Crown,
