@@ -127,17 +127,10 @@ export const PITCH_SLIDES: PitchSlide[] = [
   {
     id: 'raise',
     kicker: 'The investment',
-    title: 'Raising $1.5M to turn a differentiated product into a repeatable growth engine.',
-    subtitle:
-      'Capital funds product hardening, compliant data spend, and go-to-market — not vanity features.',
-    callout: {
-      label: 'Proposed structure',
-      body: '$1.5M seed financing via SAFE',
-    },
-    pairs: [
-      { label: 'Valuation cap', value: '$15M' },
-      { label: 'Discount', value: '20%' },
-    ],
+    // Raise terms removed 2026-11-29 by founder order. The $1.5M SAFE / $15M cap / 20% discount
+    // was published without founder approval. No replacement terms go here until counsel reviews them.
+    title: 'Capital funds product hardening, compliant data spend, and go-to-market.',
+    subtitle: 'Use of funds only. No raise amount, instrument, cap, or discount is stated.',
     funds: [
       { label: 'Product & engineering', pct: 45 },
       { label: 'Growth & community', pct: 25 },
@@ -152,7 +145,6 @@ export const PITCH_SLIDES: PitchSlide[] = [
     subtitle: 'Founder conversations: forexanarchy@gmail.com',
     bullets: [
       'Live terminal: https://clearpathtrader.com',
-      'This deck: https://clearpathtrader.com/pitch',
       'Due diligence: Site Doctor + disaster backup exports on CEO dashboard.',
     ],
   },

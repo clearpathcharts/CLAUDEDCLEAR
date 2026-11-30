@@ -157,9 +157,6 @@ export default function BrentMarketingDepartment() {
           <a href={TECHNOLOGY_OPPORTUNITY_PATH} className="hover:text-white">
             Technology opportunity
           </a>
-          <a href="/pitch" className="hover:text-white">
-            Pitch slides
-          </a>
           <a href="/ceo" className="hover:text-zinc-200">
             CEO desk (separate)
           </a>

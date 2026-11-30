@@ -187,9 +187,11 @@ function isBrokerNetworkPath(path: string): boolean {
   return p === '/brokers' || p === '/broker-connect';
 }
 
-function isPitchPath(path: string): boolean {
-  const p = path.toLowerCase().trim().replace(/\/$/, '') || '/';
-  return p === '/pitch' || p.startsWith('/pitch/');
+function isPitchPath(_path: string): boolean {
+  // Founder order 2026-11-29: the pitch deck is removed from the public site.
+  // It listed a $1.5M SAFE, a $15M cap, and a 20% discount without founder approval.
+  // The deck code and data stay in the repo so it can be restored later; it just no longer renders.
+  return false;
 }
 
 function isTechnologyOpportunityPath(path: string): boolean {
