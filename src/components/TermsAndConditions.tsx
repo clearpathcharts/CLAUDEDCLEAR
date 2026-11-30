@@ -59,33 +59,33 @@ export default function TermsAndConditions({ onBack, isBackend = false }: TermsP
   const sections = [
     {
       id: 'finra',
-      title: 'FINRA Compliance',
+      title: 'Software, not a brokerage',
       icon: Building,
-      description: 'Compliance with the Financial Industry Regulatory Authority (FINRA) rules governing brokers and dealers, ensuring market integrity and investor protection.'
+      description: 'Clear Path Markets Science Corp. sells access to market-data and analytics software. It does not currently operate as a broker-dealer, and it does not hold your money or send orders. A monthly membership pays for the software. It does not make you a customer of a brokerage.'
     },
     {
       id: 'sec',
-      title: 'SEC Regulation',
+      title: 'No personal investment advice',
       icon: Scale,
-      description: 'Adherence to the Securities and Exchange Commission (SEC) laws, mandating full disclosure of material information and protection against market manipulation.'
+      description: 'Charts, indicators, scanners, and lessons are general analytical tools. They are not a personal instruction to buy, sell, or hold a security based on your finances. ClearPath does not currently act as your investment adviser.'
     },
     {
       id: 'cftc',
-      title: 'CFTC Oversight',
+      title: 'Same rule for forex, futures, and commodities',
       icon: Shield,
-      description: 'Compliance with the Commodity Futures Trading Commission (CFTC) regulations protecting market participants from fraud, manipulation, and abusive practices.'
+      description: 'The same tools cover currencies, futures, and commodities. A calculation or chart note is still not advice about whether you should trade that market. You decide. The company does not currently act as your commodity trading advisor.'
     },
     {
       id: 'ftc',
-      title: 'FTC Guidelines',
+      title: 'Your own decisions',
       icon: AlertTriangle,
-      description: 'Following Federal Trade Commission (FTC) laws preventing unfair methods of competition and deceptive acts or practices in commerce.'
+      description: 'You are responsible for your own trades and for checking that any data you rely on is current. Market data can be delayed or wrong. Nothing on the site promises a profit.'
     },
     {
       id: 'updates',
-      title: 'Quarterly Optimization & Review',
+      title: 'Terms can change',
       icon: RefreshCw,
-      description: 'Agreement to quarterly optimization protocols to remain in strict alignment and compliance with all US governing financial authorities and regulations.'
+      description: 'These terms describe the product as it works today. If the company later offers a regulated service, that service has to be described on its own. Using the site now is not a promise about a future product.'
     }
   ];
 
@@ -111,7 +111,7 @@ export default function TermsAndConditions({ onBack, isBackend = false }: TermsP
 
       <div className="space-y-4 mb-8">
         <p className="text-sm text-gray-300 font-mono leading-relaxed border-l-2 border-blue-500 pl-4 py-1">
-          By accessing Clear Path Markets Science terminal and networks, you acknowledge and agree to abide strictly by the following regulatory frameworks. This platform demands 100% compliance with jurisdictional laws.
+          By using ClearPath Trader you agree to the points below. This is market-data and analytics software. It is not a brokerage account, and it is not a personal investment adviser.
         </p>
       </div>
 

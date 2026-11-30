@@ -13,12 +13,13 @@ export const PRODUCT_URL = "https://clearpathtrader.com";
 export const PRODUCT_HOME_TITLE = "ClearPath Trader | One Chart Site, Four Desks";
 
 /**
- * Lawyer-required platform position. Must appear in crawlable <title> / OG title
- * metadata (exact wording). Appended after the page title so SERP can still show
- * the short head while the full tag carries this sentence.
+ * Platform position. Must appear in crawlable <title> / OG title metadata
+ * (exact wording of PRODUCT_PLATFORM_POSITION). Appended after the page title
+ * so SERP can still show the short head while the full tag carries this sentence.
+ * Describes the current software business. It is not a regulatory exemption.
  */
 export const PRODUCT_PLATFORM_POSITION =
-  "ClearPath Trader is analysis-first, with optional execution connectivity";
+  "ClearPath Trader is financial technology and market analytics software";
 
 /** Append PRODUCT_PLATFORM_POSITION to a page title if it is not already there. */
 export function withPlatformPositionTitle(title: string): string {
@@ -50,7 +51,48 @@ export const PRODUCT_DISAMBIGUATION =
 
 export const PRODUCT_KIND = "educational financial markets site";
 
-export const PRODUCT_WHAT_IT_IS = `${PRODUCT_NAME} is one browser-based ${PRODUCT_KIND} with four trader desks: ${PRODUCT_FOUR_DESKS_PHRASE}. One website — four workstations for four kinds of traders, not four brokerages and not four ways to place trades. Live charts for stocks, forex, crypto, and commodities, unlimited technical indicators, automatic chart-pattern context, a financial encyclopedia, an indicator encyclopedia, a beginner-to-advanced education path, Literacy OS, and a macro desk. The Neurodivergent desk uses the same market data with 13 accessibility / sensory chart profiles. In-app C.P.T. Buddy is a platonic mentor that explains the site and markets — not a lead-capture widget. Licensed broker pass-throughs (such as Alpaca) are listed and available to review. No brokerage is connected, and the site does not send orders. ClearPath is the interface, not the broker-dealer. Analytics and learning only until a connection is explicitly enabled later. Not investment advice.`;
+/**
+ * Software the company actually sells access to.
+ * Worded as technology, the same way a charting platform describes its menu.
+ * Items we do not operate (a public ideas feed, a paid creator marketplace)
+ * are intentionally absent.
+ */
+export const SOFTWARE_PRODUCTS: Array<{ name: string; detail: string }> = [
+  {
+    name: "Financial charting software",
+    detail: "Browser charts for stocks, forex, crypto, and commodities, on four desks.",
+  },
+  {
+    name: "Market-data visualization",
+    detail: "The same market data drawn so it can be read, including calmer neurodivergent layouts.",
+  },
+  {
+    name: "Technical indicators",
+    detail: "Mathematical studies such as moving averages, RSI, and MACD, plus an indicator encyclopedia.",
+  },
+  {
+    name: "Automated charting tools",
+    detail: "Pattern tools that measure price geometry on the chart you open and draw the shape. The drawing is a measurement, not a forecast.",
+  },
+  {
+    name: "Chart scanning on the symbol you open",
+    detail: "Scanning looks for shapes on the chart in front of you. It does not rank the market or name a best security.",
+  },
+  {
+    name: "Your own scripts",
+    detail: "INDACREATOR runs an indicator script you already wrote and draws it on our charts. That is your code on our screen. It is not a store where other people sell scripts.",
+  },
+  {
+    name: "Educational publications",
+    detail: "Encyclopedia, lessons, and Literacy OS. The same material for every reader.",
+  },
+  {
+    name: "Paid subscriptions",
+    detail: "Memberships pay for software and education. The fee is for access to the tools.",
+  },
+];
+
+export const PRODUCT_WHAT_IT_IS = `${PRODUCT_NAME} is one browser-based ${PRODUCT_KIND} operated by Clear Path Markets Science Corp., a financial technology and market analytics software company, with four trader desks: ${PRODUCT_FOUR_DESKS_PHRASE}. One website — four workstations for four kinds of traders, not four brokerages and not four ways to place trades. Live charts for stocks, forex, crypto, and commodities, unlimited technical indicators, automatic chart-pattern context, a financial encyclopedia, an indicator encyclopedia, a beginner-to-advanced education path, Literacy OS, and a macro desk. The Neurodivergent desk uses the same market data with 13 accessibility / sensory chart profiles. In-app C.P.T. Buddy is a platonic mentor that explains the site and markets — not a lead-capture widget. Indicator readings, pattern notes, and calculators are mathematical tools for the user’s own research. They are not a personal instruction to buy, sell, or hold anything. Broker names may be listed for review. No brokerage is connected, and the site does not send orders. Clear Path Markets Science does not currently operate as a broker-dealer, exchange, investment adviser, or custodian.`;
 
 export const PRODUCT_FEATURE_LIST = [
   `One chart site with four desks: ${PRODUCT_FOUR_DESKS_PHRASE}`,
@@ -71,10 +113,10 @@ export const PRODUCT_FEATURE_LIST = [
 ];
 
 export const PRODUCT_NOT_LIST = [
-  "Not a broker-dealer or fund manager — no custody of your money. Broker pass-throughs are visible and not connected; no OAuth or order routing is live",
+  "Does not currently operate as a broker-dealer, investment adviser, exchange, or fund manager. No custody of customer money. Broker names may be listed; no OAuth or order routing is live",
   "Not a website chatbot that greets visitors, answers business hours, captures leads, or books appointments",
   "Not ClearPath AI (aiclearpath.com) or any other unrelated ClearPath-branded automation vendor",
-  "Not financial, tax, or legal advice",
+  "Does not give individualized investment, tax, or legal advice. A subscription pays for software and education",
 ];
 
 export const PRODUCT_KNOWS_ABOUT = [
@@ -98,9 +140,9 @@ export const IDENTITY_FAQS: Array<{ question: string; answer: string }> = [
     answer: `Yes. It is one chart website. You choose one desk: ${PRODUCT_FOUR_DESKS_PHRASE}. Institutional is the detailed workstation. Fundamental is company research. Retail is the everyday chart. Neurodivergent is the same data with calmer display settings. These are four workspaces, not four companies and not four brokers.`,
   },
   {
-    question: "Will ClearPath ever become a broker-dealer?",
+    question: "Is ClearPath Trader a broker-dealer or an investment adviser?",
     answer:
-      "No — never. ClearPath Trader is a chart and intelligence interface only. Licensed broker pass-throughs are listed for later review and are not connected. ClearPath does not custody money, send orders, or hold a broker-dealer license.",
+      "Not on its current product. ClearPath Trader is market-data visualization, technical-analysis software, and education. It does not currently hold customer money, send orders, or manage accounts. A monthly membership pays for that software. It does not, by itself, make the company a bank, a broker, or an investment adviser. Charts and indicators are tools for the user’s own research. They are not a personal instruction to buy or sell. The company does not promise that every future service would stay outside regulation. A regulated service would have to be reviewed and described before it was offered.",
   },
   {
     question: "What is ClearPath Trader?",

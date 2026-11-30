@@ -1,12 +1,13 @@
 /**
- * TradingView-style pass-through broker model — canonical copy.
- * ClearPath is NEVER a broker-dealer; licensed partners execute and custody.
+ * Broker-connect copy. Connections are not live.
+ * Status is current-tense: do not promise the company can never be
+ * regulated later, and do not describe orders the site is not sending.
  */
 
 export const PASS_THROUGH_MODEL_ID = 'tradingview-pass-through-oauth' as const;
 
 export const NEVER_BROKER_DEALER =
-  'ClearPath Trader is not a broker-dealer, introducing broker, or exchange — now or in the future. We will never hold customer funds or securities.';
+  'ClearPath Trader does not currently operate as a broker-dealer, introducing broker, securities exchange, investment adviser, or custodian. It does not currently hold customer funds or securities. Broker names may be listed for review. No brokerage account is connected, and ClearPath does not send orders.';
 
 export const PASS_THROUGH_SUMMARY =
   'Licensed broker pass-throughs are listed for a later connection. No brokerage account is connected, and ClearPath does not send orders.';

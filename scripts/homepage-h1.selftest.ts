@@ -79,7 +79,10 @@ assert.match(
 );
 assert.match(botHome, new RegExp(PRODUCT_PLATFORM_POSITION.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 assert.match(botHome, /name="clearpath-platform-position"/);
-assert.match(botHome, /"slogan":\s*"ClearPath Trader is analysis-first, with optional execution connectivity"/);
+assert.match(
+  botHome,
+  new RegExp(`"slogan":\\s*"${PRODUCT_PLATFORM_POSITION.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`),
+);
 assert.match(botHome, new RegExp(PRODUCT_HOME_H1.replace(/[—]/g, '—')));
 assert.match(botHome, /One chart site, four desks/);
 assert.match(botHome, /no ads and no sales pitches/);

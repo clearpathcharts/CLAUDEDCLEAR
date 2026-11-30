@@ -57,6 +57,7 @@ import { SEED_WIKI } from '../literacy/data/conceptSeed';
 import { DESK_INDEX_SEO, DESK_SEO } from '../content/traderDesksCopy';
 import { TRADER_DESK_IDS, TRADER_DESKS, isTraderDeskId } from '../lib/traderDesks';
 import { PUBLIC_LEADERS, FOUNDER_LEADER } from '../content/leadershipPublic';
+import { PROFESSIONAL_ENDORSEMENTS } from '../content/professionalEndorsements';
 import {
   COMPANY_META_DESCRIPTION,
   ORG_FOUNDING_DATE,
@@ -1210,7 +1211,7 @@ function renderPositionSizeTool(): string {
     { name: 'Position size' },
   ])}
 <h1>Position Size Calculator</h1>
-<p class="lead">Size a trade from account equity, risk percent, and stop distance — the same fixed-fractional math professionals use before leverage becomes a lottery ticket.</p>
+<p class="lead">This calculator applies fixed-fractional math to numbers you type: account equity, a risk percent you choose, and a stop distance you choose. The result is arithmetic. It is not a recommendation to buy, sell, or hold any instrument, and it does not know your finances.</p>
 <article>
 <div class="tool-grid" id="pos-tool">
   <label>Account equity ($)<input id="equity" type="number" min="0" step="any" value="10000" /></label>
@@ -1223,7 +1224,7 @@ function renderPositionSizeTool(): string {
   <div>Risk dollars: <strong id="riskDollars">—</strong></div>
   <div>Stop distance: <strong id="stopDist">—</strong></div>
   <div class="big" id="qty">—</div>
-  <div id="qtyLabel">Recommended position size</div>
+  <div id="qtyLabel">Calculated size from your inputs</div>
 </div>
 <h2>The formula</h2>
 <p><strong>Position size = (Account equity × Risk %) ÷ (Entry − Stop) ÷ Contract size</strong></p>
@@ -1238,7 +1239,7 @@ ${faqSectionHtml([
   {
     question: 'What risk percent should I use?',
     answer:
-      'Many educators suggest 0.5%–2% of equity per trade. Lower is safer during learning. The calculator does not recommend a percent — it only sizes to the percent you choose.',
+      'Teaching materials often use 0.5%–2% of equity per trade as a classroom example. That range is general education. It is not a suggestion for your account. The calculator does not choose a percent. It only does the arithmetic for the percent you type.',
   },
   {
     question: 'Does this include fees or slippage?',
@@ -1746,7 +1747,7 @@ function renderIdentityCompanyBody(): string {
 <p class="lead">${escapeHtml(COMPANY_META_DESCRIPTION)}</p>
 <p><strong>Form:</strong> ${escapeHtml(ORG_JURISDICTION_LABEL)} · <strong>Incorporated:</strong> ${escapeHtml(incYear)} · Platform history ~${ORG_PRODUCT_HISTORY_YEARS} years.</p>
 <p>${escapeHtml(PRODUCT_WHAT_IT_IS)} Four trader desks: ${escapeHtml(PRODUCT_FOUR_DESKS_PHRASE)}.</p>
-<p><a href="/meet-the-board">Meet the Board</a> · <a href="/press">Press kit</a> · <a href="/about">About</a></p>`;
+<p><a href="/meet-the-board">Meet the Board</a> · <a href="/professional-endorsements">Professional Endorsements</a> · <a href="/press">Press kit</a> · <a href="/about">About</a></p>`;
 }
 
 function leaderBioParagraphs(bio: string): string {
@@ -1766,7 +1767,23 @@ ${leaderBioParagraphs(l.bio)}</section>`,
 <h1>Meet the Board</h1>
 <p class="lead">Leadership of ${escapeHtml(ORG_LEGAL_NAME)} (ClearPath Trader). Public page — no login required.</p>
 ${cards}
-<p><a href="/company">Company</a> · <a href="/founder">Founder</a> · <a href="/press">Press</a></p>`;
+<p><a href="/company">Company</a> · <a href="/founder">Founder</a> · <a href="/professional-endorsements">Professional Endorsements</a> · <a href="/press">Press</a></p>`;
+}
+
+function renderProfessionalEndorsementsBody(): string {
+  const cards = PROFESSIONAL_ENDORSEMENTS.map(
+    (person) => `<section id="${escapeHtml(person.id)}"><h2>${escapeHtml(person.displayName)}</h2>
+<p><strong>${escapeHtml(person.credential)}</strong> · ${escapeHtml(person.role)}</p>
+<p>${escapeHtml(person.relationship)}</p>
+<blockquote><p>${escapeHtml(person.statement)}</p>
+<footer>— ${escapeHtml(person.displayName)}</footer></blockquote>
+<p>${escapeHtml(person.scope)}</p></section>`,
+  ).join('\n');
+  return `${breadcrumbHtml([{ name: 'Home', url: '/' }, { name: 'Professional Endorsements & Contributors' }])}
+<h1>Professional Endorsements &amp; Contributors</h1>
+<p class="lead">Independent professional recommendations of ClearPath Trader. Contributors on this page are not directors, officers, employees, owners, or contractors, and they do not take part in corporate governance.</p>
+${cards}
+<p><a href="/meet-the-board">Meet the Board</a> · <a href="/company">Company</a></p>`;
 }
 
 function renderIdentityFounderBody(): string {
@@ -1847,6 +1864,7 @@ function renderCommunityOutreachBody(): string {
 const IDENTITY_BOT_PATHS: Record<string, () => string> = {
   '/company': renderIdentityCompanyBody,
   '/meet-the-board': renderIdentityMeetTheBoardBody,
+  '/professional-endorsements': renderProfessionalEndorsementsBody,
   '/founder': renderIdentityFounderBody,
   '/ceo-statement': renderCeoCommitmentStatementBody,
   '/press': renderIdentityPressBody,

@@ -10,7 +10,7 @@ import {
   ORG_LEGAL_NAME,
   ORG_PRODUCT_HISTORY_YEARS,
 } from '../content/organizationPublic';
-import { PRODUCT_DISAMBIGUATION, PRODUCT_FOUR_DESKS_PHRASE, PRODUCT_WHAT_IT_IS } from '../content/productIdentity';
+import { PRODUCT_DISAMBIGUATION, PRODUCT_FOUR_DESKS_PHRASE, PRODUCT_WHAT_IT_IS, SOFTWARE_PRODUCTS } from '../content/productIdentity';
 
 const INCORP_DISPLAY = new Date(`${ORG_FOUNDING_DATE}T12:00:00`).toLocaleDateString('en-US', {
   month: 'long',
@@ -76,6 +76,16 @@ export default function CompanyPage() {
           <p className="text-zinc-400">
             Four trader desks on one site: {PRODUCT_FOUR_DESKS_PHRASE}.
           </p>
+          <p className="text-zinc-300 leading-relaxed">
+            Customers pay for access to the software below. Each item is a tool for reading market data. None of them is a personal instruction to buy, sell, or hold.
+          </p>
+          <ol className="list-decimal pl-5 space-y-3 text-zinc-300">
+            {SOFTWARE_PRODUCTS.map((item) => (
+              <li key={item.name}>
+                <strong className="text-white">{item.name}.</strong> {item.detail}
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-6 md:p-8">
@@ -85,8 +95,9 @@ export default function CompanyPage() {
 
         <section className="text-sm text-zinc-500 leading-relaxed">
           <p>
-            ClearPath Trader is for education and market intelligence. It is not a broker-dealer, does not custody funds, and
-            does not provide personalized investment advice. See{' '}
+            Clear Path Markets Science Corp. is a financial technology and market analytics software company.
+            It does not currently operate as a broker-dealer or investment adviser, does not custody funds, and
+            does not give personalized investment advice. A subscription pays for software and education. See{' '}
             <a href="/platform-scope.html" className="text-[#00E5FF] hover:underline">
               platform scope
             </a>{' '}

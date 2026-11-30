@@ -405,7 +405,7 @@ export default function AdditionalTermsOfService({ onBack, profile }: Additional
                     <li>a registered investment adviser;</li>
                     <li>a securities exchange;</li>
                     <li>a prop trading firm;</li>
-                    <li>a signal provider;</li>
+                    <li>a service that tells a particular person what to buy, sell, or hold;</li>
                     <li>a financial planner;</li>
                     <li>a fiduciary;</li>
                     <li>a money services business;</li>
@@ -416,7 +416,7 @@ export default function AdditionalTermsOfService({ onBack, profile }: Additional
                 <div className="bg-black/40 p-4 border border-white/5 rounded-xl">
                   <h4 className="text-[#00D9FF] text-[10px] font-black uppercase tracking-widest mb-2">ClearPathTrader.com does NOT:</h4>
                   <ul className="space-y-1 text-zinc-400 list-disc list-inside">
-                    <li>execute trades;</li>
+                    <li>currently execute trades or transmit orders;</li>
                     <li>custody funds or assets;</li>
                     <li>accept customer deposits;</li>
                     <li>manage investment accounts;</li>
@@ -437,7 +437,7 @@ export default function AdditionalTermsOfService({ onBack, profile }: Additional
               </p>
 
               <p className="border-l-2 border-[#FF00C8] pl-3 text-zinc-300">
-                <strong className="text-white">Pass-through broker connect (optional):</strong> ClearPathTrader.com is not a broker-dealer and will never become one. Licensed broker pass-throughs may be shown as available. No brokerage account is connected, and the platform does not send orders or store broker authorization. The platform remains analytics and education only.
+                <strong className="text-white">Broker names on screen:</strong> ClearPathTrader.com does not currently operate as a broker-dealer, and it does not promise that it can never be regulated in the future. Broker names may be shown so you can read about them. No brokerage account is connected, and the platform does not send orders or store broker authorization. Charts, indicators, and scanners are analytical software. They are not a personal instruction to trade.
               </p>
 
               <h4 className="text-[#00D9FF] text-[10px] font-black uppercase tracking-widest pt-2">User Responsibility</h4>

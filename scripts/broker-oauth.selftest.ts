@@ -101,8 +101,9 @@ function testTokenCryptoRoundTrip() {
 }
 
 function testCanonicalCopy() {
-  assert.match(NEVER_BROKER_DEALER, /never/i);
+  assert.match(NEVER_BROKER_DEALER, /does not currently/i);
   assert.match(NEVER_BROKER_DEALER, /broker-dealer/i);
+  assert.doesNotMatch(NEVER_BROKER_DEALER, /now or in the future/i);
   assert.equal(PASS_THROUGH_MODEL_ID, 'tradingview-pass-through-oauth');
 }
 

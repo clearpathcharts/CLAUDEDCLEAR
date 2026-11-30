@@ -35,8 +35,9 @@ Knowledge before execution. Understanding before risk. Clarity before decisions.
         <details open>
           <summary>Is ClearPath Trader a brokerage?</summary>
           <p>
-            No. It is not a broker-dealer, does not hold customer funds, and does not execute
-            trades. It is an educational analysis platform.
+            Not on the current product. It does not currently operate as a broker-dealer,
+            does not hold customer funds, and does not send orders. It is market analytics
+            and education software. A subscription pays for that software.
           </p>
         </details>
         <details>

@@ -248,7 +248,7 @@ export default function ExternalAboutPage() {
                   Is ClearPath a brokerage?
                 </h3>
                 <p className="text-gray-400 text-sm ml-7">
-                  No. ClearPath Trader provides <strong>market data visualization, education, and research tools</strong>. We do not hold customer funds, execute trades, or provide personalized investment advice.
+                  No. ClearPath Trader is market-data visualization, technical-analysis software, and education. It does not currently hold customer funds, send orders, or give personalized investment advice. A subscription pays for the software.
                 </p>
               </div>
 
@@ -291,6 +291,8 @@ export default function ExternalAboutPage() {
             <a href="/company" className="hover:text-indigo-400 transition-colors">Company</a>
             <span className="text-white/10 hidden md:block">•</span>
             <a href="/meet-the-board" className="hover:text-indigo-400 transition-colors">Meet the Board</a>
+            <span className="text-white/10 hidden md:block">•</span>
+            <a href="/professional-endorsements" className="text-[#FF1493] hover:text-[#FFD700] transition-colors">Endorsements</a>
             <span className="text-white/10 hidden md:block">•</span>
             <a href="/press" className="hover:text-indigo-400 transition-colors">Press Kit</a>
             <span className="text-white/10 hidden md:block">•</span>
