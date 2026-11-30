@@ -9,7 +9,7 @@ export default function PitchIntroLanding() {
     <div className="min-h-[100dvh] bg-[#050505] text-white">
       <SEO
         title="ClearPath Trader — Investor pitch"
-        description="Investor overview for ClearPath Trader: market, product, AI, traction, and $1.5M SAFE raise."
+        description="Investor overview for ClearPath Trader: market, product, AI, and traction."
         canonical="https://clearpathtrader.com/pitch"
       />
       <header className="border-b border-white/10 bg-black/80 backdrop-blur-xl px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -32,8 +32,8 @@ export default function PitchIntroLanding() {
           <span className="block text-2xl md:text-3xl mt-2 text-[#BF00FF]">pitch deck</span>
         </h1>
         <p className="text-zinc-400 text-lg leading-relaxed max-w-xl mx-auto">
-          Separate from the public marketing home — ten slides covering market, product, AI, traction
-          (with honest placeholders), and a proposed $1.5M SAFE.
+          Separate from the public marketing home — ten slides covering market, product, AI, and traction
+          (with honest placeholders).
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <a

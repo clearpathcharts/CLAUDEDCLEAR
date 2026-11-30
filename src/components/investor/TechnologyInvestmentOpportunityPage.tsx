@@ -69,9 +69,6 @@ export default function TechnologyInvestmentOpportunityPage() {
             <a href={PRODUCT_URL} className="hover:text-white">
               Live site
             </a>
-            <a href="/pitch" className="hover:text-white">
-              Pitch slides
-            </a>
             <a href="/press-kit" className="hover:text-white">
               Press kit
             </a>
@@ -580,12 +577,6 @@ export default function TechnologyInvestmentOpportunityPage() {
                 className="inline-flex px-5 py-2.5 text-xs font-black uppercase tracking-widest bg-[#00E5FF] text-black"
               >
                 Open the live product
-              </a>
-              <a
-                href="/pitch"
-                className="inline-flex px-5 py-2.5 text-xs font-black uppercase tracking-widest border border-white/20"
-              >
-                Open pitch slides
               </a>
             </div>
           </Section>

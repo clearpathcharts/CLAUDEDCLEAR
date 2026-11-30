@@ -8,15 +8,7 @@ export function PitchSlideView({ slide }: { slide: PitchSlide }) {
         {slide.kicker}
       </p>
       <h1 className="text-2xl md:text-3xl lg:text-[2rem] font-black leading-snug text-white">
-        {slide.title.includes('$1.5M') ? (
-          <>
-            {slide.title.split('$1.5M')[0]}
-            <span className="text-[#BF00FF]">$1.5M</span>
-            {slide.title.split('$1.5M')[1]}
-          </>
-        ) : (
-          slide.title
-        )}
+        {slide.title}
       </h1>
       {slide.subtitle ? (
         <p className="text-sm md:text-base text-zinc-400 leading-relaxed max-w-2xl">{slide.subtitle}</p>

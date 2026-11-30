@@ -540,6 +540,10 @@ async function startServer() {
     ) {
       return res.redirect(301, '/technology-opportunity');
     }
+    // Founder order 2026-11-29: public pitch deck removed. Old links must not keep serving it.
+    if (pathLower === '/pitch' || pathLower.startsWith('/pitch/')) {
+      return res.redirect(301, '/');
+    }
     return next();
   });
 
