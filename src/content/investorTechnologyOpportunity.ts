@@ -30,8 +30,8 @@ export const TECH_OPP_NAV: TechOppNavItem[] = [
   { id: 'platform', label: 'The Technology Platform' },
   { id: 'business', label: 'An Independent Software Business' },
   { id: 'opportunity', label: 'The Opportunity' },
-  { id: 'valuation', label: 'Preliminary Valuation & SWOT' },
-  { id: 'capital', label: 'Capital Strategy' },
+  { id: 'valuation', label: 'Assessment & SWOT' },
+  { id: 'capital', label: 'Value Priorities' },
   { id: 'non-broker-policy', label: 'Non-Broker Platform Letter' },
   { id: 'verification', label: 'Verified vs Still Verifying' },
   { id: 'close', label: 'Built Differently' },
@@ -271,10 +271,6 @@ export const TECH_OPP_VALUATION = {
         label: 'Membership tiers (live catalog)',
         value: 'Basic (free), Silver, Gold, Platinum — paid Silver–Platinum year-1 list $5.99–$14.99 / month (5-year ladder, freeze after year 5)',
       },
-      {
-        label: 'Capital sought',
-        value: '$250,000 / $500,000 / $1,000,000+ conversations with VCs and investment bankers',
-      },
       { label: 'Business stage', value: 'Early-stage technology company' },
     ],
     note:
@@ -315,41 +311,6 @@ export const TECH_OPP_VALUATION = {
       body: 'If ClearPath River matures, a scripting/runtime ecosystem could extend analytical tools beyond the original built-ins.',
     },
   ],
-  stageScenarios: [
-    {
-      stage: 'Technology / IP development, no meaningful revenue',
-      range: '$250,000–$750,000',
-    },
-    {
-      stage: 'Functional commercial product with early paying customers',
-      range: '$750,000–$2 million',
-    },
-    {
-      stage: 'Established subscription business with measurable traction',
-      range: '$2–$5 million',
-    },
-    {
-      stage: 'Growing software company with strong recurring revenue',
-      range: '$5–$10 million+',
-    },
-  ],
-  stageDisclaimer:
-    'Illustrative enterprise-value scenarios only — not appraisals, not observed comparable transactions, and not an offer. Lower stages lean on technology, replacement-cost, and execution-risk considerations. Upper stages require commercial evidence. ClearPath should not presently present the $5–$10M range as established value.',
-  revenueModelNote:
-    'A 4× ARR illustrative model is a teaching tool only. With $0 MRR it does not produce a revenue-based enterprise value. Published fintech revenue multiples for established B2B finance software must not be applied directly to an early-stage company.',
-  negotiationScenarios: [
-    { label: 'Conservative', value: '$500,000 pre-money (illustrative)' },
-    { label: 'Development-stage working target', value: '$1 million pre-money (illustrative)' },
-    { label: 'Strong technical validation', value: '$1.5–$2 million pre-money (illustrative)' },
-    { label: 'Validated product + commercial traction', value: '$3 million+ pre-money (illustrative)' },
-  ],
-  dilutionAt1mPre: [
-    { raise: '$250,000', post: '$1.25M', ownership: '20%' },
-    { raise: '$500,000', post: '$1.5M', ownership: '33.3%' },
-    { raise: '$1,000,000', post: '$2M', ownership: '50%' },
-  ],
-  dilutionNote:
-    'Simple equity examples before options, convertibles, fees, or other dilution. Giving away ~50% at this stage warrants caution — founder-built technology and control matter.',
   scores: [
     { category: 'Product differentiation', assessment: 'Strong potential' },
     { category: 'Proprietary technology', assessment: 'Strong potential' },
@@ -407,24 +368,7 @@ export const TECH_OPP_SWOT = {
 };
 
 export const TECH_OPP_CAPITAL = {
-  title: 'Recommended capital strategy (proposed uses — not an approved budget)',
-  stages: [
-    {
-      round: 'Initial',
-      capital: '$250,000',
-      objective: 'Security validation, product stabilization, IP documentation',
-    },
-    {
-      round: 'Growth',
-      capital: '$500,000',
-      objective: 'Commercial launch, marketing, customer acquisition',
-    },
-    {
-      round: 'Expansion',
-      capital: '$1,000,000+',
-      objective: 'Product development, distribution, strategic partnerships',
-    },
-  ],
+  title: 'Value priorities & open diligence',
   valueIncreasePriorities: [
     { priority: 1, action: 'Document Trading Anarchy', why: 'Establish underlying intellectual property' },
     { priority: 2, action: 'Formalize Four Up, Three Down', why: 'Make the methodology independently understandable' },

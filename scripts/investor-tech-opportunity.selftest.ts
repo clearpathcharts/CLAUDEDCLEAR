@@ -37,7 +37,11 @@ assert.equal(
 assert.match(content.TECH_OPP_VALUATION.financialPosition.rows.map((r) => r.value).join(' '), /\$0 MRR/);
 assert.match(content.TECH_OPP_VALUATION.honestyLead, /not necessarily the same as the current market value/i);
 assert.ok(content.TECH_OPP_SWOT.strengths.length >= 5);
-assert.ok(content.TECH_OPP_CAPITAL.stages.length === 3);
+const capitalSource = JSON.stringify(content);
+for (const banned of ['dilutionAt1mPre', 'negotiationScenarios', 'stageScenarios', 'Capital sought', '33.3%', '$1.5M', 'pre-money']) {
+  assert.ok(!capitalSource.includes(banned), `investor raise terms must stay removed: ${banned}`);
+}
+assert.ok(!('stages' in content.TECH_OPP_CAPITAL), 'capital raise stages must stay removed');
 assert.match(content.TECH_OPP_CAPITAL.securityIncidentNote.body, /\$8,500/);
 assert.doesNotMatch(
   content.TECH_OPP_CAPITAL.securityIncidentNote.body + content.TECH_OPP_VALUATION.honestyLead,

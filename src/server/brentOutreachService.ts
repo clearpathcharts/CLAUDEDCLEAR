@@ -81,7 +81,7 @@ function letterBodyForBrent(inv: InvestorSeed): string {
     '',
     'We are speaking with venture capitalists and investment bankers about capital to validate, commercialize, distribute, and scale technology that already exists — proprietary methodology, geometric pattern measurement, native chart tools, and an extensible software architecture — not to finance an undeveloped idea.',
     '',
-    'For a technology and investment due-diligence overview — including an honest preliminary valuation framework, SWOT, current commercial position, and verification caveats — please read:',
+    'For a technology and investment due-diligence overview — including an honest preliminary assessment, SWOT, current commercial position, and verification caveats — please read:',
     TECHNOLOGY_OPPORTUNITY_URL,
     '',
     `Live product: ${PRODUCT_URL}`,

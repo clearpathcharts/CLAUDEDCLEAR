@@ -290,7 +290,7 @@ export default function TechnologyInvestmentOpportunityPage() {
           <Section
             id="valuation"
             eyebrow={`Preliminary assessment · ${TECH_OPP_VALUATION.assessmentDate}`}
-            title="Company Valuation Framework & SWOT"
+            title="Company Assessment & SWOT"
           >
             <p className="text-amber-100/90 border border-amber-400/30 bg-amber-400/5 px-4 py-3 text-sm">
               {TECH_OPP_VALUATION.honestyLead}
@@ -342,62 +342,6 @@ export default function TechnologyInvestmentOpportunityPage() {
               </div>
             ))}
 
-            <h3 className="text-white font-bold pt-2">Illustrative stage scenarios</h3>
-            <div className="overflow-x-auto border border-white/10">
-              <table className="w-full text-sm">
-                <thead className="bg-white/[0.04] text-left text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                  <tr>
-                    <th className="px-3 py-2">Company stage</th>
-                    <th className="px-3 py-2">Illustrative valuation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {TECH_OPP_VALUATION.stageScenarios.map((row) => (
-                    <tr key={row.stage} className="border-t border-white/10">
-                      <td className="px-3 py-2 text-zinc-300">{row.stage}</td>
-                      <td className="px-3 py-2 text-white font-medium whitespace-nowrap">{row.range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-sm text-zinc-500">{TECH_OPP_VALUATION.stageDisclaimer}</p>
-            <p className="text-sm text-zinc-500">{TECH_OPP_VALUATION.revenueModelNote}</p>
-
-            <h3 className="text-white font-bold pt-2">Negotiation scenarios (illustrative pre-money)</h3>
-            <ul className="list-disc pl-5 space-y-1">
-              {TECH_OPP_VALUATION.negotiationScenarios.map((row) => (
-                <li key={row.label}>
-                  <span className="text-white font-medium">{row.label}:</span> {row.value}
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm text-zinc-400">
-              Working target used for dilution examples below: <span className="text-white">$1M pre-money</span>{' '}
-              (illustrative only).
-            </p>
-            <div className="overflow-x-auto border border-white/10">
-              <table className="w-full text-sm">
-                <thead className="bg-white/[0.04] text-left text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                  <tr>
-                    <th className="px-3 py-2">Investment</th>
-                    <th className="px-3 py-2">Post-money</th>
-                    <th className="px-3 py-2">Investor ownership</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {TECH_OPP_VALUATION.dilutionAt1mPre.map((row) => (
-                    <tr key={row.raise} className="border-t border-white/10">
-                      <td className="px-3 py-2 text-white font-medium">{row.raise}</td>
-                      <td className="px-3 py-2 text-zinc-300">{row.post}</td>
-                      <td className="px-3 py-2 text-zinc-300">{row.ownership}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-sm text-zinc-500">{TECH_OPP_VALUATION.dilutionNote}</p>
-
             <h3 className="text-white font-bold pt-2">SWOT</h3>
             <div className="grid md:grid-cols-2 gap-4">
               {(
@@ -441,28 +385,7 @@ export default function TechnologyInvestmentOpportunityPage() {
             <p className="text-white font-medium">{TECH_OPP_VALUATION.overallOpinion}</p>
           </Section>
 
-          <Section id="capital" eyebrow="Capital" title={TECH_OPP_CAPITAL.title}>
-            <div className="overflow-x-auto border border-white/10">
-              <table className="w-full text-sm">
-                <thead className="bg-white/[0.04] text-left text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                  <tr>
-                    <th className="px-3 py-2">Round</th>
-                    <th className="px-3 py-2">Capital</th>
-                    <th className="px-3 py-2">Primary objective</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {TECH_OPP_CAPITAL.stages.map((row) => (
-                    <tr key={row.round} className="border-t border-white/10">
-                      <td className="px-3 py-2 text-white font-medium">{row.round}</td>
-                      <td className="px-3 py-2 text-zinc-300 whitespace-nowrap">{row.capital}</td>
-                      <td className="px-3 py-2 text-zinc-300">{row.objective}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
+          <Section id="capital" eyebrow="Priorities" title={TECH_OPP_CAPITAL.title}>
             <h3 className="text-white font-bold pt-2">What would increase value</h3>
             <ol className="list-decimal pl-5 space-y-1.5">
               {TECH_OPP_CAPITAL.valueIncreasePriorities.map((row) => (
