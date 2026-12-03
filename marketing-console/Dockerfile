@@ -17,4 +17,6 @@ ENV PORT=8080
 ENV HOST=0.0.0.0
 EXPOSE 8080
 
+RUN chown -R 1000:1000 /app
+USER 1000
 CMD ["node", "clearpath-publisher/server.js"]
