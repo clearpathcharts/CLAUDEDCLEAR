@@ -10,6 +10,16 @@ buildscript {
         resolutionStrategy.activateDependencyLocking()
     }
     dependencies {
+        constraints {
+            // Fix netty CVEs pulled transitively by the Android Gradle plugin
+            ['netty-codec-http', 'netty-codec-http2', 'netty-codec-socks', 'netty-handler-proxy'].each { artifact ->
+                classpath("io.netty:${artifact}:4.1.139.Final") {
+                    because 'CVE fixes in netty (pulled in transitively via grpc-netty)'
+                }
+            }
+        }
+    }
+    dependencies {
         classpath 'com.android.tools.build:gradle:8.13.0'
         classpath 'com.google.gms:google-services:4.4.4'
 
