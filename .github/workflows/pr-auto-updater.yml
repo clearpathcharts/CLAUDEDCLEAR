@@ -55,17 +55,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_AUTO_BASE: main
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_INCLUDE_DRAFTS: ${{ inputs.include_drafts }}
+          INPUT_MERGE_READY: ${{ inputs.merge_ready }}
         run: |
           set -euo pipefail
           chmod +x scripts/pr-auto-updater.sh
           ARGS=()
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.dry_run }}" == "true" ]]; then
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$INPUT_DRY_RUN" == "true" ]]; then
             ARGS+=(--dry-run)
           fi
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.include_drafts }}" == "true" ]]; then
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$INPUT_INCLUDE_DRAFTS" == "true" ]]; then
             ARGS+=(--include-drafts)
           fi
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.merge_ready }}" == "true" ]]; then
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$INPUT_MERGE_READY" == "true" ]]; then
             ARGS+=(--merge-ready)
           fi
           # Scheduled runs: sync only (never squash-merge into main)
