@@ -140,6 +140,22 @@ function stagedPaths() {
   return [...staged].filter((p) => vsOther.has(p));
 }
 
+/** Tips already on the named remote — used so a new-branch push is not blamed for the whole history. */
+function remoteTips(remoteName) {
+  const tips = new Set();
+  const remote = remoteName || 'origin';
+  const tracking = git(['for-each-ref', '--format=%(objectname)', `refs/remotes/${remote}/`], { allowFail: true });
+  for (const sha of (tracking || '').split('\n').filter(Boolean)) tips.add(sha);
+  // Actions/detached clones often have stale or empty remote-tracking refs after set-url;
+  // ask the remote itself what heads it already has.
+  const live = git(['ls-remote', '--heads', remote], { allowFail: true });
+  for (const line of (live || '').split('\n').filter(Boolean)) {
+    const sha = line.split(/[\s\t]/)[0];
+    if (sha && !ZERO_SHA.test(sha)) tips.add(sha);
+  }
+  return [...tips];
+}
+
 function pushedPaths(remoteName, stdin) {
   const paths = new Set();
   for (const line of stdin.split('\n').filter(Boolean)) {
@@ -147,11 +163,18 @@ function pushedPaths(remoteName, stdin) {
     if (!localSha || ZERO_SHA.test(localSha)) continue;
     const tip = git(['rev-parse', '-q', '--verify', `${localSha}^{commit}`], { allowFail: true })?.trim();
     if (!tip) continue;
-    const exclude = ['--remotes=' + (remoteName || '')];
-    if (remoteSha && !ZERO_SHA.test(remoteSha) && git(['cat-file', '-e', `${remoteSha}^{commit}`], { allowFail: true } ) !== null) {
-      exclude.unshift(remoteSha);
+
+    const exclude = [];
+    if (remoteSha && !ZERO_SHA.test(remoteSha) && git(['cat-file', '-e', `${remoteSha}^{commit}`], { allowFail: true }) !== null) {
+      exclude.push(remoteSha);
+    } else {
+      // New branch (or unknown remote tip): only commits not already on that remote.
+      exclude.push(...remoteTips(remoteName));
     }
-    const listing = git(['rev-list', '--parents', tip, '--not', ...exclude]);
+    // Nothing on the remote yet → first push of history; still check every path (fail closed).
+    const listing = exclude.length
+      ? git(['rev-list', '--parents', tip, '--not', ...exclude])
+      : git(['rev-list', '--parents', tip]);
     for (const row of listing.split('\n').filter(Boolean)) {
       const [commit, ...parents] = row.split(' ');
       const args = ['diff-tree', '-r', '--no-renames', '--name-only', '-z', '--no-commit-id'];

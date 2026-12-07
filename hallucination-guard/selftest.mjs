@@ -55,9 +55,21 @@ try {
   git('config', 'user.name', 'selftest');
   git('config', 'user.email', 'selftest@example.invalid');
   git('config', 'commit.gpgsign', 'false');
+  // Mirror Actions: often detached HEAD + remote URL rewrite. Always land on a named branch,
+  // wipe stale remote-tracking refs from the source clone, then seed the bare remote.
+  git('checkout', '--quiet', '-B', 'selftest-base');
   git('remote', 'set-url', 'origin', remote);
-  const base = git('symbolic-ref', '--short', 'HEAD').out.trim();
-  git('push', '--quiet', 'origin', base);
+  // Drop stale remote-tracking refs copied from the source clone (Actions often leaves these
+  // pointing at the wrong URL after set-url, which made pre-push see the whole history).
+  const remotesDir = path.join(clone, '.git', 'refs', 'remotes', 'origin');
+  if (fs.existsSync(remotesDir)) fs.rmSync(remotesDir, { recursive: true, force: true });
+  const packed = path.join(clone, '.git', 'packed-refs');
+  if (fs.existsSync(packed)) {
+    const kept = fs.readFileSync(packed, 'utf8').split('\n').filter((l) => l && !l.includes('refs/remotes/origin/'));
+    fs.writeFileSync(packed, kept.length ? `${kept.join('\n')}\n` : '');
+  }
+  const base = 'selftest-base';
+  git('push', '--quiet', '-u', 'origin', base);
   fs.mkdirSync(path.join(clone, 'hallucination-guard'), { recursive: true });
   for (const f of ['guard.mjs', '.gitignore']) {
     fs.copyFileSync(path.join(HERE, f), path.join(clone, 'hallucination-guard', f));
