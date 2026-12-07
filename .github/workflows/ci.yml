@@ -102,6 +102,9 @@ jobs:
       - name: Founder-sheet plan catalog self-test
         run: npm run test:plan-catalog
 
+      - name: Hallucination guard (block unrequested files)
+        run: npm run test:hallucination-guard
+
       - name: npm dependency audit (zero vulnerabilities)
         run: npm run test:dependency-audit
 

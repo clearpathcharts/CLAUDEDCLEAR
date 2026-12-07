@@ -37,6 +37,7 @@ The founder already has **one** Cloud Build trigger for **new website code**. Do
 ### Build / lint
 - Build: `npm run build` (Vite build for the client + esbuild bundle of `server.ts` → `dist/server.cjs`). `npm start` runs with `NODE_ENV=production` (`Dockerfile` also sets it).
 - Lint: `npm run lint` is `tsc --noEmit` over the whole repo (client + `server.ts`).
+- **Hallucination guard (required on every fresh clone):** `npm run hallucination-guard:install` — installs git `pre-commit`/`pre-push` hooks so only allowlisted paths can be committed or pushed. Set the allowlist with `node hallucination-guard/guard.mjs allowlist set --task "..." --why "..." <paths>`, then edit those files only. CI runs `npm run test:hallucination-guard` on every PR. Details: `hallucination-guard/README.md` and `.cursor/rules/hallucination-guard.mdc`.
 
 ### Environment variables
 - Copy `.env.example` to `.env`. The app runs **without** any secrets set: the Postgres pool (`src/db/index.ts`) is created lazily and only connects when a DB-backed route is hit, and the market-data gateway just logs a warning when `TWELVEDATA_API_KEY` is missing (live data disabled, app still renders).

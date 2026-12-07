@@ -1,0 +1,34 @@
+---
+description: Hallucination guard - write only files the user asked for; stop and alert on anything else
+alwaysApply: true
+---
+
+# Hallucination guard (files nobody asked for)
+
+This repo must never receive files the user did not ask for. These rules apply to every path **inside this repo's working tree** (not `/tmp`, `/opt/cursor/artifacts`, or other places outside the repo).
+
+## Before any edit
+
+1. Run `node hallucination-guard/guard.mjs show`.
+2. You may create or change **only** the exact paths on that allowlist.
+3. If the path you need is not listed, do not write it. Either the user named it (then add it) or a file the user named strictly requires it (then add it and say which file). Otherwise ask the user.
+   - `node hallucination-guard/guard.mjs allowlist set --task "<label>" --why "<the user's words>" <path>...`
+   - `node hallucination-guard/guard.mjs allowlist add --why "<the user's words or: required by <file>>" <path>...`
+4. Exact files only. No wildcards, no directories, no "everything under X". Never edit `hallucination-guard/allowlist.json` by hand. Never widen the allowlist to get a blocked commit through.
+
+## If you created or changed anything that is not allowlisted
+
+Stop immediately. Then:
+
+- Do **not** `git add`, `git commit`, `git push`, or `git stash` it.
+- Do **not** silently delete it; leave it so the user can see what happened.
+- Run once: `node hallucination-guard/guard.mjs alert --path <unrequested path> [--path ...] --note "<what you did and why>"`. This writes one record under `hallucination-guard/alerts/` and emails clearpathcharts@gmail.com when SMTP is configured; it prints clearly if email was NOT sent.
+- Tell the user exactly which paths, then wait for their instruction.
+
+## Never
+
+- Never use `--no-verify`, edit `.git/hooks`, change `core.hooksPath`, or uninstall/disable the guard.
+- Never commit or push unless the user explicitly asked you to in this conversation.
+- Never write `.env` files or anything under `hallucination-guard/alerts/` into a commit.
+
+The monitor's own files (`hallucination-guard/*`, this rule) are ordinary files: change them only when they are on the allowlist.
