@@ -179,7 +179,7 @@ function pushedPaths(remoteName, stdin) {
       const [commit, ...parents] = row.split(' ');
       const args = ['diff-tree', '-r', '--no-renames', '--name-only', '-z', '--no-commit-id'];
       if (parents.length > 1) args.push('-c');
-      else args.push('--root');
+      else if (parents.length === 0) args.push('--root'); // only true roots (incl. shallow boundary)
       args.push(commit);
       for (const p of splitZ(git(args))) paths.add(p);
     }

@@ -48,13 +48,25 @@ const write = (rel, text) => {
   fs.writeFileSync(path.join(clone, rel), text);
 };
 
+function unshallow(cwd) {
+  if (run('git', ['rev-parse', '--is-shallow-repository'], cwd).out.trim() !== 'true') return;
+  let deep = run('git', ['fetch', '--unshallow'], cwd);
+  if (deep.status !== 0) deep = run('git', ['fetch', '--deepen=2147483647'], cwd);
+  if (deep.status !== 0 || run('git', ['rev-parse', '--is-shallow-repository'], cwd).out.trim() === 'true') {
+    throw new Error(`could not unshallow ${cwd} (bare remotes reject shallow pushes):\n${deep.all}`);
+  }
+}
+
 try {
   // ---- throwaway clone + bare remote ---------------------------------------
+  // Actions is depth=1 by default; deepen the source first so --local clone is complete.
+  unshallow(REAL_ROOT);
   run('git', ['clone', '--local', '--quiet', REAL_ROOT, clone], tmp);
   run('git', ['init', '--bare', '--quiet', remote], tmp);
   git('config', 'user.name', 'selftest');
   git('config', 'user.email', 'selftest@example.invalid');
   git('config', 'commit.gpgsign', 'false');
+  unshallow(clone); // belt-and-braces if --local preserved shallow state
   // Mirror Actions: often detached HEAD + remote URL rewrite. Always land on a named branch,
   // wipe stale remote-tracking refs from the source clone, then seed the bare remote.
   git('checkout', '--quiet', '-B', 'selftest-base');
@@ -69,7 +81,8 @@ try {
     fs.writeFileSync(packed, kept.length ? `${kept.join('\n')}\n` : '');
   }
   const base = 'selftest-base';
-  git('push', '--quiet', '-u', 'origin', base);
+  const seed = git('push', '--quiet', '-u', 'origin', base);
+  if (seed.status !== 0) throw new Error(`seed push to throwaway remote failed:\n${seed.all}`);
   fs.mkdirSync(path.join(clone, 'hallucination-guard'), { recursive: true });
   for (const f of ['guard.mjs', '.gitignore']) {
     fs.copyFileSync(path.join(HERE, f), path.join(clone, 'hallucination-guard', f));
