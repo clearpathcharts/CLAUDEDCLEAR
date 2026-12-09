@@ -160,7 +160,7 @@ const SILVER_FLAGS: PlanFlags = {
   goldBar: true,
   encyclopedia: true,
   affiliate: false,
-  socialHub: true,
+  socialHub: false,
 };
 
 const GOLD_FLAGS: PlanFlags = {
@@ -239,8 +239,6 @@ export const PLAN_CATALOG: Record<CanonicalPlanId, PlanDefinition> = {
       'Education',
       'Gold Bar',
       'Encyclopedia of Finance',
-      'Affiliate Links/Codes',
-      'Social Media Hub',
       'Paper Trading',
     ],
   },
@@ -319,7 +317,7 @@ export const FEATURE_ACCURACY: Record<keyof PlanFlags | keyof PlanLimits, Featur
   goldBar: 'enforced',
   encyclopedia: 'enforced',
   affiliate: 'planned',
-  socialHub: 'partial',
+  socialHub: 'planned',
   patternOverlay: 'enforced',
   indaCreator: 'enforced',
   aiPatternScanner: 'partial',

@@ -100,10 +100,12 @@ assert.doesNotMatch(home, /<noscript>[\s\S]*<h1/i, 'noscript must not add a seco
 
 const publicHomepage = fs.readFileSync(path.resolve('src', 'components', 'Auth.tsx'), 'utf8');
 assert.ok(
-  (publicHomepage.match(/href="\/ceo-statement"/g) || []).length >= 3,
-  'public homepage must link CEO Commitment from desktop nav, mobile menu, and footer',
+  (publicHomepage.match(/href="\/plans"/g) || []).length >= 3,
+  'public homepage must link Plans from desktop nav, mobile menu, and footer',
 );
-assert.match(publicHomepage, />\s*CEO Commitment\s*</);
+assert.match(publicHomepage, /FOUR DESKS/i);
+assert.doesNotMatch(publicHomepage, /community-outreach/, 'outreach separated from trader homepage');
+assert.doesNotMatch(publicHomepage, /CEO Commitment/, 'corporate pile demoted off homepage CTA row');
 
 // Simulate stale deploy that still had an H1 inside noscript — enrich must demote it.
 const stale = shell.replace(

@@ -467,8 +467,7 @@ for (const rel of srcFiles) {
     assert.doesNotMatch(text, /href="\/"/);
     assert.match(text, /data-color-chart-toggle/);
     assert.doesNotMatch(text, /ColorChartPicker/);
-    assert.match(text, /DeskScreensMenu/);
-    assert.match(text, /Screens/);
+    assert.doesNotMatch(text, /DeskScreensMenu/, 'multi-monitor menu parked off chrome');
   }
   if (rel === 'src/components/desks/ColorChartPicker.tsx') {
     assert.match(text, /data-color-chart/);

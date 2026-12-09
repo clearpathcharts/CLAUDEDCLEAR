@@ -32,7 +32,6 @@ async function main() {
     'ClearPathEducation',
     'LiteracyOS',
     'Encyclopedia',
-    'CpmsApk',
     'Biography',
     'AffiliateNetwork',
   ];

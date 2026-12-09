@@ -22,6 +22,7 @@ import {
 } from '../content/productIdentity';
 import { GUIDE_RECORDS } from './contentData';
 import { injectFirebaseClientConfig } from './firebaseClientConfig';
+import { injectGaWebTracker } from './gaWebTracker';
 import { injectMetricoolWebTracker } from './metricoolWebTracker';
 import { applyCspNonceToScripts, injectBuildStamp, jsonForInlineScript } from './htmlCacheHeaders';
 import {
@@ -1624,8 +1625,11 @@ ${hreflangTags}
 
   // Runtime Firebase web config (Cloud Run service env) — avoids empty Vite-baked keys.
   // Production CSP is nonce-only, so inline boot + inject scripts must carry the request nonce.
-  let stamped = injectMetricoolWebTracker(
-    injectBuildStamp(injectFirebaseClientConfig(html)),
+  let stamped = injectGaWebTracker(
+    injectMetricoolWebTracker(
+      injectBuildStamp(injectFirebaseClientConfig(html)),
+      options?.cspNonce,
+    ),
     options?.cspNonce,
   );
   if (options?.cspNonce) {

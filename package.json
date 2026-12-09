@@ -98,6 +98,9 @@
     "test:site-doctor": "tsx scripts/site-doctor.selftest.ts",
     "test:diagnostics-store": "tsx scripts/diagnostics-store.selftest.ts",
     "test:pitch-deck": "tsx scripts/pitch-deck.selftest.ts",
+    "test:cinema-tv": "tsx scripts/cinema-tv.selftest.ts",
+    "test:ga-web-tracker": "tsx scripts/ga-web-tracker.selftest.ts",
+    "test:company-valuation": "tsx scripts/company-valuation.selftest.ts",
     "test:community-outreach": "tsx scripts/community-outreach.selftest.ts",
     "test:daily-pattern-review": "tsx scripts/daily-pattern-review.selftest.ts",
     "test:marketing-campaign": "tsx scripts/marketing-campaign.selftest.ts",
@@ -200,7 +203,7 @@
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.0",
-    "ws": "^8.20.0",
+    "ws": "^8.23.1",
     "zustand": "^5.0.13"
   },
   "devDependencies": {
@@ -216,11 +219,16 @@
     "uuid": "^11.1.1",
     "nodemailer": "^10.0.0",
     "@grpc/grpc-js": "^1.14.7",
-    "minimatch": "^11.0.4",
-    "glob": "^14.0.3",
+    "minimatch": "^11.0.12",
+    "glob": "^14.0.9",
     "deepmerge": "^4.3.1",
     "rimraf": "^6.1.4",
-    "fast-xml-parser": "^5.12.0",
+    "fast-xml-parser": "^5.12.1",
+    "cross-spawn": "^7.1.1",
+    "dompurify": "^3.5.1",
+    "tar": "^8.1.5",
+    "websocket-driver": "^0.8.3",
+    "ws": "^8.23.1",
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.25.12"
     },

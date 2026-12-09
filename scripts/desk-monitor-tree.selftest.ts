@@ -47,8 +47,12 @@ assert.match(popupFeaturesForScreen({ availLeft: 1920, availTop: 0, availWidth: 
 assert.match(staggerPopupFeatures(2), /left=144/);
 
 const chrome = fs.readFileSync(path.join(root, 'src/components/desks/TraderDeskChrome.tsx'), 'utf8');
-assert.match(chrome, /DeskScreensMenu/);
-assert.match(chrome, /Screens/);
+assert.doesNotMatch(
+  chrome,
+  /DeskScreensMenu/,
+  'multi-monitor DeskScreensMenu is parked off trader chrome',
+);
+assert.match(chrome, /parked/i, 'chrome should note multi-monitor parking');
 
 const menu = fs.readFileSync(path.join(root, 'src/components/desks/DeskScreensMenu.tsx'), 'utf8');
 assert.match(menu, /launchMonitorTree/);

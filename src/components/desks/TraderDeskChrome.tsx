@@ -12,7 +12,7 @@ import { useFounderAccess } from '../../hooks/useFounderAccess';
 import { DESK_DISCLAIMER } from '../../content/traderDesksCopy';
 import { BrandMark } from '../brand/BrandMark';
 import { useDeskAppearance } from './DeskAppearanceContext';
-import DeskScreensMenu from './DeskScreensMenu';
+/* Multi-monitor satellite desks parked — low conversion vs desk→paid focus. */
 import { DESK_SCREEN_PANE_LABEL, type DeskScreenPane } from '../../lib/deskMonitorTree';
 import { SessionLogoutButton } from '../session/SessionLogoutButton';
 
@@ -87,7 +87,6 @@ export default function TraderDeskChrome({ active, satellitePane = null }: Props
         <div className="flex flex-wrap items-center gap-2">
           <SessionLogoutButton />
           <p className="font-mono text-sm font-bold tabular-nums text-zinc-300">{utcStamp}</p>
-          <DeskScreensMenu deskId={active} accent={meta.accent} paper={paper} />
           <button
             type="button"
             onClick={() => {
