@@ -549,7 +549,8 @@ async function startServer() {
       pathLower === '/broker-connect' ||
       pathLower.startsWith('/broker-connect/') ||
       pathLower === '/tv' ||
-      pathLower.startsWith('/tv/')
+      // Keep /tv/sw.js as a kill-switch JS response so old Cinema workers can update.
+      (pathLower.startsWith('/tv/') && pathLower !== '/tv/sw.js')
     ) {
       res.setHeader('Cache-Control', 'no-store');
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');

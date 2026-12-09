@@ -160,7 +160,7 @@ const SILVER_FLAGS: PlanFlags = {
   goldBar: true,
   encyclopedia: true,
   affiliate: false,
-  socialHub: true,
+  socialHub: false,
 };
 
 const GOLD_FLAGS: PlanFlags = {
