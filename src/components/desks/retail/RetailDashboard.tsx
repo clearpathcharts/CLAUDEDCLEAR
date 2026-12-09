@@ -19,6 +19,7 @@ import { RetailSlideStrip } from './RetailSlideStrip';
 import { AssetColorControls } from './AssetColorControls';
 import { PatternScannerPanel } from '../../charts/PatternScannerPanel';
 import { DeskChartFill } from '../DeskChartFill';
+import { ChartBackgroundToggle } from '../../charts/ChartBackgroundToggle';
 import { useMembership } from '../../../hooks/useMembership';
 import { useDeskMonitorSync } from '../../../hooks/useDeskMonitorSync';
 import {
@@ -750,7 +751,10 @@ export default function RetailDashboard() {
                 ))}
               </div>
             </div>
-            <TimeframeMenu tone="desk" value={timeframe} onChange={setTimeframe} />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <TimeframeMenu tone="desk" value={timeframe} onChange={setTimeframe} />
+              <ChartBackgroundToggle compact />
+            </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-sm font-black uppercase tracking-wider text-[var(--desk-muted)]">
                 Type

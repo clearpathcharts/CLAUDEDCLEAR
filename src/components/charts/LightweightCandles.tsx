@@ -54,6 +54,11 @@ import { chartTimeframeStepSeconds } from "../../constants/chartTimeframes";
 import { nextChartPixelSize } from "../../lib/charts/chartResize";
 import { chartBackgroundColors } from "../../lib/charts/chartBackground";
 import { useChartBackgroundMode } from "../../hooks/useChartBackgroundMode";
+import { useChartAppearance } from "../../hooks/useChartAppearance";
+import {
+  chartAppearancePaint,
+  isLightChartAppearance,
+} from "../../lib/charts/chartAppearance";
 import { useChartColorPreference } from "../../hooks/useChartColorPreference";
 import {
   CEO_DAILY_TRADING_COLORS,
@@ -503,29 +508,30 @@ export const LightweightCandles = memo(function LightweightCandles({
   // When returning to 'calm_focus', we restore the user's custom-selected chart theme safely.
   const activeCustomTheme = (safeProfileId === "calm_focus") ? (customTheme || savedTheme) : null;
   const [backgroundMode] = useChartBackgroundMode();
+  const [appearanceId] = useChartAppearance();
+  const appearance = useMemo(() => chartAppearancePaint(appearanceId), [appearanceId]);
   const colorPref = useChartColorPreference();
   const profileOwnsLook = safeProfileId !== "calm_focus";
   const useCeoDaily = colorPref.ceoDaily && !profileOwnsLook;
   const paint = useMemo(() => {
     const fallback = {
-      background: activeCustomTheme?.background || profile.bgBottom,
-      text: activeCustomTheme?.text || profile.text,
-      grid: activeCustomTheme?.grid || profile.grid,
+      background: appearance.background,
+      text: appearance.text,
+      grid: appearance.grid,
     };
     const chosenBg = useCeoDaily
       ? colorPref.backgroundHex || CEO_DAILY_TRADING_COLORS.chartBackground
-      : profileOwnsLook
-        ? null
-        : colorPref.backgroundHex;
+      : colorPref.backgroundHex;
+    // Appearance owns glare-safe bg/grid/text. Custom hex and CEO daily still
+    // win when set. Desk paint can tint on top. Saved chartThemes / customTheme
+    // keep their candle inks (below) so colorblind palettes still paint.
     const base = chartBackgroundColors(backgroundMode, fallback, chosenBg);
-    if (profileOwnsLook) {
-      return {
-        background: profile.bgBottom,
-        text: profile.text,
-        grid: profile.grid,
-        frame: undefined as string | undefined,
-      };
-    }
+    const themeCandleUp = activeCustomTheme
+      ? (activeCustomTheme.upColor || activeCustomTheme.candleUp || appearance.candleUp)
+      : appearance.candleUp;
+    const themeCandleDown = activeCustomTheme
+      ? (activeCustomTheme.downColor || activeCustomTheme.candleDown || appearance.candleDown)
+      : appearance.candleDown;
     if (useCeoDaily || colorPref.backgroundHex) {
       const background = base.background;
       return {
@@ -537,6 +543,10 @@ export const LightweightCandles = memo(function LightweightCandles({
           : base.text,
         grid: useCeoDaily ? CEO_DAILY_TRADING_COLORS.chartGrid : base.grid,
         frame: useCeoDaily ? CEO_DAILY_TRADING_COLORS.secondaryBackground : undefined,
+        candleUp: themeCandleUp,
+        candleDown: themeCandleDown,
+        volumeUp: appearance.volumeUp,
+        volumeDown: appearance.volumeDown,
       };
     }
     return {
@@ -544,8 +554,12 @@ export const LightweightCandles = memo(function LightweightCandles({
       text: visualPaint?.text || base.text,
       grid: visualPaint?.grid || base.grid,
       frame: undefined as string | undefined,
+      candleUp: visualPaint?.candleUp || themeCandleUp,
+      candleDown: visualPaint?.candleDown || themeCandleDown,
+      volumeUp: appearance.volumeUp,
+      volumeDown: appearance.volumeDown,
     };
-  }, [backgroundMode, activeCustomTheme, profile, profileOwnsLook, useCeoDaily, visualPaint, colorPref.backgroundHex]);
+  }, [backgroundMode, appearance, activeCustomTheme, useCeoDaily, visualPaint, colorPref.backgroundHex]);
 
   // Use custom theme if provided, otherwise fallback to profile-based theme
   const theme = useMemo(() => {
@@ -603,10 +617,12 @@ export const LightweightCandles = memo(function LightweightCandles({
       rightPriceScale: {
         ...defaultTheme.rightPriceScale,
         ...CHART_PRICE_SCALE_GESTURE,
+        borderColor: paint.grid,
       },
       timeScale: {
         ...defaultTheme.timeScale,
         ...CHART_TIME_SCALE_GESTURE,
+        borderColor: paint.grid,
       },
       // Phone stacked charts keep vertTouchDrag off so a vertical swipe can
       // snap to the next full-screen slot. Expanded / desktop / tablet keep
@@ -639,6 +655,8 @@ export const LightweightCandles = memo(function LightweightCandles({
       };
     }
 
+    // Candle inks: CEO daily → desk paint / saved theme / appearance.
+    // Gold-bar / up-down signal logic is unchanged.
     const rawCandleColors = useCeoDaily
       ? {
           upColor: CEO_DAILY_TRADING_COLORS.bullishCandle,
@@ -648,27 +666,27 @@ export const LightweightCandles = memo(function LightweightCandles({
           borderUpColor: CEO_DAILY_TRADING_COLORS.bullishCandle,
           borderDownColor: CEO_DAILY_TRADING_COLORS.bearishCandle,
         }
-      : profileOwnsLook
+      : activeCustomTheme
         ? {
-            upColor: profile.upColor,
-            downColor: profile.downColor,
-            wickUpColor: profile.wickUpColor,
-            wickDownColor: profile.wickDownColor,
-            borderUpColor: profile.borderUpColor,
-            borderDownColor: profile.borderDownColor,
+            upColor: visualPaint?.candleUp || (activeCustomTheme.upColor || activeCustomTheme.candleUp || paint.candleUp),
+            downColor: visualPaint?.candleDown || (activeCustomTheme.downColor || activeCustomTheme.candleDown || paint.candleDown),
+            wickUpColor: visualPaint?.candleUp || (activeCustomTheme.wickUpColor || activeCustomTheme.wickUp || activeCustomTheme.upColor || activeCustomTheme.candleUp || paint.candleUp),
+            wickDownColor: visualPaint?.candleDown || (activeCustomTheme.wickDownColor || activeCustomTheme.wickDown || activeCustomTheme.downColor || activeCustomTheme.candleDown || paint.candleDown),
+            borderUpColor: visualPaint?.candleUp || (activeCustomTheme.borderUpColor || activeCustomTheme.borderUp || activeCustomTheme.upColor || activeCustomTheme.candleUp || paint.candleUp),
+            borderDownColor: visualPaint?.candleDown || (activeCustomTheme.borderDownColor || activeCustomTheme.borderDown || activeCustomTheme.downColor || activeCustomTheme.candleDown || paint.candleDown),
           }
         : {
-          upColor: visualPaint?.candleUp || (activeCustomTheme ? (activeCustomTheme.upColor || activeCustomTheme.candleUp) : theme.candleSeries.upColor),
-          downColor: visualPaint?.candleDown || (activeCustomTheme ? (activeCustomTheme.downColor || activeCustomTheme.candleDown) : theme.candleSeries.downColor),
-          wickUpColor: visualPaint?.candleUp || (activeCustomTheme ? (activeCustomTheme.wickUpColor || activeCustomTheme.wickUp || activeCustomTheme.upColor || activeCustomTheme.candleUp) : theme.candleSeries.wickUpColor),
-          wickDownColor: visualPaint?.candleDown || (activeCustomTheme ? (activeCustomTheme.wickDownColor || activeCustomTheme.wickDown || activeCustomTheme.downColor || activeCustomTheme.candleDown) : theme.candleSeries.wickDownColor),
-          borderUpColor: visualPaint?.candleUp || (activeCustomTheme ? (activeCustomTheme.borderUpColor || activeCustomTheme.borderUp || activeCustomTheme.upColor || activeCustomTheme.candleUp) : theme.candleSeries.borderUpColor),
-          borderDownColor: visualPaint?.candleDown || (activeCustomTheme ? (activeCustomTheme.borderDownColor || activeCustomTheme.borderDown || activeCustomTheme.downColor || activeCustomTheme.candleDown) : theme.candleSeries.borderDownColor),
-        };
-    // CEO daily colors keep a brighter wick than the body. A chosen neuro profile keeps its own inks.
+            upColor: visualPaint?.candleUp || paint.candleUp,
+            downColor: visualPaint?.candleDown || paint.candleDown,
+            wickUpColor: visualPaint?.candleUp || paint.candleUp,
+            wickDownColor: visualPaint?.candleDown || paint.candleDown,
+            borderUpColor: visualPaint?.candleUp || paint.candleUp,
+            borderDownColor: visualPaint?.candleDown || paint.candleDown,
+          };
+    // CEO daily colors keep a brighter wick than the body.
     const vividCandles = useCeoDaily
       ? { ...rawCandleColors, borderVisible: false as const }
-      : cleanCandleSeriesOptions(rawCandleColors, profileOwnsLook ? 0 : (activeCustomTheme ? 1.05 : 0));
+      : cleanCandleSeriesOptions(rawCandleColors, activeCustomTheme ? 1.05 : 0);
     candleColorsRef.current = { up: vividCandles.upColor, down: vividCandles.downColor };
 
     const series = addStyledPriceSeries(chart, seriesStyle, vividCandles);
@@ -1520,11 +1538,72 @@ export const LightweightCandles = memo(function LightweightCandles({
           vertLines: { color: paint.grid },
           horzLines: { color: paint.grid },
         },
+        rightPriceScale: { borderColor: paint.grid },
+        timeScale: { borderColor: paint.grid },
       });
     } catch (err) {
       if (isChartDisposedError(err)) return;
     }
   }, [paint, chartReadyKey]);
+
+  // Restyle candle/volume inks in place when appearance (or theme overlay) changes —
+  // never remount the chart (keeps pan/zoom).
+  useEffect(() => {
+    const series = candleSeriesRef.current;
+    if (!series || disposedRef.current) return;
+    const rawCandleColors = useCeoDaily
+      ? {
+          upColor: CEO_DAILY_TRADING_COLORS.bullishCandle,
+          downColor: CEO_DAILY_TRADING_COLORS.bearishCandle,
+          wickUpColor: CEO_DAILY_TRADING_COLORS.bullishWick,
+          wickDownColor: CEO_DAILY_TRADING_COLORS.bearishWick,
+          borderUpColor: CEO_DAILY_TRADING_COLORS.bullishCandle,
+          borderDownColor: CEO_DAILY_TRADING_COLORS.bearishCandle,
+        }
+      : activeCustomTheme
+        ? {
+            upColor: visualPaint?.candleUp || (activeCustomTheme.upColor || activeCustomTheme.candleUp || paint.candleUp),
+            downColor: visualPaint?.candleDown || (activeCustomTheme.downColor || activeCustomTheme.candleDown || paint.candleDown),
+            wickUpColor: visualPaint?.candleUp || (activeCustomTheme.wickUpColor || activeCustomTheme.wickUp || activeCustomTheme.upColor || activeCustomTheme.candleUp || paint.candleUp),
+            wickDownColor: visualPaint?.candleDown || (activeCustomTheme.wickDownColor || activeCustomTheme.wickDown || activeCustomTheme.downColor || activeCustomTheme.candleDown || paint.candleDown),
+            borderUpColor: visualPaint?.candleUp || (activeCustomTheme.borderUpColor || activeCustomTheme.borderUp || activeCustomTheme.upColor || activeCustomTheme.candleUp || paint.candleUp),
+            borderDownColor: visualPaint?.candleDown || (activeCustomTheme.borderDownColor || activeCustomTheme.borderDown || activeCustomTheme.downColor || activeCustomTheme.candleDown || paint.candleDown),
+          }
+        : {
+            upColor: visualPaint?.candleUp || paint.candleUp,
+            downColor: visualPaint?.candleDown || paint.candleDown,
+            wickUpColor: visualPaint?.candleUp || paint.candleUp,
+            wickDownColor: visualPaint?.candleDown || paint.candleDown,
+            borderUpColor: visualPaint?.candleUp || paint.candleUp,
+            borderDownColor: visualPaint?.candleDown || paint.candleDown,
+          };
+    const vividCandles = useCeoDaily
+      ? { ...rawCandleColors, borderVisible: false as const }
+      : cleanCandleSeriesOptions(rawCandleColors, activeCustomTheme ? 1.05 : 0);
+    candleColorsRef.current = { up: vividCandles.upColor, down: vividCandles.downColor };
+    try {
+      series.applyOptions(vividCandles as any);
+      const raw = marketBarsRef.current;
+      if (raw.length > 0) {
+        const plotBars = transformOhlc(raw as PriceBar[], seriesStyle);
+        series.setData(
+          toGoldPriceSeriesData(plotBars, seriesStyle, candleColorsRef.current, goldBarOnRef.current) as any,
+        );
+      }
+    } catch (err) {
+      if (isChartDisposedError(err)) return;
+      console.warn("[LightweightCandles] appearance candle restyle skipped", err);
+    }
+  }, [
+    chartReadyKey,
+    useCeoDaily,
+    activeCustomTheme,
+    visualPaint?.candleUp,
+    visualPaint?.candleDown,
+    paint.candleUp,
+    paint.candleDown,
+    seriesStyle,
+  ]);
 
   useEffect(() => {
     const chart = chartRef.current;
@@ -1789,9 +1868,9 @@ export const LightweightCandles = memo(function LightweightCandles({
               type="button"
               className="mt-1 rounded-md border px-3 py-1.5 text-xs font-bold uppercase tracking-wide hover:opacity-90"
               style={{
-                borderColor: backgroundMode === "white" ? "#111827" : "rgba(34,211,238,0.4)",
-                backgroundColor: backgroundMode === "white" ? "rgba(17,24,39,0.06)" : "rgba(6,182,212,0.1)",
-                color: backgroundMode === "white" ? "#111827" : "#67e8f9",
+                borderColor: isLightChartAppearance(appearanceId) ? "#111827" : "rgba(34,211,238,0.4)",
+                backgroundColor: isLightChartAppearance(appearanceId) ? "rgba(17,24,39,0.06)" : "rgba(6,182,212,0.1)",
+                color: isLightChartAppearance(appearanceId) ? "#111827" : "#67e8f9",
               }}
               onClick={() => {
                 setError(null);
