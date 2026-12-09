@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** Shared footer links for public identity pages (company, leadership, press, founder). */
+/** Shared footer links — commercial focus: About + Founder + thin Press (+ Plans). */
 export default function PublicSiteLinks() {
   const linkClass =
     'text-[#00E5FF] hover:text-white transition-colors text-xs uppercase tracking-widest font-mono';
@@ -13,26 +13,17 @@ export default function PublicSiteLinks() {
       <a href="/" className={linkClass}>
         Home
       </a>
+      <a href="/plans" className={linkClass}>
+        Plans
+      </a>
       <a href="/about" className={linkClass}>
         About
-      </a>
-      <a href="/company" className={linkClass}>
-        Company
-      </a>
-      <a href="/meet-the-board" className={linkClass}>
-        Meet the Board
-      </a>
-      <a href="/press" className={linkClass}>
-        Press kit
-      </a>
-      <a href="/community-outreach" className={linkClass}>
-        Community Outreach
       </a>
       <a href="/founder" className={linkClass}>
         Founder
       </a>
-      <a href="/ceo-statement" className={linkClass}>
-        CEO statement
+      <a href="/press" className={linkClass}>
+        Press
       </a>
       <a href="/accessibility" className={linkClass}>
         Accessibility

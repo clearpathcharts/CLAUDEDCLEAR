@@ -137,6 +137,15 @@ jobs:
       - name: Removed pitch, broker, and investor-relations routes
         run: npm run test:pitch-deck
 
+      - name: Removed ClearPath Cinema /tv
+        run: npm run test:cinema-tv
+
+      - name: GA4 web tracker injector
+        run: npm run test:ga-web-tracker
+
+      - name: Company valuation scenarios
+        run: npm run test:company-valuation
+
       - name: Third-party automation vendors absent from tree
         run: npm run test:no-third-party-automation
 

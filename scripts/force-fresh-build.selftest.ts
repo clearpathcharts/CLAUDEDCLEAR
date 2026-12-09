@@ -257,7 +257,6 @@ const root = process.cwd();
 const killSwitches = [
   'public/sw.js',
   'public/learn/service-worker.js',
-  'public/tv/sw.js',
 ];
 for (const rel of killSwitches) {
   const body = fs.readFileSync(path.join(root, rel), 'utf8');
@@ -266,11 +265,10 @@ for (const rel of killSwitches) {
   assert.doesNotMatch(body, /caches\.match\(|cache\.addAll\(/, `${rel} must not cache-match`);
 }
 
+assert.equal(fs.existsSync(path.join(root, 'public/tv')), false, 'public/tv permanently removed');
+
 const learnMain = fs.readFileSync(path.join(root, 'public/learn/assets/js/main.js'), 'utf8');
 assert.doesNotMatch(learnMain, /serviceWorker\.register/);
-
-const tvRegister = fs.readFileSync(path.join(root, 'public/tv/js/pwa-register.js'), 'utf8');
-assert.doesNotMatch(tvRegister, /serviceWorker\.register/);
 
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.match(indexHtml, /caches\.keys/);

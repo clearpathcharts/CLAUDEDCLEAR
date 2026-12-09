@@ -2,12 +2,11 @@ import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Lock, Eye, EyeOff, UserCheck, 
-  Sparkles, BookOpen, Users, X, GraduationCap, Menu
+  Sparkles, Users, X, Menu
 } from 'lucide-react';
 import { BrandMark } from './brand/BrandMark';
 import { loginAnonymously } from "../firebase";
 import { verifyBoardAccess } from "../api/privateAuth";
-import { TRADING_REIMAGINED_SHORT_PATH } from '../content/tradingReimaginedLanding';
 import PrivateLoginDesk from './PrivateLoginDesk';
 import GovernmentFinanceLinks from './GovernmentFinanceLinks';
 import ChooseYourPath from './ChooseYourPath';
@@ -507,46 +506,13 @@ export default function Auth() {
               </summary>
               <div className="absolute right-0 z-50 mt-2 max-h-[70vh] w-[min(92vw,20rem)] overflow-y-auto rounded-xl border border-white/15 bg-black/95 p-3 shadow-[0_12px_40px_rgba(0,0,0,0.65)]" role="navigation" aria-label="Site sections">
                 <div className="flex flex-col gap-2">
-            <a
-              href={TRADING_REIMAGINED_SHORT_PATH}
-              className="auth-nav-tab-label shrink-0 text-[#FF1493] hover:text-[#00FFFF] transition-colors border border-[#FF1493]/30 bg-[#FF1493]/10 px-2.5 py-1 rounded-lg"
-            >
-              Trading × AI
-            </a>
-            <a
-              href="/ceo-statement"
-              className="auth-nav-tab-label shrink-0 border border-[#FFD700]/35 bg-[#FFD700]/10 px-2.5 py-1 rounded-lg text-[#FFD700] hover:text-white transition-colors"
-            >
-              CEO Commitment
-            </a>
-            <a href="/about" className="auth-nav-tab-label auth-nav-lava-text shrink-0">About</a>
-            <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
-            <a href="/community-outreach" className="auth-nav-tab-label shrink-0 text-sky-300 hover:text-[#00FFFF] transition-colors border border-sky-400/30 bg-sky-500/10 px-2.5 py-1 rounded-lg">Outreach</a>
             <a href="#home" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Home</a>
-            <a href="#choose-path" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Choose Path</a>
+            <a href="#choose-path" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Four Desks</a>
             <a href="#public-chart" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Live Chart</a>
-            <a
-              href="/encyclopedia"
-              onClick={(e) => { e.preventDefault(); window.location.assign('/encyclopedia'); }}
-              className="auth-nav-tab-label shrink-0 text-[#00FFFF] hover:text-[#FF1493] transition-colors flex items-center gap-1.5 font-sans border border-[#00FFFF]/20 bg-[#00FFFF]/5 px-2.5 py-1 rounded-lg"
-            >
-              <BookOpen size={15} className="text-[#00FFFF]" aria-hidden="true" /> Encyclopedia of Finance
-            </a>
-            <a
-              href="/education"
-              onClick={(e) => { e.preventDefault(); window.location.assign('/education'); }}
-              className="auth-nav-tab-label shrink-0 text-[#B026FF] hover:text-[#00FFFF] transition-colors flex items-center gap-1.5 font-sans border border-[#B026FF]/20 bg-[#B026FF]/5 px-2.5 py-1 rounded-lg"
-            >
-              <GraduationCap size={15} className="text-[#B026FF]" aria-hidden="true" /> ClearPath Education
-            </a>
-            <a
-              href="/ui"
-              className="auth-nav-tab-label shrink-0 text-[#B026FF] hover:text-[#00FFFF] transition-colors flex items-center gap-1.5 font-sans border border-[#B026FF]/20 bg-[#B026FF]/5 px-2.5 py-1 rounded-lg"
-            >
-              UI Modes
-            </a>
-            <a href="/learn" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Learn</a>
-            <a href="/guides" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Guides</a>
+            <a href="/plans" className="auth-nav-tab-label shrink-0 text-[#00FFFF] hover:text-white transition-colors border border-[#00FFFF]/30 bg-[#00FFFF]/10 px-2.5 py-1 rounded-lg">Plans</a>
+            <a href="/about" className="auth-nav-tab-label auth-nav-lava-text shrink-0">About</a>
+            <a href="/founder" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Founder</a>
+            <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
             <a href="/faq" className="auth-nav-tab-label auth-nav-lava-text shrink-0">FAQ</a>
                 </div>
               </div>
@@ -562,48 +528,15 @@ export default function Auth() {
             </button>
           </div>
         </div>
-        {/* Desktop: full link row — enlarge all; lava on plain tabs only; 4 featured keep cyan/magenta/indigo pills */}
+        {/* Desktop: commercial-focus nav — desks + plans first; About/Founder/Press thin */}
         <div className="auth-nav-tabs-row hidden md:flex" role="navigation" aria-label="Site sections">
-          <a
-            href={TRADING_REIMAGINED_SHORT_PATH}
-            className="auth-nav-tab-label shrink-0 text-[#FF1493] hover:text-[#00FFFF] transition-colors border border-[#FF1493]/30 bg-[#FF1493]/10 px-2.5 py-1 rounded-lg"
-          >
-            Trading × AI
-          </a>
-          <a
-            href="/ceo-statement"
-            className="auth-nav-tab-label shrink-0 border border-[#FFD700]/35 bg-[#FFD700]/10 px-2.5 py-1 rounded-lg text-[#FFD700] hover:text-white transition-colors"
-          >
-            CEO Commitment
-          </a>
-          <a href="/about" className="auth-nav-tab-label auth-nav-lava-text shrink-0">About</a>
-          <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
-          <a href="/community-outreach" className="auth-nav-tab-label shrink-0 text-sky-300 hover:text-[#00FFFF] transition-colors border border-sky-400/30 bg-sky-500/10 px-2.5 py-1 rounded-lg">Outreach</a>
           <a href="#home" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Home</a>
-          <a href="#choose-path" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Choose Path</a>
+          <a href="#choose-path" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Four Desks</a>
           <a href="#public-chart" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Live Chart</a>
-          <a
-            href="/encyclopedia"
-            onClick={(e) => { e.preventDefault(); window.location.assign('/encyclopedia'); }}
-            className="auth-nav-tab-label shrink-0 text-[#00FFFF] hover:text-[#FF1493] transition-colors flex items-center gap-1.5 font-sans border border-[#00FFFF]/20 bg-[#00FFFF]/5 px-2.5 py-1 rounded-lg"
-          >
-            <BookOpen size={15} className="text-[#00FFFF]" aria-hidden="true" /> Encyclopedia of Finance
-          </a>
-          <a
-            href="/education"
-            onClick={(e) => { e.preventDefault(); window.location.assign('/education'); }}
-            className="auth-nav-tab-label shrink-0 text-[#B026FF] hover:text-[#00FFFF] transition-colors flex items-center gap-1.5 font-sans border border-[#B026FF]/20 bg-[#B026FF]/5 px-2.5 py-1 rounded-lg"
-          >
-            <GraduationCap size={15} className="text-[#B026FF]" aria-hidden="true" /> ClearPath Education
-          </a>
-          <a
-            href="/ui"
-            className="auth-nav-tab-label shrink-0 text-[#B026FF] hover:text-[#00FFFF] transition-colors flex items-center gap-1.5 font-sans border border-[#B026FF]/20 bg-[#B026FF]/5 px-2.5 py-1 rounded-lg"
-          >
-            UI Modes
-          </a>
-          <a href="/learn" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Learn</a>
-          <a href="/guides" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Guides</a>
+          <a href="/plans" className="auth-nav-tab-label shrink-0 text-[#00FFFF] hover:text-white transition-colors border border-[#00FFFF]/30 bg-[#00FFFF]/10 px-2.5 py-1 rounded-lg">Plans</a>
+          <a href="/about" className="auth-nav-tab-label auth-nav-lava-text shrink-0">About</a>
+          <a href="/founder" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Founder</a>
+          <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
           <a href="/faq" className="auth-nav-tab-label auth-nav-lava-text shrink-0">FAQ</a>
         </div>
       </nav>
@@ -692,8 +625,11 @@ export default function Auth() {
 
         {/* Glassmorphic Subheadline Header */}
         <h2 className="hero-subtitle text-lg sm:text-2xl text-[#00FFFF] font-mono tracking-widest uppercase mt-6 mb-4 max-w-3xl text-neon-glow leading-normal font-bold">
-          THERE IS NO SUCH THING AS ONE CHART FOR EVERY MIND.
+          ONE CHART SITE. FOUR DESKS. NOT A BROKERAGE.
         </h2>
+        <p className="max-w-2xl text-sm sm:text-base text-zinc-300 leading-relaxed">
+          Analysis-first market terminals for Institutional, Fundamental, Retail, and Neurodivergent traders — sold as membership SaaS.
+        </p>
 
         {/* Interactive Buttons Container */}
         <div className="flex flex-col md:flex-row items-center gap-4 mt-10 w-full max-w-3xl mx-auto justify-center z-30">
@@ -705,20 +641,16 @@ export default function Auth() {
             CREATE PRIVATE ACCOUNT
           </button>
           <a
-            href="/encyclopedia"
-            onClick={(e) => { e.preventDefault(); window.location.assign('/encyclopedia'); }}
+            href="/plans"
             className="w-full md:w-auto px-6 py-4 bg-[#00FFFF]/10 hover:bg-[#00FFFF]/25 border border-[#00FFFF]/40 hover:border-[#00FFFF] text-[#00FFFF] text-xs font-black uppercase tracking-widest rounded-2xl shadow-[0_0_15px_rgba(0,255,255,0.15)] hover:scale-[1.02] transition-colors text-center flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
           >
-            <BookOpen size={14} className="text-[#00FFFF]" />
-            OPEN ENCYCLOPEDIA OF FINANCE
+            VIEW MEMBERSHIP PLANS
           </a>
           <a
-            href="/education"
-            onClick={(e) => { e.preventDefault(); window.location.assign('/education'); }}
+            href="#choose-path"
             className="w-full md:w-auto px-6 py-4 bg-[#B026FF]/10 hover:bg-[#B026FF]/25 border border-[#B026FF]/40 hover:border-[#B026FF] text-[#B026FF] text-xs font-black uppercase tracking-widest rounded-2xl transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
           >
-            <GraduationCap size={14} className="text-[#B026FF]" />
-            OPEN CLEARPATH EDUCATION
+            CHOOSE YOUR DESK
           </a>
         </div>
 
@@ -862,56 +794,26 @@ export default function Auth() {
             className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] font-mono uppercase tracking-widest mb-2"
             aria-label="Site and accessibility links"
           >
+            <a href="/plans" className="text-[#00FFFF] hover:text-white transition-colors font-bold">
+              Plans
+            </a>
+            <a href="/about" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
+              About
+            </a>
+            <a href="/founder" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
+              Founder
+            </a>
+            <a href="/press" className="text-zinc-400 hover:text-[#FF1493] transition-colors">
+              Press
+            </a>
             <a
               href="/accessibility"
               className="text-[#00FFFF] hover:text-white transition-colors font-bold"
             >
               Accessibility · WCAG
             </a>
-            <a href="/ui" className="text-zinc-300 hover:text-[#B026FF] transition-colors">
-              Accessible UI Modes
-            </a>
-            <a href="/if-trading-and-chatgpt-had-a-baby" className="text-[#FF1493] hover:text-[#00FFFF] transition-colors font-bold">
-              Trading × AI
-            </a>
-            <a href="/about" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
-              About ClearPath
-            </a>
-            <a href="/company" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
-              Company
-            </a>
-            <a href="/meet-the-board" className="text-[#FFD700] hover:text-[#00FFFF] transition-colors font-bold">
-              Meet the Board
-            </a>
-            <a href="/ceo-statement" className="text-[#FFD700] hover:text-white transition-colors font-bold">
-              CEO Commitment
-            </a>
-            <a href="/press" className="text-zinc-400 hover:text-[#FF1493] transition-colors">
-              Press kit
-            </a>
-            <a href="/community-outreach" className="text-sky-300 hover:text-[#00FFFF] transition-colors font-bold">
-              Community Outreach
-            </a>
-            <a href="/learn" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
-              Learn
-            </a>
-            <a href="/guides" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
-              Guides
-            </a>
-            <a href="/glossary" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
-              Glossary
-            </a>
             <a href="/faq" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
               FAQ
-            </a>
-            <a href="/education" className="text-zinc-400 hover:text-[#B026FF] transition-colors">
-              Education
-            </a>
-            <a href="/communities" className="text-zinc-400 hover:text-[#FF1493] transition-colors">
-              Communities
-            </a>
-            <a href="/tools/position-size" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
-              Position Size
             </a>
             <a href="/platform-scope.html" className="text-zinc-500 hover:text-zinc-300 transition-colors">
               Platform Scope

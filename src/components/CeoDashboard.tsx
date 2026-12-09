@@ -16,10 +16,10 @@ import { useFounderAccess } from '../hooks/useFounderAccess';
 import { logoutPrivateAccount } from '../api/privateAuth';
 import { GITHUB_SOURCE_ZIP_URL } from '../lib/sourceRepo';
 import ChooseYourPath from './ChooseYourPath';
-import CeoHiddenFeatures from './CeoHiddenFeatures';
 import MarketingCampaignDesk from './MarketingCampaignDesk';
 import MarketingDepartment from './marketing/MarketingDepartment';
 import CeoCommunityOutreachAdmin from './ceo/CeoCommunityOutreachAdmin';
+import CeoCompanyValuation from './ceo/CeoCompanyValuation';
 import { navigateToDesk, TRADER_DESK_STORAGE_KEY } from '../lib/traderDesks';
 
 type SafePrivateMemberRow = {
@@ -925,7 +925,7 @@ export default function CeoDashboard() {
         </p>
       ) : null}
 
-      <CeoHiddenFeatures />
+      <CeoCompanyValuation />
 
       <ChooseYourPath onChoosePath={navigateToDesk} />
 

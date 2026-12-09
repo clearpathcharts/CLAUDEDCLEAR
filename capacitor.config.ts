@@ -5,7 +5,7 @@ const productionServerUrl = process.env.CAPACITOR_SERVER_URL?.trim();
 
 const config: CapacitorConfig = {
   appId: 'com.clearpath.cpms',
-  appName: 'ClearPath Cinema',
+  appName: 'ClearPath Trader',
   webDir: 'dist',
   server: {
     androidScheme: 'https',

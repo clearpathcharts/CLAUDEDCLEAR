@@ -19,7 +19,6 @@ export type SectionGuideId =
   | 'ClearPathEducation'
   | 'LiteracyOS'
   | 'Encyclopedia'
-  | 'CpmsApk'
   | 'Biography'
   | 'AffiliateNetwork';
 
@@ -617,63 +616,6 @@ export const SECTION_GUIDES: Record<SectionGuideId, SectionGuideEntry> = {
         flow: 'Return to sidebar + article composition. Soft fade.',
         narration:
           'Calm tip: one sidebar topic, one level tab, ask the tutor only when needed. Depth without overwhelm.',
-      },
-    ]
-  ),
-
-  CpmsApk: entry(
-    'CpmsApk',
-    'Cinema',
-    'Seven short clips for ClearPath Cinema — find a title, play, and return to your desk.',
-    [
-      {
-        id: '01-what-it-is',
-        title: 'What Cinema is',
-        flow: 'ClearPath Cinema library — large video stage energy, pantry shelf of titles, soft ambient cyan.',
-        narration:
-          'ClearPath Cinema is where platform educational media lives — watch without leaving the terminal.',
-      },
-      {
-        id: '02-library',
-        title: 'Library and search',
-        flow: 'Brand header, library search field, A+/A− text scale controls. Calm browsing UI.',
-        narration:
-          'Search the library, and use text size controls if reading chrome feels small.',
-      },
-      {
-        id: '03-where-to-click',
-        title: 'Where to click',
-        flow: 'Featured hero soft-highlights Play Masterclass / Watch. Thumbnail shelf waits below.',
-        narration:
-          'Start with the featured title, or pick any thumbnail from the shelves below.',
-      },
-      {
-        id: '04-what-you-see',
-        title: 'What you will see',
-        flow: 'Full in-app player — seek bar, fullscreen. Direct stream / HLS feel. No YouTube iframe chrome.',
-        narration:
-          'Videos play here in ClearPath’s player — seek, fullscreen, then exit when you are done.',
-      },
-      {
-        id: '05-continue-watching',
-        title: 'Continue Watching',
-        flow: 'Continue Watching row and category shelves. Soft horizontal browse.',
-        narration:
-          'Continue Watching keeps recent titles close. Categories help you browse by theme.',
-      },
-      {
-        id: '06-media-cabinet-note',
-        title: 'Members vs cabinet',
-        flow: 'Member browse/play focus. Tiny calm note that Media Cabinet is founder tooling — not needed for watching.',
-        narration:
-          'Members browse and play. Founder media tools stay out of the way unless you need them.',
-      },
-      {
-        id: '07-calm-tip',
-        title: 'Calm tip',
-        flow: 'Still player frame fading to black with soft cyan residual. End.',
-        narration:
-          'Calm tip: choose one title, watch with full attention, then return to Charts or Education.',
       },
     ]
   ),

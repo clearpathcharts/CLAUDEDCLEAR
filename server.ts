@@ -404,6 +404,7 @@ async function startServer() {
             scriptSrc: [
               "'self'",
               'https://tracker.metricool.com',
+              'https://www.googletagmanager.com',
               (_req, res) => `'nonce-${String((res as express.Response).locals.cspNonce || '')}'`,
             ],
             styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdnjs.cloudflare.com'],
@@ -414,6 +415,9 @@ async function startServer() {
               'https:',
               'https://tracker.metricool.com',
               'https://*.metricool.com',
+              'https://www.google-analytics.com',
+              'https://*.google-analytics.com',
+              'https://www.googletagmanager.com',
               'wss:',
               'https://*.googleapis.com',
               'https://*.firebaseio.com',
@@ -543,7 +547,9 @@ async function startServer() {
       pathLower === '/brokers' ||
       pathLower.startsWith('/brokers/') ||
       pathLower === '/broker-connect' ||
-      pathLower.startsWith('/broker-connect/')
+      pathLower.startsWith('/broker-connect/') ||
+      pathLower === '/tv' ||
+      pathLower.startsWith('/tv/')
     ) {
       res.setHeader('Cache-Control', 'no-store');
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
