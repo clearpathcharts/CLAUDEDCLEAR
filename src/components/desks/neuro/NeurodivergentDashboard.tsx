@@ -32,6 +32,7 @@ import {
   readInitialNeuroProfile,
 } from './neuroProfile';
 import { TimeframeMenu } from '../../charts/TimeframeMenu';
+import { ChartBackgroundToggle } from '../../charts/ChartBackgroundToggle';
 const WL_KEY = 'clearpath_neuro_watchlists_v1';
 const WL_ACTIVE_KEY = 'clearpath_neuro_active_watchlist_v1';
 
@@ -354,6 +355,12 @@ export default function NeurodivergentDashboard() {
               })}
             </div>
           ) : null}
+          <div
+            className="border-t border-white/10 px-3 py-3"
+            data-neuro-chart-appearance=""
+          >
+            <ChartBackgroundToggle prominent />
+          </div>
         </section>
       )}
 
@@ -516,7 +523,10 @@ export default function NeurodivergentDashboard() {
             <h2 className="text-sm font-black uppercase tracking-[0.16em]" style={{ color: theme.borderA }}>
               Primary Chart
             </h2>
-            <TimeframeMenu tone="desk" value={timeframe} onChange={setTimeframe} />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <TimeframeMenu tone="desk" value={timeframe} onChange={setTimeframe} />
+              <ChartBackgroundToggle compact />
+            </div>
             {intel.candleError ? (
               <p className="font-mono text-sm text-rose-400">{intel.candleError}</p>
             ) : null}

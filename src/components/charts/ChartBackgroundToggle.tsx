@@ -1,73 +1,98 @@
 import React from "react";
-import { useChartBackgroundMode } from "../../hooks/useChartBackgroundMode";
-import type { ChartBackgroundMode } from "../../lib/charts/chartBackground";
-
-const OPTIONS: { id: ChartBackgroundMode; label: string }[] = [
-  { id: "white", label: "White" },
-  { id: "black", label: "Black" },
-  { id: "profile", label: "Theme" },
-];
+import { useChartAppearance } from "../../hooks/useChartAppearance";
+import {
+  CHART_APPEARANCE_OPTIONS,
+  type ChartAppearanceId,
+} from "../../lib/charts/chartAppearance";
 
 export function ChartBackgroundToggle({
   compact = false,
+  prominent = false,
 }: {
   compact?: boolean;
+  /** Larger labels + helper copy for Neurodivergent desk. */
+  prominent?: boolean;
 }) {
-  const [mode, setMode] = useChartBackgroundMode();
+  const [appearance, setAppearance] = useChartAppearance();
 
   return (
     <div
-      role="group"
-      aria-label="Chart background"
-      className={`flex items-center ${compact ? "gap-0.5" : "gap-1"}`}
+      role="radiogroup"
+      aria-label="Chart appearance"
+      className={`flex flex-col ${prominent ? "gap-2" : "gap-1"}`}
+      data-chart-appearance-picker={prominent ? "prominent" : "compact"}
     >
-      {OPTIONS.map((opt) => {
-        const active = mode === opt.id;
-        return (
-          <button
-            key={opt.id}
-            type="button"
-            aria-pressed={active}
-            onClick={() => setMode(opt.id)}
-            className={`rounded-md border uppercase font-mono font-black tracking-wider cursor-pointer transition-all ${
-              compact ? "h-7 px-1.5 text-[8px]" : "h-8 px-2 text-[9px]"
-            }`}
-            style={{
-              color: active ? "#ffffff" : "rgba(255,255,255,0.7)",
-              borderColor: active
-                ? opt.id === "white"
-                  ? "#e5e7eb"
-                  : opt.id === "black"
-                    ? "#00D9FF"
-                    : "#FF007F"
-                : "rgba(255,255,255,0.15)",
-              background:
-                opt.id === "white"
-                  ? active
-                    ? "#ffffff"
-                    : "rgba(255,255,255,0.12)"
-                  : opt.id === "black"
-                    ? active
-                      ? "#000000"
-                      : "rgba(0,0,0,0.55)"
-                    : active
-                      ? "linear-gradient(135deg, #FF007F 0%, #FF4500 60%, #3a0000 100%)"
-                      : "rgba(10, 10, 18, 0.5)",
-              boxShadow: active
-                ? opt.id === "white"
-                  ? "0 0 10px rgba(255,255,255,0.45)"
-                  : opt.id === "black"
-                    ? "0 0 10px rgba(0,217,255,0.35)"
-                    : "0 0 10px rgba(255,0,127,0.45)"
-                : "none",
-            }}
-          >
-            <span style={{ color: opt.id === "white" ? (active ? "#111827" : "#e5e7eb") : undefined }}>
+      {prominent ? (
+        <div className="flex flex-col gap-0.5">
+          <span className="text-sm font-black uppercase tracking-[0.16em] text-zinc-200">
+            Chart appearance
+          </span>
+          <span className="text-xs font-bold text-zinc-400">
+            Black, white, or gray backgrounds for light sensitivity and contrast
+          </span>
+        </div>
+      ) : null}
+      <div
+        className={`flex flex-wrap items-center ${
+          compact && !prominent ? "gap-0.5" : "gap-1"
+        }`}
+      >
+        {CHART_APPEARANCE_OPTIONS.map((opt) => {
+          const active = appearance === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              aria-label={`${opt.label} chart appearance. ${opt.description}`}
+              title={opt.description}
+              onClick={() => setAppearance(opt.id as ChartAppearanceId)}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                  e.preventDefault();
+                  const idx = CHART_APPEARANCE_OPTIONS.findIndex((o) => o.id === appearance);
+                  const next =
+                    CHART_APPEARANCE_OPTIONS[(idx + 1) % CHART_APPEARANCE_OPTIONS.length];
+                  setAppearance(next.id);
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  const idx = CHART_APPEARANCE_OPTIONS.findIndex((o) => o.id === appearance);
+                  const prev =
+                    CHART_APPEARANCE_OPTIONS[
+                      (idx - 1 + CHART_APPEARANCE_OPTIONS.length) %
+                        CHART_APPEARANCE_OPTIONS.length
+                    ];
+                  setAppearance(prev.id);
+                }
+              }}
+              className={`rounded-md border font-mono font-black uppercase tracking-wider cursor-pointer transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
+                prominent
+                  ? "h-10 px-3 text-[11px]"
+                  : compact
+                    ? "h-7 px-1.5 text-[8px]"
+                    : "h-8 px-2 text-[9px]"
+              }`}
+              style={{
+                color: isDarkSwatch(opt.id) ? "#F8FAFC" : "#111827",
+                borderColor: active
+                  ? opt.id === "white"
+                    ? "#111827"
+                    : "#00D9FF"
+                  : "rgba(255,255,255,0.2)",
+                background: opt.background,
+                boxShadow: active ? "0 0 0 2px rgba(0,217,255,0.55)" : "none",
+              }}
+            >
               {opt.label}
-            </span>
-          </button>
-        );
-      })}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
+}
+
+function isDarkSwatch(id: ChartAppearanceId): boolean {
+  return id === "black" || id === "charcoal";
 }

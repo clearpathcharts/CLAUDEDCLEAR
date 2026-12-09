@@ -20,6 +20,7 @@ import { useDeskMonitorSync } from '../../../hooks/useDeskMonitorSync';
 import { useDeskHold } from '../DeskHoldScope';
 import { deskSectionOpen } from '../heldMeta';
 import { DeskChartFill } from '../DeskChartFill';
+import { ChartBackgroundToggle } from '../../charts/ChartBackgroundToggle';
 import {
   cotFeedChip,
   formatCotAgeLabel,
@@ -275,7 +276,10 @@ export default function InstitutionalDashboard() {
                   <span className="ml-2 text-[var(--desk-cyan)]">{formatStructurePrice(mark)}</span>
                 )}
               </p>
-              <TimeframeMenu compact tone="desk" value={timeframe} onChange={setTimeframe} />
+              <div className="flex flex-wrap items-center gap-2">
+                <ChartBackgroundToggle compact />
+                <TimeframeMenu compact tone="desk" value={timeframe} onChange={setTimeframe} />
+              </div>
             </div>
             <ChartSymbolSearch
               placeholder="Load any market…"

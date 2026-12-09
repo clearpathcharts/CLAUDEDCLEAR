@@ -54,6 +54,11 @@ import { chartTimeframeStepSeconds } from "../../constants/chartTimeframes";
 import { nextChartPixelSize } from "../../lib/charts/chartResize";
 import { chartBackgroundColors } from "../../lib/charts/chartBackground";
 import { useChartBackgroundMode } from "../../hooks/useChartBackgroundMode";
+import { useChartAppearance } from "../../hooks/useChartAppearance";
+import {
+  chartAppearancePaint,
+  isLightChartAppearance,
+} from "../../lib/charts/chartAppearance";
 import { useChartColorPreference } from "../../hooks/useChartColorPreference";
 import {
   CEO_DAILY_TRADING_COLORS,
@@ -503,29 +508,24 @@ export const LightweightCandles = memo(function LightweightCandles({
   // When returning to 'calm_focus', we restore the user's custom-selected chart theme safely.
   const activeCustomTheme = (safeProfileId === "calm_focus") ? (customTheme || savedTheme) : null;
   const [backgroundMode] = useChartBackgroundMode();
+  const [appearanceId] = useChartAppearance();
+  const appearance = useMemo(() => chartAppearancePaint(appearanceId), [appearanceId]);
   const colorPref = useChartColorPreference();
   const profileOwnsLook = safeProfileId !== "calm_focus";
   const useCeoDaily = colorPref.ceoDaily && !profileOwnsLook;
   const paint = useMemo(() => {
     const fallback = {
-      background: activeCustomTheme?.background || profile.bgBottom,
-      text: activeCustomTheme?.text || profile.text,
-      grid: activeCustomTheme?.grid || profile.grid,
+      background: appearance.background,
+      text: appearance.text,
+      grid: appearance.grid,
     };
     const chosenBg = useCeoDaily
       ? colorPref.backgroundHex || CEO_DAILY_TRADING_COLORS.chartBackground
-      : profileOwnsLook
-        ? null
-        : colorPref.backgroundHex;
+      : colorPref.backgroundHex;
+    // Appearance is the accessibility base (black/gray/white). Custom hex and
+    // CEO daily still win when set. Desk paint can tint on top. Sensory
+    // profiles keep chrome/glow; chart canvas follows appearance for glare.
     const base = chartBackgroundColors(backgroundMode, fallback, chosenBg);
-    if (profileOwnsLook) {
-      return {
-        background: profile.bgBottom,
-        text: profile.text,
-        grid: profile.grid,
-        frame: undefined as string | undefined,
-      };
-    }
     if (useCeoDaily || colorPref.backgroundHex) {
       const background = base.background;
       return {
@@ -537,6 +537,10 @@ export const LightweightCandles = memo(function LightweightCandles({
           : base.text,
         grid: useCeoDaily ? CEO_DAILY_TRADING_COLORS.chartGrid : base.grid,
         frame: useCeoDaily ? CEO_DAILY_TRADING_COLORS.secondaryBackground : undefined,
+        candleUp: appearance.candleUp,
+        candleDown: appearance.candleDown,
+        volumeUp: appearance.volumeUp,
+        volumeDown: appearance.volumeDown,
       };
     }
     return {
@@ -544,8 +548,12 @@ export const LightweightCandles = memo(function LightweightCandles({
       text: visualPaint?.text || base.text,
       grid: visualPaint?.grid || base.grid,
       frame: undefined as string | undefined,
+      candleUp: visualPaint?.candleUp || appearance.candleUp,
+      candleDown: visualPaint?.candleDown || appearance.candleDown,
+      volumeUp: appearance.volumeUp,
+      volumeDown: appearance.volumeDown,
     };
-  }, [backgroundMode, activeCustomTheme, profile, profileOwnsLook, useCeoDaily, visualPaint, colorPref.backgroundHex]);
+  }, [backgroundMode, appearance, useCeoDaily, visualPaint, colorPref.backgroundHex]);
 
   // Use custom theme if provided, otherwise fallback to profile-based theme
   const theme = useMemo(() => {
@@ -603,10 +611,12 @@ export const LightweightCandles = memo(function LightweightCandles({
       rightPriceScale: {
         ...defaultTheme.rightPriceScale,
         ...CHART_PRICE_SCALE_GESTURE,
+        borderColor: paint.grid,
       },
       timeScale: {
         ...defaultTheme.timeScale,
         ...CHART_TIME_SCALE_GESTURE,
+        borderColor: paint.grid,
       },
       // Phone stacked charts keep vertTouchDrag off so a vertical swipe can
       // snap to the next full-screen slot. Expanded / desktop / tablet keep
@@ -639,6 +649,8 @@ export const LightweightCandles = memo(function LightweightCandles({
       };
     }
 
+    // Appearance supplies contrast-safe candle/volume inks. CEO daily and desk
+    // paint still win when set. Gold-bar / up-down signal logic is unchanged.
     const rawCandleColors = useCeoDaily
       ? {
           upColor: CEO_DAILY_TRADING_COLORS.bullishCandle,
@@ -648,27 +660,18 @@ export const LightweightCandles = memo(function LightweightCandles({
           borderUpColor: CEO_DAILY_TRADING_COLORS.bullishCandle,
           borderDownColor: CEO_DAILY_TRADING_COLORS.bearishCandle,
         }
-      : profileOwnsLook
-        ? {
-            upColor: profile.upColor,
-            downColor: profile.downColor,
-            wickUpColor: profile.wickUpColor,
-            wickDownColor: profile.wickDownColor,
-            borderUpColor: profile.borderUpColor,
-            borderDownColor: profile.borderDownColor,
-          }
-        : {
-          upColor: visualPaint?.candleUp || (activeCustomTheme ? (activeCustomTheme.upColor || activeCustomTheme.candleUp) : theme.candleSeries.upColor),
-          downColor: visualPaint?.candleDown || (activeCustomTheme ? (activeCustomTheme.downColor || activeCustomTheme.candleDown) : theme.candleSeries.downColor),
-          wickUpColor: visualPaint?.candleUp || (activeCustomTheme ? (activeCustomTheme.wickUpColor || activeCustomTheme.wickUp || activeCustomTheme.upColor || activeCustomTheme.candleUp) : theme.candleSeries.wickUpColor),
-          wickDownColor: visualPaint?.candleDown || (activeCustomTheme ? (activeCustomTheme.wickDownColor || activeCustomTheme.wickDown || activeCustomTheme.downColor || activeCustomTheme.candleDown) : theme.candleSeries.wickDownColor),
-          borderUpColor: visualPaint?.candleUp || (activeCustomTheme ? (activeCustomTheme.borderUpColor || activeCustomTheme.borderUp || activeCustomTheme.upColor || activeCustomTheme.candleUp) : theme.candleSeries.borderUpColor),
-          borderDownColor: visualPaint?.candleDown || (activeCustomTheme ? (activeCustomTheme.borderDownColor || activeCustomTheme.borderDown || activeCustomTheme.downColor || activeCustomTheme.candleDown) : theme.candleSeries.borderDownColor),
+      : {
+          upColor: visualPaint?.candleUp || paint.candleUp,
+          downColor: visualPaint?.candleDown || paint.candleDown,
+          wickUpColor: visualPaint?.candleUp || paint.candleUp,
+          wickDownColor: visualPaint?.candleDown || paint.candleDown,
+          borderUpColor: visualPaint?.candleUp || paint.candleUp,
+          borderDownColor: visualPaint?.candleDown || paint.candleDown,
         };
-    // CEO daily colors keep a brighter wick than the body. A chosen neuro profile keeps its own inks.
+    // CEO daily colors keep a brighter wick than the body.
     const vividCandles = useCeoDaily
       ? { ...rawCandleColors, borderVisible: false as const }
-      : cleanCandleSeriesOptions(rawCandleColors, profileOwnsLook ? 0 : (activeCustomTheme ? 1.05 : 0));
+      : cleanCandleSeriesOptions(rawCandleColors, activeCustomTheme ? 1.05 : 0);
     candleColorsRef.current = { up: vividCandles.upColor, down: vividCandles.downColor };
 
     const series = addStyledPriceSeries(chart, seriesStyle, vividCandles);
@@ -1411,7 +1414,7 @@ export const LightweightCandles = memo(function LightweightCandles({
   // NOTE: `data` is read via dataRef so parent array identity (quotes/search
   // re-renders) cannot remount the chart. `error` is also omitted — re-running
   // the effect on error changes caused a chart-rebuild/refetch loop.
-  }, [replayMode, profile, theme, activeCustomTheme, defaultTheme, timeframe, sym, userTier, takeSnapshotRef, visible, activeIndicators.join(","), showMineIndicator, mineIndicatorName, JSON.stringify(ichimokuSettings), seriesStyle, JSON.stringify(visualPaint ?? null), colorPref.ceoDaily]);
+  }, [replayMode, profile, theme, activeCustomTheme, defaultTheme, timeframe, sym, userTier, takeSnapshotRef, visible, activeIndicators.join(","), showMineIndicator, mineIndicatorName, JSON.stringify(ichimokuSettings), seriesStyle, JSON.stringify(visualPaint ?? null), colorPref.ceoDaily, appearanceId, paint.candleUp, paint.candleDown]);
 
   // Live parent candles: update series in place — never remount the chart.
   useEffect(() => {
@@ -1520,6 +1523,8 @@ export const LightweightCandles = memo(function LightweightCandles({
           vertLines: { color: paint.grid },
           horzLines: { color: paint.grid },
         },
+        rightPriceScale: { borderColor: paint.grid },
+        timeScale: { borderColor: paint.grid },
       });
     } catch (err) {
       if (isChartDisposedError(err)) return;
@@ -1789,9 +1794,9 @@ export const LightweightCandles = memo(function LightweightCandles({
               type="button"
               className="mt-1 rounded-md border px-3 py-1.5 text-xs font-bold uppercase tracking-wide hover:opacity-90"
               style={{
-                borderColor: backgroundMode === "white" ? "#111827" : "rgba(34,211,238,0.4)",
-                backgroundColor: backgroundMode === "white" ? "rgba(17,24,39,0.06)" : "rgba(6,182,212,0.1)",
-                color: backgroundMode === "white" ? "#111827" : "#67e8f9",
+                borderColor: isLightChartAppearance(appearanceId) ? "#111827" : "rgba(34,211,238,0.4)",
+                backgroundColor: isLightChartAppearance(appearanceId) ? "rgba(17,24,39,0.06)" : "rgba(6,182,212,0.1)",
+                color: isLightChartAppearance(appearanceId) ? "#111827" : "#67e8f9",
               }}
               onClick={() => {
                 setError(null);
