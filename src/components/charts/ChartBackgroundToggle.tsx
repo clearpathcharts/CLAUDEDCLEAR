@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { useChartAppearance } from "../../hooks/useChartAppearance";
 import {
   CHART_APPEARANCE_OPTIONS,
@@ -14,6 +14,15 @@ export function ChartBackgroundToggle({
   prominent?: boolean;
 }) {
   const [appearance, setAppearance] = useChartAppearance();
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const moveTo = (index: number) => {
+    const len = CHART_APPEARANCE_OPTIONS.length;
+    const nextIndex = ((index % len) + len) % len;
+    const next = CHART_APPEARANCE_OPTIONS[nextIndex];
+    setAppearance(next.id);
+    requestAnimationFrame(() => buttonRefs.current[nextIndex]?.focus());
+  };
 
   return (
     <div
@@ -37,33 +46,34 @@ export function ChartBackgroundToggle({
           compact && !prominent ? "gap-0.5" : "gap-1"
         }`}
       >
-        {CHART_APPEARANCE_OPTIONS.map((opt) => {
+        {CHART_APPEARANCE_OPTIONS.map((opt, index) => {
           const active = appearance === opt.id;
           return (
             <button
               key={opt.id}
+              ref={(el) => {
+                buttonRefs.current[index] = el;
+              }}
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={active ? 0 : -1}
               aria-label={`${opt.label} chart appearance. ${opt.description}`}
               title={opt.description}
               onClick={() => setAppearance(opt.id as ChartAppearanceId)}
               onKeyDown={(e) => {
                 if (e.key === "ArrowRight" || e.key === "ArrowDown") {
                   e.preventDefault();
-                  const idx = CHART_APPEARANCE_OPTIONS.findIndex((o) => o.id === appearance);
-                  const next =
-                    CHART_APPEARANCE_OPTIONS[(idx + 1) % CHART_APPEARANCE_OPTIONS.length];
-                  setAppearance(next.id);
+                  moveTo(index + 1);
                 } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
                   e.preventDefault();
-                  const idx = CHART_APPEARANCE_OPTIONS.findIndex((o) => o.id === appearance);
-                  const prev =
-                    CHART_APPEARANCE_OPTIONS[
-                      (idx - 1 + CHART_APPEARANCE_OPTIONS.length) %
-                        CHART_APPEARANCE_OPTIONS.length
-                    ];
-                  setAppearance(prev.id);
+                  moveTo(index - 1);
+                } else if (e.key === "Home") {
+                  e.preventDefault();
+                  moveTo(0);
+                } else if (e.key === "End") {
+                  e.preventDefault();
+                  moveTo(CHART_APPEARANCE_OPTIONS.length - 1);
                 }
               }}
               className={`rounded-md border font-mono font-black uppercase tracking-wider cursor-pointer transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${

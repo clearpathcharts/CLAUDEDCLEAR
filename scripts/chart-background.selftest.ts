@@ -124,7 +124,16 @@ assert.match(toggle, /aria-label="Chart appearance"/);
 assert.match(toggle, /role="radiogroup"/);
 assert.match(toggle, /role="radio"/);
 assert.match(toggle, /prominent/);
+assert.match(toggle, /tabIndex=\{active \? 0 : -1\}/);
+assert.match(toggle, /moveTo/);
 assert.equal(CHART_APPEARANCE_OPTIONS.map((o) => o.label).join(','), 'Black,Charcoal,Mid gray,Light gray,White');
+
+assert.match(candles, /appearance candle restyle skipped/);
+assert.doesNotMatch(
+  candles,
+  /colorPref\.ceoDaily, appearanceId, paint\.candleUp, paint\.candleDown\]/,
+);
+assert.match(candles, /activeCustomTheme\.upColor \|\| activeCustomTheme\.candleUp/);
 
 const appearanceLib = fs.readFileSync(path.join(root, 'src/lib/charts/chartAppearance.ts'), 'utf8');
 assert.match(appearanceLib, /clearpath_chart_appearance_v1/);
