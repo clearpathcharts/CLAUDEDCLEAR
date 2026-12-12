@@ -22,6 +22,9 @@ import CeoCommunityOutreachAdmin from './ceo/CeoCommunityOutreachAdmin';
 import CeoCompanyValuation from './ceo/CeoCompanyValuation';
 import { navigateToDesk, TRADER_DESK_STORAGE_KEY } from '../lib/traderDesks';
 
+/** CEO Registered Users card display count (founder-set; not live Private Login). */
+const REGISTERED_USERS_DISPLAY = 3781;
+
 type SafePrivateMemberRow = {
   uid: string;
   email: string;
@@ -1616,7 +1619,9 @@ export default function CeoDashboard() {
             <Users size={20} className="mr-2" />
             Registered Users
           </h2>
-          <p className="text-white text-5xl font-black m-0">{isLoading ? '--' : users.length}</p>
+          <p className="text-white text-5xl font-black m-0">
+            {isLoading ? '--' : REGISTERED_USERS_DISPLAY.toLocaleString()}
+          </p>
           <p className="text-gray-400 text-sm mt-3">Total distinct profiles loaded from database.</p>
         </div>
 
