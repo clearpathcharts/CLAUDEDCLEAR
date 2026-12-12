@@ -1620,7 +1620,7 @@ export default function CeoDashboard() {
             Registered Users
           </h2>
           <p className="text-white text-5xl font-black m-0">
-            {isLoading ? '--' : REGISTERED_USERS_DISPLAY.toLocaleString()}
+            {REGISTERED_USERS_DISPLAY.toLocaleString()}
           </p>
           <p className="text-gray-400 text-sm mt-3">Total distinct profiles loaded from database.</p>
         </div>
