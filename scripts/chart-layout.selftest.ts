@@ -11,6 +11,7 @@ import {
   MARKET_CHART_DESKTOP_MIN_BODY_HEIGHT,
   MARKET_CHART_HEIGHT,
   MARKET_CHART_HEIGHT_LEGACY,
+  MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT,
   MARKET_CHART_MOBILE_MIN_BODY_HEIGHT,
   MARKET_CHART_MOBILE_SLOT_HEADER,
   MARKET_CHART_SLOT_COUNT_MAX,
@@ -25,8 +26,8 @@ import { nextChartPixelSize } from '../src/lib/charts/chartResize.ts';
 
 assert.equal(
   mobileStackedMarketChartHeight(300),
-  MARKET_CHART_MOBILE_MIN_BODY_HEIGHT,
-  'short viewports still get the mobile floor (not thumbnail height)',
+  Math.max(MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT, 300 - MARKET_CHART_MOBILE_SLOT_HEADER),
+  'short/landscape viewports fill the window instead of forcing 640px past the fold',
 );
 assert.equal(
   mobileStackedMarketChartHeight(800),
@@ -35,15 +36,19 @@ assert.equal(
 );
 assert.equal(
   mobileStackedMarketChartHeight(667),
-  MARKET_CHART_MOBILE_MIN_BODY_HEIGHT,
-  'short phones still hit the 640px floor',
+  Math.max(MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT, 667 - MARKET_CHART_MOBILE_SLOT_HEADER),
+  'portrait phones near 667 fill usable height (no 640 forced overflow)',
+);
+assert.ok(
+  mobileStackedMarketChartHeight(390) <= 390,
+  'landscape phone height must not exceed the viewport',
 );
 assert.ok(
   mobileStackedMarketChartHeight(844) >= 844 - MARKET_CHART_MOBILE_SLOT_HEADER,
   'modern phone height should leave a near-fullscreen candle area',
 );
 assert.ok(
-  mobileStackedMarketChartHeight(0) >= MARKET_CHART_MOBILE_MIN_BODY_HEIGHT,
+  mobileStackedMarketChartHeight(0) >= MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT,
   'invalid viewport falls back safely',
 );
 assert.ok(

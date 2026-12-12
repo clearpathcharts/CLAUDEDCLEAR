@@ -21,14 +21,15 @@ interface ChartPatternHudProps {
   scan: PatternScanResult | null;
   onClose?: () => void;
   onDismissPattern?: (key: string) => void;
-  /** Inline = document flow off the candles (phones). Overlay = on-canvas card (desktop). */
+  /**
+   * overlay = float on the candle canvas (phones + desktop).
+   * inline kept for callers that still want document-flow panels.
+   */
   placement?: 'overlay' | 'inline';
 }
 
 /** Per-chart pattern panel — always mounted beside the chart that produced the scan. */
 export function ChartPatternHud({ symbol, scan, onClose, onDismissPattern, placement = 'overlay' }: ChartPatternHudProps) {
-  if (!scan && placement === 'overlay') return null;
-
   const chartPatterns = scan?.patterns.filter((p) => p.category === 'chart') ?? [];
   const candlePatterns = scan?.patterns.filter((p) => p.category === 'candlestick') ?? [];
   const total = scan?.patterns.length ?? 0;
@@ -45,7 +46,7 @@ export function ChartPatternHud({ symbol, scan, onClose, onDismissPattern, place
       className={
         inline
           ? 'relative z-10 w-full max-h-36 overflow-y-auto rounded-xl border border-[#FF1493]/40 bg-black/92 p-2.5 pt-3 font-mono shadow-[0_0_28px_rgba(255,20,147,0.25)] backdrop-blur-md pointer-events-auto'
-          : 'absolute bottom-3 left-3 z-[55] w-72 max-h-64 overflow-visible rounded-xl border border-[#FF1493]/40 bg-black/92 p-3 pt-4 font-mono shadow-[0_0_28px_rgba(255,20,147,0.25)] backdrop-blur-md pointer-events-auto'
+          : 'absolute bottom-3 left-2 right-2 z-[55] max-h-[42%] overflow-y-auto rounded-xl border border-[#FF1493]/40 bg-black/92 p-3 pt-4 font-mono shadow-[0_0_28px_rgba(255,20,147,0.25)] backdrop-blur-md pointer-events-auto md:left-3 md:right-auto md:w-72 md:max-h-64'
       }
       id={`pattern-hud-${symbol}`}
       data-pattern-hud-placement={placement}

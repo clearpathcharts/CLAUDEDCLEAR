@@ -42,8 +42,10 @@ export function ChartBackgroundToggle({
         </div>
       ) : null}
       <div
-        className={`flex flex-wrap items-center ${
-          compact && !prominent ? "gap-0.5" : "gap-1"
+        className={`flex items-center ${
+          compact && !prominent
+            ? "max-w-full flex-nowrap gap-0.5 overflow-x-auto no-scrollbar"
+            : "flex-wrap gap-1"
         }`}
       >
         {CHART_APPEARANCE_OPTIONS.map((opt, index) => {

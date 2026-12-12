@@ -126,6 +126,8 @@ assert.match(toggle, /role="radio"/);
 assert.match(toggle, /prominent/);
 assert.match(toggle, /tabIndex=\{active \? 0 : -1\}/);
 assert.match(toggle, /moveTo/);
+assert.match(toggle, /flex-nowrap/);
+assert.match(toggle, /overflow-x-auto/);
 assert.equal(CHART_APPEARANCE_OPTIONS.map((o) => o.label).join(','), 'Black,Charcoal,Mid gray,Light gray,White');
 
 assert.match(candles, /appearance candle restyle skipped/);
@@ -144,6 +146,14 @@ assert.match(publicChart, /ChartBackgroundToggle/);
 
 const market = fs.readFileSync(path.join(root, 'src/components/markets/LightweightMarketUI.tsx'), 'utf8');
 assert.match(market, /ChartBackgroundToggle/);
+assert.match(market, /data-market-chart-slot-header/);
+assert.match(market, /data-market-chart-asset/);
+assert.match(market, /data-market-chart-type-row/);
+assert.match(
+  market,
+  /data-market-chart-slot-header[\s\S]*ChartSymbolSearch[\s\S]*ChartBackgroundToggle/,
+  'appearance sits under the asset/search row — never beside it on phones',
+);
 
 const neuro = fs.readFileSync(path.join(root, 'src/components/desks/neuro/NeurodivergentDashboard.tsx'), 'utf8');
 assert.match(neuro, /ChartBackgroundToggle/);

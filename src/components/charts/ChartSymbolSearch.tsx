@@ -11,6 +11,8 @@ interface ChartSymbolSearchProps {
   placeholder?: string;
   compact?: boolean;
   activeSymbol?: string | null;
+  /** When the parent already paints the ticker, hide the duplicate chip. */
+  showActiveSymbol?: boolean;
 }
 
 /**
@@ -23,6 +25,7 @@ export const ChartSymbolSearch = memo(function ChartSymbolSearch({
   placeholder = "Search your chart…",
   compact = false,
   activeSymbol,
+  showActiveSymbol = true,
 }: ChartSymbolSearchProps) {
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
@@ -101,16 +104,17 @@ export const ChartSymbolSearch = memo(function ChartSymbolSearch({
       >
         Load
       </button>
-      {activeSymbol && (
+      {showActiveSymbol && activeSymbol ? (
         <span
           className={`shrink-0 font-mono font-bold text-[#00FFFF] uppercase ${
-            compact ? "text-[9px] max-w-[56px] truncate" : "text-[10px]"
+            compact ? "text-[10px] max-w-[7.5rem] truncate" : "text-[10px]"
           }`}
           title={activeSymbol}
+          data-chart-active-symbol=""
         >
           {activeSymbol}
         </span>
-      )}
+      ) : null}
     </form>
   );
 });

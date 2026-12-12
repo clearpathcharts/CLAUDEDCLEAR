@@ -41,6 +41,7 @@ import {
 import { TimeframeMenu } from '../charts/TimeframeMenu';
 import { ChartIntervalBar } from '../charts/ChartIntervalBar';
 import { normalizeChartTimeframe } from '../../constants/chartTimeframes';
+import { NARROW_CHART_MQ, isNarrowChartViewport } from '../../lib/charts/chartOverlayPrefs';
 
 const CHART_LAYOUT_STORAGE_KEY = 'cpt-market-terminal-chart-layout';
 const EXPANDED_SLOT_STORAGE_KEY = 'cpt-market-terminal-expanded-slot';
@@ -125,9 +126,13 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
   const [chartSeriesStyle, setChartSeriesStyle] = useChartSeriesStyle();
   const [activeIndicators, setActiveIndicators] = useState<string[]>([]);
   const [activeSlot, setActiveSlot] = useState(0);
-  /** Phones: stack charts in document flow — absolute drag panels crush Chrome mobile. */
-  const [isNarrowViewport, setIsNarrowViewport] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false,
+  /** Phones + short landscape: stack charts in document flow — absolute drag panels crush Chrome mobile. */
+  const [isNarrowViewport, setIsNarrowViewport] = useState(() => isNarrowChartViewport());
+  /** Landscape / short window: collapse chrome so candles own the first screen. */
+  const [isShortViewport, setIsShortViewport] = useState(() =>
+    typeof window !== 'undefined'
+      ? (window.visualViewport?.height || window.innerHeight) <= 500
+      : false,
   );
   /** Nearly full viewport per stacked slot — 300px thumbnails were unusable. */
   const [mobileChartBodyH, setMobileChartBodyH] = useState(() =>
@@ -139,11 +144,23 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
   const chartStageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const apply = () => setIsNarrowViewport(mq.matches);
+    const mq = window.matchMedia(NARROW_CHART_MQ);
+    const apply = () => {
+      setIsNarrowViewport(isNarrowChartViewport());
+      const vh = window.visualViewport?.height || window.innerHeight;
+      setIsShortViewport(vh <= 500);
+    };
     apply();
     mq.addEventListener('change', apply);
-    return () => mq.removeEventListener('change', apply);
+    window.addEventListener('orientationchange', apply);
+    window.addEventListener('resize', apply);
+    window.visualViewport?.addEventListener('resize', apply);
+    return () => {
+      mq.removeEventListener('change', apply);
+      window.removeEventListener('orientationchange', apply);
+      window.removeEventListener('resize', apply);
+      window.visualViewport?.removeEventListener('resize', apply);
+    };
   }, []);
 
   const remeasureDesktopCharts = useCallback(() => {
@@ -430,7 +447,7 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
 
       <div className="flex-1 p-2" style={{ background: '#000000' }}>
         <div className="w-full max-w-none space-y-2">
-          {onProfileChange && (
+          {onProfileChange && !isShortViewport ? (
             <details
               className="rounded-xl border border-[#FF1493]/40 bg-black/70"
               onToggle={() => {
@@ -448,7 +465,7 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
                 />
               </div>
             </details>
-          )}
+          ) : null}
 
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(16rem,18rem)_minmax(0,1fr)] gap-3">
             {/* Desktop: scanner + tools in left rail (tools always UNDER scanner) */}
@@ -464,49 +481,62 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
 
             <div className="min-w-0 space-y-2">
               {/* Mobile: scanner/tools start collapsed so candles own the first screen */}
-              <details className="lg:hidden rounded-xl border border-[#FF1493]/30 bg-black/70">
-                <summary className="cursor-pointer px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#FF1493]">
-                  Pattern Scanner + drawing tools — tap to open
-                </summary>
-                <div className="space-y-3 px-2 pb-3">
-                  <PatternScannerPanel
-                    symbol={patternPanelSymbol || '—'}
-                    timeframe={patternTimeframe}
-                    compact
-                    locked={!hasFeature('patternOverlay')}
-                    aiMode={hasFeature('aiScanner')}
-                  />
-                  <ChartDrawingToolsPanel compact allowedTools={limits.drawingTools} />
-                </div>
-              </details>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              {!isShortViewport ? (
+                <details className="lg:hidden rounded-xl border border-[#FF1493]/30 bg-black/70">
+                  <summary className="cursor-pointer px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#FF1493]">
+                    Pattern Scanner + drawing tools — tap to open
+                  </summary>
+                  <div className="space-y-3 px-2 pb-3">
+                    <PatternScannerPanel
+                      symbol={patternPanelSymbol || '—'}
+                      timeframe={patternTimeframe}
+                      compact
+                      locked={!hasFeature('patternOverlay')}
+                      aiMode={hasFeature('aiScanner')}
+                    />
+                    <ChartDrawingToolsPanel compact allowedTools={limits.drawingTools} />
+                  </div>
+                </details>
+              ) : null}
+              <div
+                className="flex flex-wrap items-center justify-between gap-2"
+                data-market-chart-type-row=""
+              >
                 <TimeframeMenu
                   value={activeTimeframe}
                   onChange={setActiveTimeframe}
                   isLocked={(tf) => isIntradayTimeframe(tf) && !limits.intradayCharts}
                   lockReason="Intraday charts start at Silver"
+                  compact={isNarrowViewport || isShortViewport}
                 />
-                <ChartSeriesStylePicker compact value={chartSeriesStyle} onChange={setChartSeriesStyle} />
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                  <span className="text-[9px] font-black uppercase tracking-wider text-zinc-500">
+                    Type
+                  </span>
+                  <ChartSeriesStylePicker compact value={chartSeriesStyle} onChange={setChartSeriesStyle} />
+                </div>
               </div>
 
-              <details
-                className="rounded-xl border border-white/10 bg-black/60"
-                onToggle={() => window.requestAnimationFrame(remeasureDesktopCharts)}
-              >
-                <summary className="cursor-pointer px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#00D9FF]">
-                  Indicators ({activeIndicators.length} on) — tap to open
-                </summary>
-                <div className="px-2 pb-2">
-                  <ChartIndicatorPicker
-                    compact
-                    activeIndicators={activeIndicators}
-                    onToggle={toggleIndicator}
-                    onClear={() => setActiveIndicators([])}
-                    allowedAbbrs={limits.indicatorAbbrs}
-                    maxActive={limits.indicators}
-                  />
-                </div>
-              </details>
+              {!isShortViewport ? (
+                <details
+                  className="rounded-xl border border-white/10 bg-black/60"
+                  onToggle={() => window.requestAnimationFrame(remeasureDesktopCharts)}
+                >
+                  <summary className="cursor-pointer px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#00D9FF]">
+                    Indicators ({activeIndicators.length} on) — tap to open
+                  </summary>
+                  <div className="px-2 pb-2">
+                    <ChartIndicatorPicker
+                      compact
+                      activeIndicators={activeIndicators}
+                      onToggle={toggleIndicator}
+                      onClear={() => setActiveIndicators([])}
+                      allowedAbbrs={limits.indicatorAbbrs}
+                      maxActive={limits.indicators}
+                    />
+                  </div>
+                </details>
+              ) : null}
 
               <div
                 id="master-chart-stack"
@@ -549,6 +579,7 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
                           : ''
                     }`}
                     preHeader={
+                      isShortViewport ? undefined : (
                       <div className="flex flex-col gap-1.5 w-full min-w-0">
                         <ChartIntervalBar
                           value={normalizeChartTimeframe(slot.timeframe || activeTimeframe)}
@@ -565,44 +596,73 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
                           onInteract={() => setActiveSlot(idx)}
                         />
                       </div>
+                      )
                     }
                     header={
-                      <div className="flex items-center gap-2 min-w-0 w-full">
-                        <ChartSymbolSearch
-                          compact
-                          placeholder="Search your chart…"
-                          activeSymbol={slot.symbol}
-                          onSubmit={(sym) => {
-                            setActiveSlot(idx);
-                            updateSlot(idx, { symbol: resolveMarketAsset(sym).value });
-                          }}
-                        />
-                        <ChartBackgroundToggle compact />
-                        {slot.symbol && (
+                      <div
+                        className="flex w-full min-w-0 flex-col gap-1.5"
+                        data-market-chart-slot-header=""
+                      >
+                        <div className="flex min-w-0 w-full items-center gap-2">
+                          {slot.symbol ? (
+                            <span
+                              className="shrink-0 font-mono text-sm font-black uppercase tracking-tight text-[#00FFFF]"
+                              data-market-chart-asset=""
+                              title={slot.symbol}
+                            >
+                              {slot.symbol}
+                            </span>
+                          ) : null}
+                          <div className="min-w-0 flex-1">
+                            <ChartSymbolSearch
+                              compact
+                              showActiveSymbol={false}
+                              placeholder="Search your chart…"
+                              activeSymbol={slot.symbol}
+                              onSubmit={(sym) => {
+                                setActiveSlot(idx);
+                                updateSlot(idx, { symbol: resolveMarketAsset(sym).value });
+                              }}
+                            />
+                          </div>
+                          {slot.symbol && (
+                            <button
+                              type="button"
+                              onClick={() => updateSlot(idx, { symbol: null })}
+                              className="p-1 rounded text-zinc-600 hover:text-rose-400 transition-colors shrink-0"
+                              aria-label="Clear chart"
+                            >
+                              <X size={12} />
+                            </button>
+                          )}
                           <button
                             type="button"
-                            onClick={() => updateSlot(idx, { symbol: null })}
-                            className="p-1 rounded text-zinc-600 hover:text-rose-400 transition-colors shrink-0"
-                            aria-label="Clear chart"
+                            onClick={() => {
+                              setActiveSlot(idx);
+                              setExpandedSlot(slotExpanded ? null : idx);
+                            }}
+                            aria-label={slotExpanded ? 'Exit full size' : 'Expand chart to fill the window'}
+                            title={slotExpanded ? 'Exit full size (Esc)' : 'Expand chart to fill the window'}
+                            className="p-1 rounded text-zinc-400 hover:text-emerald-300 transition-colors shrink-0"
                           >
-                            <X size={12} />
+                            {slotExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
                           </button>
+                          <span className="text-[8px] font-mono text-zinc-600 uppercase shrink-0 hidden lg:inline">
+                            {slotExpanded ? 'FULL SIZE' : activeTimeframe}
+                          </span>
+                        </div>
+                        {isShortViewport ? (
+                          <details className="rounded-md border border-white/10 bg-black/50">
+                            <summary className="cursor-pointer px-2 py-1 text-[9px] font-black uppercase tracking-wider text-zinc-400">
+                              Appearance
+                            </summary>
+                            <div className="px-2 pb-2">
+                              <ChartBackgroundToggle compact />
+                            </div>
+                          </details>
+                        ) : (
+                          <ChartBackgroundToggle compact />
                         )}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveSlot(idx);
-                            setExpandedSlot(slotExpanded ? null : idx);
-                          }}
-                          aria-label={slotExpanded ? 'Exit full size' : 'Expand chart to fill the window'}
-                          title={slotExpanded ? 'Exit full size (Esc)' : 'Expand chart to fill the window'}
-                          className="p-1 rounded text-zinc-400 hover:text-emerald-300 transition-colors shrink-0"
-                        >
-                          {slotExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-                        </button>
-                        <span className="text-[8px] font-mono text-zinc-600 uppercase shrink-0 hidden lg:inline">
-                          {slotExpanded ? 'FULL SIZE' : activeTimeframe}
-                        </span>
                       </div>
                     }
                   >
