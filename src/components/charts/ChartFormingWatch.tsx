@@ -12,14 +12,15 @@ interface ChartFormingWatchProps {
   symbol: string;
   brief: FormingStructureBrief | null;
   onClose?: () => void;
-  /** Inline = document flow off the candles (phones). Overlay = on-canvas card (desktop). */
+  /**
+   * overlay = float on the candle canvas (phones + desktop).
+   * inline kept for callers that still want document-flow panels.
+   */
   placement?: 'overlay' | 'inline';
 }
 
 /** Live forming-pattern probabilities — per chart, every symbol and timeframe. */
 export function ChartFormingWatch({ symbol, brief, onClose, placement = 'overlay' }: ChartFormingWatchProps) {
-  if (!brief && placement === 'overlay') return null;
-
   const inline = placement === 'inline';
 
   return (
@@ -27,7 +28,7 @@ export function ChartFormingWatch({ symbol, brief, onClose, placement = 'overlay
       className={
         inline
           ? 'relative z-10 w-full max-h-32 overflow-y-auto rounded-xl border border-[#BF00FF]/35 bg-black/92 p-2.5 pt-3 font-mono shadow-[0_0_24px_rgba(191,0,255,0.2)] backdrop-blur-md pointer-events-auto'
-          : 'absolute top-3 right-16 z-[55] w-72 max-h-52 overflow-visible rounded-xl border border-[#BF00FF]/35 bg-black/92 p-3 pt-4 font-mono shadow-[0_0_24px_rgba(191,0,255,0.2)] backdrop-blur-md pointer-events-auto'
+          : 'absolute top-12 left-2 right-2 z-[55] max-h-[40%] overflow-visible rounded-xl border border-[#BF00FF]/35 bg-black/92 p-3 pt-4 font-mono shadow-[0_0_24px_rgba(191,0,255,0.2)] backdrop-blur-md pointer-events-auto md:top-3 md:right-16 md:left-auto md:w-72 md:max-h-52'
       }
       id={`forming-watch-${symbol}`}
       data-forming-watch-placement={placement}
@@ -41,11 +42,12 @@ export function ChartFormingWatch({ symbol, brief, onClose, placement = 'overlay
           }}
           aria-label="Close forming watch"
           title="Close forming watch"
-          className="absolute -top-2.5 -right-2.5 z-[70] flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#BF00FF] bg-[#100018] text-[#BF00FF] shadow-[0_0_18px_rgba(191,0,255,0.55)] transition-all hover:scale-110 hover:bg-[#BF00FF] hover:text-white"
+          className="absolute top-2 right-2 z-[70] flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#BF00FF] bg-[#100018] text-[#BF00FF] shadow-[0_0_18px_rgba(191,0,255,0.55)] transition-all hover:scale-110 hover:bg-[#BF00FF] hover:text-white"
         >
-          <X size={18} strokeWidth={3} />
+          <X size={16} strokeWidth={3} />
         </button>
       )}
+      <div className={inline ? undefined : 'max-h-full overflow-y-auto'}>
       <div className="mb-2 flex items-center gap-2 overflow-hidden rounded-t-lg border-b border-[#FF1493]/25 pb-2 pr-10">
         <Radio size={13} className="text-[#FF1493] animate-pulse" />
         <span className="text-[10px] font-black uppercase tracking-wider text-white">Forming Watch</span>
@@ -89,6 +91,7 @@ export function ChartFormingWatch({ symbol, brief, onClose, placement = 'overlay
       )}
 
       <p className="mt-2 text-[8px] text-white/30">Possible only — not confirmed. Ask C.P.T. for detail.</p>
+      </div>
     </div>
   );
 }

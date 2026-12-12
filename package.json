@@ -218,6 +218,7 @@
   "overrides": {
     "uuid": "^11.1.1",
     "nodemailer": "^10.0.0",
+    "protobufjs": "^8.8.1",
     "@grpc/grpc-js": "^1.14.7",
     "minimatch": "^11.0.12",
     "glob": "^14.0.9",

@@ -71,12 +71,15 @@ import {
   FORMING_WATCH_OPEN_KEY,
   NARROW_CHART_MQ,
   PATTERN_HUD_OPEN_KEY,
+  SHORT_CHART_MQ,
   defaultChartOverlayOpen,
   hideDesktopAxisHints,
   isNarrowChartViewport,
+  isShortChartViewport,
   readOverlayOpen,
   writeOverlayOpen,
 } from "../../lib/charts/chartOverlayPrefs";
+import { MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT } from "../../constants/chartLayout";
 import {
   applyHardcodedGoldBar,
   GOLD_BAR_COLOR,
@@ -384,6 +387,7 @@ export const LightweightCandles = memo(function LightweightCandles({
   const scanCandlesRef = useRef<Candle[] | null>(null);
   const [formingBrief, setFormingBrief] = useState<FormingStructureBrief | null>(null);
   const [narrowViewport, setNarrowViewport] = useState(() => isNarrowChartViewport());
+  const [shortViewport, setShortViewport] = useState(() => isShortChartViewport());
   const [hideAxisHints, setHideAxisHints] = useState(() => hideDesktopAxisHints());
   const [showPatternHud, setShowPatternHud] = useState(() =>
     readOverlayOpen(PATTERN_HUD_OPEN_KEY, defaultChartOverlayOpen(isNarrowChartViewport())),
@@ -411,13 +415,23 @@ export const LightweightCandles = memo(function LightweightCandles({
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
     const narrowMq = window.matchMedia(NARROW_CHART_MQ);
+    const shortMq = window.matchMedia(SHORT_CHART_MQ);
     const apply = () => {
-      setNarrowViewport(narrowMq.matches);
+      setNarrowViewport(isNarrowChartViewport());
+      setShortViewport(isShortChartViewport());
       setHideAxisHints(hideDesktopAxisHints());
     };
     apply();
     narrowMq.addEventListener("change", apply);
-    return () => narrowMq.removeEventListener("change", apply);
+    shortMq.addEventListener("change", apply);
+    window.addEventListener("orientationchange", apply);
+    window.addEventListener("resize", apply);
+    return () => {
+      narrowMq.removeEventListener("change", apply);
+      shortMq.removeEventListener("change", apply);
+      window.removeEventListener("orientationchange", apply);
+      window.removeEventListener("resize", apply);
+    };
   }, []);
   const visible = useVisibilityPause();
   const sym = useMemo(() => (symbol || "UNKNOWN").toUpperCase(), [symbol]);
@@ -1690,7 +1704,11 @@ export const LightweightCandles = memo(function LightweightCandles({
       className="flex w-full flex-col overflow-hidden rounded-[20px]"
       style={{
         height: frameHeight,
-        minHeight: isExpanded || fillParent ? Math.max(320, height || 0) || 320 : undefined,
+        minHeight:
+          isExpanded || fillParent
+            ? Math.max(MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT, height || 0) ||
+              MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT
+            : undefined,
         background: paint.frame,
         boxShadow:
           defaultTheme.physics.glowBlur > 0
@@ -1764,7 +1782,7 @@ export const LightweightCandles = memo(function LightweightCandles({
         )}
         </>
       )}
-      {narrowViewport && !hidePatternChrome ? (
+      {narrowViewport && !shortViewport && !hidePatternChrome ? (
         <div
           className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-white/10 bg-black/90 px-2 py-1"
           data-chart-mobile-intel=""
@@ -1799,7 +1817,7 @@ export const LightweightCandles = memo(function LightweightCandles({
           ) : null}
           <span className="sr-only">
             {showPatternHud || showFormingWatch
-              ? 'Intel sits below the candles — tap X to park'
+              ? 'Intel floats on the candles — tap X to park'
               : 'Candles first — open intel from these chips'}
           </span>
         </div>
@@ -1812,6 +1830,7 @@ export const LightweightCandles = memo(function LightweightCandles({
           touchAction: fillParent && !isExpanded ? 'pan-y' : 'none',
           background: paint.background,
         }}
+        data-chart-candle-canvas=""
       >
         <ChartWatermark />
         {!embedMode && !hidePatternOverlays ? (
@@ -1882,85 +1901,58 @@ export const LightweightCandles = memo(function LightweightCandles({
             </button>
           </div>
         )}
-        {!narrowViewport ? (
-          <>
-            <ChartFormingWatch
-              symbol={sym}
-              brief={!hidePatternChrome && showFormingWatch ? formingBrief : null}
-              placement="overlay"
-              onClose={() => {
-                setShowFormingWatch(false);
-                writeOverlayOpen(FORMING_WATCH_OPEN_KEY, false);
-              }}
-            />
-            {!hidePatternChrome && !showFormingWatch && (
-              <button
-                type="button"
-                onClick={() => {
-                  setShowFormingWatch(true);
-                  writeOverlayOpen(FORMING_WATCH_OPEN_KEY, true);
-                }}
-                aria-label="Open forming watch"
-                className="absolute top-3 right-16 z-50 flex items-center gap-1.5 rounded-lg border border-[#BF00FF]/35 bg-black/85 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-[#BF00FF] shadow-lg backdrop-blur-md transition-all hover:border-[#FF1493]/50 hover:text-[#FF1493]"
-              >
-                <Radio size={10} className="animate-pulse" />
-                Forming
-              </button>
-            )}
-            <ChartPatternHud
-              symbol={sym}
-              scan={!hidePatternChrome && showPatternHud ? visiblePatternScan : null}
-              onDismissPattern={dismissChartPattern}
-              placement="overlay"
-              onClose={() => {
-                setShowPatternHud(false);
-                writeOverlayOpen(PATTERN_HUD_OPEN_KEY, false);
-              }}
-            />
-            {!hidePatternChrome && !showPatternHud && (
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPatternHud(true);
-                  writeOverlayOpen(PATTERN_HUD_OPEN_KEY, true);
-                }}
-                aria-label="Open pattern scanner"
-                className="absolute bottom-3 left-3 z-50 flex items-center gap-1.5 rounded-lg border border-[#FF1493]/35 bg-black/85 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-[#FF1493] shadow-lg backdrop-blur-md transition-all hover:border-[#BF00FF]/50 hover:text-[#BF00FF]"
-              >
-                <Scan size={10} />
-                Patterns
-              </button>
-            )}
-          </>
+        {!hidePatternChrome && showFormingWatch ? (
+          <ChartFormingWatch
+            symbol={sym}
+            brief={formingBrief}
+            placement="overlay"
+            onClose={() => {
+              setShowFormingWatch(false);
+              writeOverlayOpen(FORMING_WATCH_OPEN_KEY, false);
+            }}
+          />
+        ) : null}
+        {(!narrowViewport || shortViewport) && !hidePatternChrome && !showFormingWatch ? (
+          <button
+            type="button"
+            onClick={() => {
+              setShowFormingWatch(true);
+              writeOverlayOpen(FORMING_WATCH_OPEN_KEY, true);
+            }}
+            aria-label="Open forming watch"
+            className="absolute top-3 right-16 z-50 flex items-center gap-1.5 rounded-lg border border-[#BF00FF]/35 bg-black/85 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-[#BF00FF] shadow-lg backdrop-blur-md transition-all hover:border-[#FF1493]/50 hover:text-[#FF1493]"
+          >
+            <Radio size={10} className="animate-pulse" />
+            Forming
+          </button>
+        ) : null}
+        {!hidePatternChrome && showPatternHud ? (
+          <ChartPatternHud
+            symbol={sym}
+            scan={visiblePatternScan}
+            onDismissPattern={dismissChartPattern}
+            placement="overlay"
+            onClose={() => {
+              setShowPatternHud(false);
+              writeOverlayOpen(PATTERN_HUD_OPEN_KEY, false);
+            }}
+          />
+        ) : null}
+        {(!narrowViewport || shortViewport) && !hidePatternChrome && !showPatternHud ? (
+          <button
+            type="button"
+            onClick={() => {
+              setShowPatternHud(true);
+              writeOverlayOpen(PATTERN_HUD_OPEN_KEY, true);
+            }}
+            aria-label="Open pattern scanner"
+            className="absolute bottom-3 left-3 z-50 flex items-center gap-1.5 rounded-lg border border-[#FF1493]/35 bg-black/85 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-[#FF1493] shadow-lg backdrop-blur-md transition-all hover:border-[#BF00FF]/50 hover:text-[#BF00FF]"
+          >
+            <Scan size={10} />
+            Patterns
+          </button>
         ) : null}
       </div>
-      {narrowViewport && !hidePatternChrome && (showPatternHud || showFormingWatch) ? (
-        <div className="flex shrink-0 flex-col gap-1.5 px-2 py-1.5" data-chart-mobile-intel-panels="">
-          {showFormingWatch ? (
-            <ChartFormingWatch
-              symbol={sym}
-              brief={formingBrief}
-              placement="inline"
-              onClose={() => {
-                setShowFormingWatch(false);
-                writeOverlayOpen(FORMING_WATCH_OPEN_KEY, false);
-              }}
-            />
-          ) : null}
-          {showPatternHud ? (
-            <ChartPatternHud
-              symbol={sym}
-              scan={visiblePatternScan}
-              onDismissPattern={dismissChartPattern}
-              placement="inline"
-              onClose={() => {
-                setShowPatternHud(false);
-                writeOverlayOpen(PATTERN_HUD_OPEN_KEY, false);
-              }}
-            />
-          ) : null}
-        </div>
-      ) : null}
     </div>
   );
 });

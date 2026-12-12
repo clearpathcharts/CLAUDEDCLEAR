@@ -45,10 +45,20 @@ export const MARKET_CHART_DESKTOP_CHROME = 96;
 export const MARKET_CHART_DESKTOP_MIN_BODY_HEIGHT = 420;
 export const MARKET_CHART_DESKTOP_BODY_HEIGHT = MARKET_CHART_DESKTOP_MIN_BODY_HEIGHT;
 export const MARKET_CHART_DESKTOP_CANDLE_HEIGHT = MARKET_CHART_DESKTOP_MIN_BODY_HEIGHT;
-/** LOAD / search row plus compact local-time + pulse bar on a stacked phone panel. */
-export const MARKET_CHART_MOBILE_SLOT_HEADER = 72;
-/** Floor so short phones still get a usable plot, not a thumbnail. */
+/**
+ * Phone slot chrome above the candle body: grip + asset/search row + appearance
+ * row (+ optional interval/pulse preHeader). Keep in sync with the stacked
+ * Markets header so 100dvh panels do not clip the plot.
+ */
+export const MARKET_CHART_MOBILE_SLOT_HEADER = 148;
+/**
+ * Portrait floor so short phones still get a usable plot, not a thumbnail.
+ * Landscape / short viewports must NOT force this — that made rotated phones
+ * taller than the window so the chart looked "stuck" and cut off.
+ */
 export const MARKET_CHART_MOBILE_MIN_BODY_HEIGHT = 640;
+/** Absolute floor when the window itself is shorter than the portrait floor (landscape). */
+export const MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT = 220;
 export const YWC_CHART_WIDTH = 280;
 export const YWC_CHART_HEIGHT = 200;
 
@@ -56,6 +66,7 @@ export const YWC_CHART_HEIGHT = 200;
  * Phone stacked Market Terminal charts: body fills the viewport minus the
  * slot header so each snap panel is a true full-screen trading chart.
  * Uses visualViewport when present.
+ * Landscape: fill the short side — never demand 640px inside a ~390px window.
  */
 export function mobileStackedMarketChartHeight(
   viewportHeight =
@@ -63,9 +74,11 @@ export function mobileStackedMarketChartHeight(
     (typeof window !== "undefined" ? window.innerHeight : 720),
 ): number {
   const h = Number.isFinite(viewportHeight) && viewportHeight > 0 ? viewportHeight : 720;
-  return Math.round(
-    Math.max(MARKET_CHART_MOBILE_MIN_BODY_HEIGHT, h - MARKET_CHART_MOBILE_SLOT_HEADER),
-  );
+  const usable = h - MARKET_CHART_MOBILE_SLOT_HEADER;
+  if (usable < MARKET_CHART_MOBILE_MIN_BODY_HEIGHT) {
+    return Math.round(Math.max(MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT, usable));
+  }
+  return Math.round(Math.max(MARKET_CHART_MOBILE_MIN_BODY_HEIGHT, usable));
 }
 
 /**
