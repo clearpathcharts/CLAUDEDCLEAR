@@ -71,12 +71,15 @@ import {
   FORMING_WATCH_OPEN_KEY,
   NARROW_CHART_MQ,
   PATTERN_HUD_OPEN_KEY,
+  SHORT_CHART_MQ,
   defaultChartOverlayOpen,
   hideDesktopAxisHints,
   isNarrowChartViewport,
+  isShortChartViewport,
   readOverlayOpen,
   writeOverlayOpen,
 } from "../../lib/charts/chartOverlayPrefs";
+import { MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT } from "../../constants/chartLayout";
 import {
   applyHardcodedGoldBar,
   GOLD_BAR_COLOR,
@@ -384,11 +387,7 @@ export const LightweightCandles = memo(function LightweightCandles({
   const scanCandlesRef = useRef<Candle[] | null>(null);
   const [formingBrief, setFormingBrief] = useState<FormingStructureBrief | null>(null);
   const [narrowViewport, setNarrowViewport] = useState(() => isNarrowChartViewport());
-  const [shortViewport, setShortViewport] = useState(() =>
-    typeof window !== "undefined"
-      ? (window.visualViewport?.height || window.innerHeight) <= 500
-      : false,
-  );
+  const [shortViewport, setShortViewport] = useState(() => isShortChartViewport());
   const [hideAxisHints, setHideAxisHints] = useState(() => hideDesktopAxisHints());
   const [showPatternHud, setShowPatternHud] = useState(() =>
     readOverlayOpen(PATTERN_HUD_OPEN_KEY, defaultChartOverlayOpen(isNarrowChartViewport())),
@@ -416,22 +415,22 @@ export const LightweightCandles = memo(function LightweightCandles({
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
     const narrowMq = window.matchMedia(NARROW_CHART_MQ);
+    const shortMq = window.matchMedia(SHORT_CHART_MQ);
     const apply = () => {
       setNarrowViewport(isNarrowChartViewport());
-      const vh = window.visualViewport?.height || window.innerHeight;
-      setShortViewport(vh <= 500);
+      setShortViewport(isShortChartViewport());
       setHideAxisHints(hideDesktopAxisHints());
     };
     apply();
     narrowMq.addEventListener("change", apply);
+    shortMq.addEventListener("change", apply);
     window.addEventListener("orientationchange", apply);
     window.addEventListener("resize", apply);
-    window.visualViewport?.addEventListener("resize", apply);
     return () => {
       narrowMq.removeEventListener("change", apply);
+      shortMq.removeEventListener("change", apply);
       window.removeEventListener("orientationchange", apply);
       window.removeEventListener("resize", apply);
-      window.visualViewport?.removeEventListener("resize", apply);
     };
   }, []);
   const visible = useVisibilityPause();
@@ -1705,7 +1704,11 @@ export const LightweightCandles = memo(function LightweightCandles({
       className="flex w-full flex-col overflow-hidden rounded-[20px]"
       style={{
         height: frameHeight,
-        minHeight: isExpanded || fillParent ? Math.max(320, height || 0) || 320 : undefined,
+        minHeight:
+          isExpanded || fillParent
+            ? Math.max(MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT, height || 0) ||
+              MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT
+            : undefined,
         background: paint.frame,
         boxShadow:
           defaultTheme.physics.glowBlur > 0

@@ -41,7 +41,12 @@ import {
 import { TimeframeMenu } from '../charts/TimeframeMenu';
 import { ChartIntervalBar } from '../charts/ChartIntervalBar';
 import { normalizeChartTimeframe } from '../../constants/chartTimeframes';
-import { NARROW_CHART_MQ, isNarrowChartViewport } from '../../lib/charts/chartOverlayPrefs';
+import {
+  NARROW_CHART_MQ,
+  SHORT_CHART_MQ,
+  isNarrowChartViewport,
+  isShortChartViewport,
+} from '../../lib/charts/chartOverlayPrefs';
 
 const CHART_LAYOUT_STORAGE_KEY = 'cpt-market-terminal-chart-layout';
 const EXPANDED_SLOT_STORAGE_KEY = 'cpt-market-terminal-expanded-slot';
@@ -128,12 +133,8 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
   const [activeSlot, setActiveSlot] = useState(0);
   /** Phones + short landscape: stack charts in document flow — absolute drag panels crush Chrome mobile. */
   const [isNarrowViewport, setIsNarrowViewport] = useState(() => isNarrowChartViewport());
-  /** Landscape / short window: collapse chrome so candles own the first screen. */
-  const [isShortViewport, setIsShortViewport] = useState(() =>
-    typeof window !== 'undefined'
-      ? (window.visualViewport?.height || window.innerHeight) <= 500
-      : false,
-  );
+  /** Landscape phone chrome collapse — layout MQ only (never visualViewport/keyboard). */
+  const [isShortViewport, setIsShortViewport] = useState(() => isShortChartViewport());
   /** Nearly full viewport per stacked slot — 300px thumbnails were unusable. */
   const [mobileChartBodyH, setMobileChartBodyH] = useState(() =>
     mobileStackedMarketChartHeight(),
@@ -145,21 +146,21 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
 
   useEffect(() => {
     const mq = window.matchMedia(NARROW_CHART_MQ);
+    const shortMq = window.matchMedia(SHORT_CHART_MQ);
     const apply = () => {
       setIsNarrowViewport(isNarrowChartViewport());
-      const vh = window.visualViewport?.height || window.innerHeight;
-      setIsShortViewport(vh <= 500);
+      setIsShortViewport(isShortChartViewport());
     };
     apply();
     mq.addEventListener('change', apply);
+    shortMq.addEventListener('change', apply);
     window.addEventListener('orientationchange', apply);
     window.addEventListener('resize', apply);
-    window.visualViewport?.addEventListener('resize', apply);
     return () => {
       mq.removeEventListener('change', apply);
+      shortMq.removeEventListener('change', apply);
       window.removeEventListener('orientationchange', apply);
       window.removeEventListener('resize', apply);
-      window.visualViewport?.removeEventListener('resize', apply);
     };
   }, []);
 
@@ -481,30 +482,31 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
 
             <div className="min-w-0 space-y-2">
               {/* Mobile: scanner/tools start collapsed so candles own the first screen */}
-              {!isShortViewport ? (
-                <details className="lg:hidden rounded-xl border border-[#FF1493]/30 bg-black/70">
-                  <summary className="cursor-pointer px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#FF1493]">
-                    Pattern Scanner + drawing tools — tap to open
-                  </summary>
-                  <div className="space-y-3 px-2 pb-3">
-                    <PatternScannerPanel
-                      symbol={patternPanelSymbol || '—'}
-                      timeframe={patternTimeframe}
-                      compact
-                      locked={!hasFeature('patternOverlay')}
-                      aiMode={hasFeature('aiScanner')}
-                    />
-                    <ChartDrawingToolsPanel compact allowedTools={limits.drawingTools} />
-                  </div>
-                </details>
-              ) : null}
+              <details className="lg:hidden rounded-xl border border-[#FF1493]/30 bg-black/70">
+                <summary className="cursor-pointer px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#FF1493]">
+                  Pattern Scanner + drawing tools — tap to open
+                </summary>
+                <div className="space-y-3 px-2 pb-3">
+                  <PatternScannerPanel
+                    symbol={patternPanelSymbol || '—'}
+                    timeframe={patternTimeframe}
+                    compact
+                    locked={!hasFeature('patternOverlay')}
+                    aiMode={hasFeature('aiScanner')}
+                  />
+                  <ChartDrawingToolsPanel compact allowedTools={limits.drawingTools} />
+                </div>
+              </details>
               <div
                 className="flex flex-wrap items-center justify-between gap-2"
                 data-market-chart-type-row=""
               >
                 <TimeframeMenu
                   value={activeTimeframe}
-                  onChange={setActiveTimeframe}
+                  onChange={(tf) => {
+                    setActiveTimeframe(tf);
+                    updateSlot(activeSlot, { timeframe: tf });
+                  }}
                   isLocked={(tf) => isIntradayTimeframe(tf) && !limits.intradayCharts}
                   lockReason="Intraday charts start at Silver"
                   compact={isNarrowViewport || isShortViewport}
@@ -517,26 +519,24 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
                 </div>
               </div>
 
-              {!isShortViewport ? (
-                <details
-                  className="rounded-xl border border-white/10 bg-black/60"
-                  onToggle={() => window.requestAnimationFrame(remeasureDesktopCharts)}
-                >
-                  <summary className="cursor-pointer px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#00D9FF]">
-                    Indicators ({activeIndicators.length} on) — tap to open
-                  </summary>
-                  <div className="px-2 pb-2">
-                    <ChartIndicatorPicker
-                      compact
-                      activeIndicators={activeIndicators}
-                      onToggle={toggleIndicator}
-                      onClear={() => setActiveIndicators([])}
-                      allowedAbbrs={limits.indicatorAbbrs}
-                      maxActive={limits.indicators}
-                    />
-                  </div>
-                </details>
-              ) : null}
+              <details
+                className="rounded-xl border border-white/10 bg-black/60"
+                onToggle={() => window.requestAnimationFrame(remeasureDesktopCharts)}
+              >
+                <summary className="cursor-pointer px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#00D9FF]">
+                  Indicators ({activeIndicators.length} on) — tap to open
+                </summary>
+                <div className="px-2 pb-2">
+                  <ChartIndicatorPicker
+                    compact
+                    activeIndicators={activeIndicators}
+                    onToggle={toggleIndicator}
+                    onClear={() => setActiveIndicators([])}
+                    allowedAbbrs={limits.indicatorAbbrs}
+                    maxActive={limits.indicators}
+                  />
+                </div>
+              </details>
 
               <div
                 id="master-chart-stack"
@@ -579,7 +579,6 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
                           : ''
                     }`}
                     preHeader={
-                      isShortViewport ? undefined : (
                       <div className="flex flex-col gap-1.5 w-full min-w-0">
                         <ChartIntervalBar
                           value={normalizeChartTimeframe(slot.timeframe || activeTimeframe)}
@@ -590,13 +589,14 @@ export const LightweightMarketUI: React.FC<LightweightMarketUIProps> = ({
                           }}
                           isLocked={(tf) => isIntradayTimeframe(tf) && !limits.intradayCharts}
                         />
-                        <ChartLocalTimeAndPulse
-                          slotId={`market-${idx}`}
-                          symbol={slot.symbol}
-                          onInteract={() => setActiveSlot(idx)}
-                        />
+                        {isShortViewport ? null : (
+                          <ChartLocalTimeAndPulse
+                            slotId={`market-${idx}`}
+                            symbol={slot.symbol}
+                            onInteract={() => setActiveSlot(idx)}
+                          />
+                        )}
                       </div>
-                      )
                     }
                     header={
                       <div

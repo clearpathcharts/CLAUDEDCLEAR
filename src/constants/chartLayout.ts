@@ -45,8 +45,12 @@ export const MARKET_CHART_DESKTOP_CHROME = 96;
 export const MARKET_CHART_DESKTOP_MIN_BODY_HEIGHT = 420;
 export const MARKET_CHART_DESKTOP_BODY_HEIGHT = MARKET_CHART_DESKTOP_MIN_BODY_HEIGHT;
 export const MARKET_CHART_DESKTOP_CANDLE_HEIGHT = MARKET_CHART_DESKTOP_MIN_BODY_HEIGHT;
-/** LOAD / search row plus compact local-time + pulse bar on a stacked phone panel. */
-export const MARKET_CHART_MOBILE_SLOT_HEADER = 72;
+/**
+ * Phone slot chrome above the candle body: grip + asset/search row + appearance
+ * row (+ optional interval/pulse preHeader). Keep in sync with the stacked
+ * Markets header so 100dvh panels do not clip the plot.
+ */
+export const MARKET_CHART_MOBILE_SLOT_HEADER = 148;
 /**
  * Portrait floor so short phones still get a usable plot, not a thumbnail.
  * Landscape / short viewports must NOT force this — that made rotated phones

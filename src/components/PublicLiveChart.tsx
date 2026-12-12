@@ -8,7 +8,12 @@ import {
   desktopStackedMarketChartHeight,
   mobileStackedMarketChartHeight,
 } from '../constants/chartLayout';
-import { NARROW_CHART_MQ, isNarrowChartViewport } from '../lib/charts/chartOverlayPrefs';
+import {
+  NARROW_CHART_MQ,
+  SHORT_CHART_MQ,
+  isNarrowChartViewport,
+  isShortChartViewport,
+} from '../lib/charts/chartOverlayPrefs';
 import { TimeframeMenu } from './charts/TimeframeMenu';
 import { themeProfiles, type ThemeProfileId } from '../lib/theme/profiles';
 
@@ -30,11 +35,7 @@ export default function PublicLiveChart() {
   const [timeframe, setTimeframe] = useState<string>('1h');
   const [bodyHeight, setBodyHeight] = useState(720);
   const [narrow, setNarrow] = useState(() => isNarrowChartViewport());
-  const [shortViewport, setShortViewport] = useState(() =>
-    typeof window !== 'undefined'
-      ? (window.visualViewport?.height || window.innerHeight) <= 500
-      : false,
-  );
+  const [shortViewport, setShortViewport] = useState(() => isShortChartViewport());
   // Front page no longer mounts the neuro profile grid — profile comes from
   // storage (or calm_focus). Full picker lives on signed-in desks / UI Modes.
   const [profileId] = useState<ThemeProfileId>(readStoredProfile);
@@ -45,13 +46,13 @@ export default function PublicLiveChart() {
   useEffect(() => {
     const measure = () => {
       const phone = isNarrowChartViewport();
+      const short = isShortChartViewport();
+      // Height can still follow visualViewport for fill math; chrome mode does not.
       const vh =
         (typeof window !== 'undefined' && window.visualViewport?.height) ||
         (typeof window !== 'undefined' ? window.innerHeight : 720);
-      const short = vh <= 500;
       setShortViewport(short);
       if (phone) {
-        // Landscape: leave only a thin control strip; portrait keeps room for title/search.
         const reserved = short ? 56 : 140;
         setBodyHeight(Math.max(mobileStackedMarketChartHeight(vh), vh - reserved));
       } else {
@@ -63,13 +64,16 @@ export default function PublicLiveChart() {
     window.addEventListener('resize', measure);
     window.addEventListener('orientationchange', measure);
     window.visualViewport?.addEventListener('resize', measure);
-    const mq = typeof window.matchMedia === 'function' ? window.matchMedia(NARROW_CHART_MQ) : null;
-    mq?.addEventListener('change', measure);
+    const narrowMq = typeof window.matchMedia === 'function' ? window.matchMedia(NARROW_CHART_MQ) : null;
+    const shortMq = typeof window.matchMedia === 'function' ? window.matchMedia(SHORT_CHART_MQ) : null;
+    narrowMq?.addEventListener('change', measure);
+    shortMq?.addEventListener('change', measure);
     return () => {
       window.removeEventListener('resize', measure);
       window.removeEventListener('orientationchange', measure);
       window.visualViewport?.removeEventListener('resize', measure);
-      mq?.removeEventListener('change', measure);
+      narrowMq?.removeEventListener('change', measure);
+      shortMq?.removeEventListener('change', measure);
     };
   }, []);
 

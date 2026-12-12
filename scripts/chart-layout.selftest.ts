@@ -24,6 +24,10 @@ import {
 } from '../src/constants/chartLayout.ts';
 import { nextChartPixelSize } from '../src/lib/charts/chartResize.ts';
 
+assert.ok(
+  MARKET_CHART_MOBILE_SLOT_HEADER >= 140,
+  'slot header reserve covers stacked asset/search + appearance chrome',
+);
 assert.equal(
   mobileStackedMarketChartHeight(300),
   Math.max(MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT, 300 - MARKET_CHART_MOBILE_SLOT_HEADER),

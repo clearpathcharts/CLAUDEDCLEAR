@@ -46,7 +46,7 @@ export function ChartPatternHud({ symbol, scan, onClose, onDismissPattern, place
       className={
         inline
           ? 'relative z-10 w-full max-h-36 overflow-y-auto rounded-xl border border-[#FF1493]/40 bg-black/92 p-2.5 pt-3 font-mono shadow-[0_0_28px_rgba(255,20,147,0.25)] backdrop-blur-md pointer-events-auto'
-          : 'absolute bottom-3 left-2 right-2 z-[55] max-h-[42%] overflow-y-auto rounded-xl border border-[#FF1493]/40 bg-black/92 p-3 pt-4 font-mono shadow-[0_0_28px_rgba(255,20,147,0.25)] backdrop-blur-md pointer-events-auto md:left-3 md:right-auto md:w-72 md:max-h-64'
+          : 'absolute bottom-3 left-2 right-2 z-[55] max-h-[42%] overflow-visible rounded-xl border border-[#FF1493]/40 bg-black/92 p-3 pt-4 font-mono shadow-[0_0_28px_rgba(255,20,147,0.25)] backdrop-blur-md pointer-events-auto md:left-3 md:right-auto md:w-72 md:max-h-64'
       }
       id={`pattern-hud-${symbol}`}
       data-pattern-hud-placement={placement}
@@ -60,11 +60,12 @@ export function ChartPatternHud({ symbol, scan, onClose, onDismissPattern, place
           }}
           aria-label="Close pattern scanner"
           title="Close pattern scanner"
-          className="absolute -top-2.5 -right-2.5 z-[70] flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#FF1493] bg-[#1a0010] text-[#FF1493] shadow-[0_0_18px_rgba(255,20,147,0.55)] transition-all hover:scale-110 hover:bg-[#FF1493] hover:text-white"
+          className="absolute top-2 right-2 z-[70] flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#FF1493] bg-[#1a0010] text-[#FF1493] shadow-[0_0_18px_rgba(255,20,147,0.55)] transition-all hover:scale-110 hover:bg-[#FF1493] hover:text-white"
         >
-          <X size={18} strokeWidth={3} />
+          <X size={16} strokeWidth={3} />
         </button>
       )}
+      <div className={inline ? undefined : 'max-h-full overflow-y-auto'}>
       <div className="mb-2 flex items-center gap-2 overflow-hidden rounded-t-lg border-b border-[#BF00FF]/30 pb-2 pr-10">
         <Scan size={14} className="text-[#FF1493]" />
         <span className="text-[10px] font-black uppercase tracking-wider text-white">Pattern Scanner</span>
@@ -135,6 +136,7 @@ export function ChartPatternHud({ symbol, scan, onClose, onDismissPattern, place
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
