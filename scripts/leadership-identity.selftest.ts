@@ -17,6 +17,24 @@ for (const leader of PUBLIC_LEADERS) {
   assert.doesNotMatch(leader.displayName, /Miller/i, 'public Brent must not expose surname');
 }
 
+const brent = PUBLIC_LEADERS.find((l) => l.id === 'brent');
+const brian = PUBLIC_LEADERS.find((l) => l.id === 'brian-weber');
+assert.ok(brent && brian, 'Brent and Brian must be on the public board');
+assert.match(brent.bio, /not a founder/i);
+assert.match(brent.bio, /zero shares/i);
+assert.match(brian.bio, /not a founder/i);
+assert.match(brian.bio, /zero shares/i);
+assert.doesNotMatch(brent.jobTitle, /Founder/i);
+assert.doesNotMatch(brian.jobTitle, /Founder/i);
+
+const ownershipBylaw = fs.readFileSync(path.join(root, 'legal/coding-ownership-bylaw.md'), 'utf8');
+assert.match(ownershipBylaw, /Richard Anthony Floyd/);
+assert.match(ownershipBylaw, /Zero shares/);
+assert.match(ownershipBylaw, /Brian Weber/);
+assert.match(ownershipBylaw, /sole owner/i);
+assert.match(ownershipBylaw, /Are \*\*not founders\*\*/);
+assert.match(ownershipBylaw, /own \*\*zero \(0\) shares\*\*/i);
+
 for (const img of ['richard-floyd.jpg', 'brent.jpg', 'brian-weber.jpg', 'sarah-weber.jpg']) {
   const p = path.join(root, 'public/team', img);
   assert.ok(fs.existsSync(p) && fs.statSync(p).size > 1000, `missing ${img}`);

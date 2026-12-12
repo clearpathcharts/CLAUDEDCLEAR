@@ -18,6 +18,7 @@
 | State of incorporation | Delaware |
 | Entity type | Stock corporation (Certificate of Incorporation) |
 | Authorized shares | 10,000,000 shares, par value $0.000010 per share. 9,000,000 founder shares equal $90.00 (9,000,000 x $0.000010). 1,000,000 shares remain unissued. |
+| Board equity (internal bylaw 2026-12-12) | Brent and Brian Weber are board members only — **not founders**, **not owners**. They own **zero (0) shares**, hold no options, and do not own company code, websites, or domains. See `legal/coding-ownership-bylaw.md`. |
 | Purpose (summary) | Lawful acts under DGCL (standard general-purpose clause) |
 
 **Recommended schema `foundingDate`:** `2026-05-12` (ISO from certificate stamp).

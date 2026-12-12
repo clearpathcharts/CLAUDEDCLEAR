@@ -75,3 +75,12 @@ Before deployment, generate:
 
 ### Section 10: Reality Enforcement Engine
 The validator suite (`src/core/audit/RealityValidator.ts`, `RegistryAuditor.ts`, etc.) must run checks and verify what exists, what works, what is missing, and what is disabled.
+
+### Section 11: Coding & Platform Ownership Bylaw
+**Canonical text:** `legal/coding-ownership-bylaw.md`
+
+1. **Richard Anthony Floyd** is the sole owner of ClearPath Trader / Clear Path Markets Science **source code**, **websites**, **domains**, and related product IP.
+2. **Brent** and **Brian Weber** are **board members only**. They are **not founders** and **not owners**.
+3. Brent and Brian Weber **do not own** the code, the website(s), or any company domains.
+4. Brent and Brian Weber own **zero (0) shares** of the company — **no stock**, **no options**, unless a later written equity instrument says otherwise.
+5. Board titles, portal access, and complimentary membership never transfer coding or platform ownership.
