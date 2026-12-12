@@ -30,7 +30,7 @@ export const PUBLIC_LEADERS: PublicLeader[] = [
     imageUrl: '/team/richard-floyd.jpg',
     schemaKey: 'founder-richard-floyd',
     boardLoginName: 'Richard Anthony Floyd',
-    bio: `Richard Floyd founded ClearPath Trader after more than twenty-five years studying and trading markets. Living with autism, ADHD, and the lasting effects of a traumatic brain injury (TBI), he built the chart-first platform he wished existed — less noise, more room for disciplined analysis, including neurodivergent-friendly design. He is a self-taught developer (no CS degree or venture team) and leads Clear Path Markets Science Corp. as founder and CEO. ClearPath is education and market intelligence, not a brokerage and not financial advice.`,
+    bio: `Richard Anthony Floyd founded ClearPath Trader after more than twenty-five years studying and trading markets. Living with autism, ADHD, and the lasting effects of a traumatic brain injury (TBI), he built the chart-first platform he wished existed — less noise, more room for disciplined analysis, including neurodivergent-friendly design. He is a self-taught developer (no CS degree or venture team) and leads Clear Path Markets Science Corp. as founder and CEO. He personally owns the ClearPath code, domains, trademarks, logo, clothing line, and related brand assets used with ClearPathTrader.com; those assets are licensed to the company for use and are not assigned to the corporation. ClearPath is education and market intelligence, not a brokerage and not financial advice.`,
   },
   {
     id: 'brent',

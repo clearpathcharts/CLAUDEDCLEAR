@@ -31,9 +31,19 @@ const ownershipBylaw = fs.readFileSync(path.join(root, 'legal/coding-ownership-b
 assert.match(ownershipBylaw, /Richard Anthony Floyd/);
 assert.match(ownershipBylaw, /Zero shares/);
 assert.match(ownershipBylaw, /Brian Weber/);
-assert.match(ownershipBylaw, /sole owner/i);
+assert.match(ownershipBylaw, /personally owns/i);
+assert.match(ownershipBylaw, /trademark/i);
+assert.match(ownershipBylaw, /clothing/i);
+assert.match(ownershipBylaw, /will not sign over \/ assign/i);
+assert.match(ownershipBylaw, /Deferred compensation/i);
+assert.match(ownershipBylaw, /side GitHub accounts/i);
 assert.match(ownershipBylaw, /Are \*\*not founders\*\*/);
 assert.match(ownershipBylaw, /own \*\*zero \(0\) shares\*\*/i);
+
+const richard = PUBLIC_LEADERS.find((l) => l.id === 'richard-floyd');
+assert.ok(richard);
+assert.match(richard.bio, /personally owns/i);
+assert.match(richard.bio, /not assigned to the corporation/i);
 
 for (const img of ['richard-floyd.jpg', 'brent.jpg', 'brian-weber.jpg', 'sarah-weber.jpg']) {
   const p = path.join(root, 'public/team', img);

@@ -79,8 +79,10 @@ The validator suite (`src/core/audit/RealityValidator.ts`, `RegistryAuditor.ts`,
 ### Section 11: Coding & Platform Ownership Bylaw
 **Canonical text:** `legal/coding-ownership-bylaw.md`
 
-1. **Richard Anthony Floyd** is the sole owner of ClearPath Trader / Clear Path Markets Science **source code**, **websites**, **domains**, and related product IP.
-2. **Brent** and **Brian Weber** are **board members only**. They are **not founders** and **not owners**.
-3. Brent and Brian Weber **do not own** the code, the website(s), or any company domains.
-4. Brent and Brian Weber own **zero (0) shares** of the company — **no stock**, **no options**, unless a later written equity instrument says otherwise.
-5. Board titles, portal access, and complimentary membership never transfer coding or platform ownership.
+1. **Richard Anthony Floyd** personally owns **everything** listed there: **code**, **side code / side projects / side GitHub accounts** used with ClearPathTrader.com, **websites**, **domains**, **trademarks**, **logo**, **clothing / merchandise line**, and related product IP.
+2. Richard **will not assign / sign over** the code (or those assets) to Clear Path Markets Science Corp. The company may only **license / lease** use.
+3. Pay for domain use and code use is **deferred** until the corporation has accessible funds to pay Richard appropriately.
+4. **Brent** and **Brian Weber** are **board members only**. They are **not founders** and **not owners**.
+5. Brent and Brian Weber **do not own** the code, website(s), domains, trademarks, logo, or clothing line.
+6. Brent and Brian Weber own **zero (0) shares** — **no stock**, **no options**, unless a later written equity instrument says otherwise.
+7. Board titles, portal access, and complimentary membership never transfer coding or platform ownership.

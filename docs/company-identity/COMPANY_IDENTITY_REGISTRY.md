@@ -49,9 +49,9 @@ User directive (2026-10-12 chat), ownership clarified 2026-12-12 (`legal/coding-
 
 | Person | Stated role | Ownership / equity | Approved photo |
 |--------|-------------|--------------------|----------------|
-| Richard Anthony Floyd | CEO, Founder, product builder; **sole owner** of code, websites, domains, product IP | Founder; owns the platform assets | Magenta-hair executive portrait (file above) |
-| Brent (first name only — **no public last name**) | Board of Directors; **CCO** (communications) — **not a founder**, **not an owner** | **Zero shares.** No stock. No options. Does not own code, website, or domains. | `approved-brent-gold-tie.jpg` — U.S. clearance contractor; do not publish surname |
-| Brian Weber | Board; **CFO Advisor** — **not a founder**, **not an owner** | **Zero shares.** No stock. No options. Does not own code, website, or domains. | `approved-brian-weber-black-pink-pineapple-tie.jpg` |
+| Richard Anthony Floyd | CEO, Founder, product builder; **personal sole owner** of code, side projects/GitHub used with ClearPath, websites, domains, trademarks, logo, clothing line, and related IP. **Does not assign code to the corp**; company licenses/leases use with **deferred pay** until accessible funds exist. | Founder; personal owner of platform & brand assets (`legal/coding-ownership-bylaw.md`) | Magenta-hair executive portrait (file above) |
+| Brent (first name only — **no public last name**) | Board of Directors; **CCO** (communications) — **not a founder**, **not an owner** | **Zero shares.** No stock. No options. Does not own code, website, domains, trademarks, logo, or clothing line. | `approved-brent-gold-tie.jpg` — U.S. clearance contractor; do not publish surname |
+| Brian Weber | Board; **CFO Advisor** — **not a founder**, **not an owner** | **Zero shares.** No stock. No options. Does not own code, website, domains, trademarks, logo, or clothing line. | `approved-brian-weber-black-pink-pineapple-tie.jpg` |
 
 **In-app board (`MeetTheBoard.tsx`) — conflicts with user directive:**
 
