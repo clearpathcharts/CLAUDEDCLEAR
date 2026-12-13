@@ -53,3 +53,30 @@ export function attachShiftWheelPriceScale(
   container.addEventListener('wheel', onWheel, { passive: false });
   return () => container.removeEventListener('wheel', onWheel);
 }
+
+export function attachTouchPriceScale(
+  container: HTMLElement,
+  getChart: () => IChartApi | null,
+): () => void {
+  let restore: boolean | null = null;
+  const onStart = (event: TouchEvent) => {
+    const chart = getChart();
+    const cell = (event.target as Element).closest?.('.tv-lightweight-charts tr td:last-child');
+    if (!chart || !cell || restore !== null) return;
+    restore = (chart.options().handleScroll as HandleScrollOptions).vertTouchDrag;
+    chart.applyOptions({ handleScroll: { vertTouchDrag: true } });
+  };
+  const onEnd = (event: TouchEvent) => {
+    if (restore === null || event.touches.length) return;
+    getChart()?.applyOptions({ handleScroll: { vertTouchDrag: restore } });
+    restore = null;
+  };
+  container.addEventListener('touchstart', onStart, { capture: true, passive: true });
+  container.addEventListener('touchend', onEnd, { passive: true });
+  container.addEventListener('touchcancel', onEnd, { passive: true });
+  return () => {
+    container.removeEventListener('touchstart', onStart, { capture: true });
+    container.removeEventListener('touchend', onEnd);
+    container.removeEventListener('touchcancel', onEnd);
+  };
+}
