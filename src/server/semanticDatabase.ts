@@ -884,9 +884,11 @@ export function enrichHtmlWithMetadata(
       title = 'Free Trading Calculators & Tools | ClearPathTrader';
       description = 'Free trading tools starting with a position size calculator — size trades from equity, risk percent, and stop distance.';
     } else {
-      title = 'Position Size Calculator — Risk % × Stop Distance | ClearPathTrader';
-      description = 'Free position size calculator: account equity × risk percent ÷ stop distance. Learn fixed-fractional sizing used to survive losing streaks.';
-      keywords = 'position size calculator, risk percent, stop loss sizing, fixed fractional position sizing, trading calculator';
+      title = 'Position Size Calculator (Educational Math) | ClearPath Trader';
+      description =
+        'Educational calculator — not investment advice; ClearPath is not a broker. User-input arithmetic for educational sizing from equity, risk %, and price distance.';
+      keywords =
+        'position size calculator, educational calculator, fixed fractional position sizing, trading calculator, not investment advice';
     }
     schemas.push(makeBreadcrumb([
       { name: 'Home', url: '' },
@@ -910,10 +912,10 @@ export function enrichHtmlWithMetadata(
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'What risk percent should I use?',
+            name: 'How does the risk percent input work?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Many educators suggest 0.5%–2% of equity per trade. Lower is safer during learning. The calculator sizes to the percent you choose.',
+              text: 'ClearPath does not recommend a risk percent. The formula multiplies account equity by the percent you type, then divides by the absolute price distance you supply (and optional contract size). Enter only a percent you have already chosen for your own education. Placeholder text is illustrative only and is not a suggested value.',
             },
           },
           {
@@ -921,7 +923,7 @@ export function enrichHtmlWithMetadata(
             name: 'Does this include fees or slippage?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'No. Treat fees and slippage as extra stop distance, or reduce size further. The tool is an educational sizing aid, not an order ticket.',
+              text: 'No. Fees and slippage are not modeled. If you want to reflect them in the arithmetic, widen the price distance you enter or reduce the size the formula returns. This tool is educational math only, not an order ticket.',
             },
           },
         ],

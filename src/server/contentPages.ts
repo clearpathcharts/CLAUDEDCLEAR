@@ -1209,48 +1209,71 @@ function renderPositionSizeTool(): string {
     { name: 'Position size' },
   ])}
 <h1>Position Size Calculator</h1>
-<p class="lead">Size a trade from account equity, risk percent, and stop distance — the same fixed-fractional math professionals use before leverage becomes a lottery ticket.</p>
+<p class="lead">Educational arithmetic only: enter account equity, a risk percent you choose yourself, and a price distance you supply. The tool applies fixed-fractional sizing math to your inputs. It does not recommend a security, trade, size, or risk level.</p>
 <article>
 <div class="tool-grid" id="pos-tool">
-  <label>Account equity ($)<input id="equity" type="number" min="0" step="any" value="10000" /></label>
-  <label>Risk per trade (%)<input id="riskPct" type="number" min="0" max="100" step="any" value="1" /></label>
-  <label>Entry price<input id="entry" type="number" min="0" step="any" value="100" /></label>
-  <label>Stop-loss price<input id="stop" type="number" min="0" step="any" value="95" /></label>
-  <label>Contract / share size (optional)<input id="contract" type="number" min="0" step="any" value="1" /></label>
+  <label>Account equity ($)<input id="equity" type="number" min="0" step="any" placeholder="e.g. 10000" /></label>
+  <label>Risk per trade (%)<input id="riskPct" type="number" min="0" max="100" step="any" placeholder="enter your own %" /></label>
+  <label>Price A (your starting price input)<input id="entry" type="number" min="0" step="any" placeholder="e.g. 100" /></label>
+  <label>Price B (your invalidation price input)<input id="stop" type="number" min="0" step="any" placeholder="e.g. 95" /></label>
+  <label>Contract / share size (optional)<input id="contract" type="number" min="0" step="any" placeholder="e.g. 1" /></label>
 </div>
 <div class="tool-result">
   <div>Risk dollars: <strong id="riskDollars">—</strong></div>
-  <div>Stop distance: <strong id="stopDist">—</strong></div>
+  <div>Price distance (|A − B|): <strong id="stopDist">—</strong></div>
   <div class="big" id="qty">—</div>
-  <div id="qtyLabel">Recommended position size</div>
+  <div id="qtyLabel">Calculated position size (illustrative)</div>
 </div>
+<aside class="tool-disclaimer" style="margin-top:1rem;padding:1rem;border:1px solid currentColor;white-space:pre-wrap;font-size:0.9rem;line-height:1.45">EDUCATIONAL CALCULATOR — NOT ADVICE, NOT A BROKER, NOT A CTA
+
+ClearPath Trader / Clear Path Markets Science Corp. provides this tool for
+general educational mathematics only. It does not provide investment, trading,
+tax, or legal advice; does not recommend any security, forex pair, metal,
+contract, or strategy; and does not tell you what to buy, sell, enter, exit,
+or size.
+
+ClearPath is not a broker-dealer, exchange, custodian, introducing broker,
+futures commission merchant, commodity trading advisor, or investment adviser,
+and is not registered with the SEC, FINRA, CFTC, or NFA as such. We do not
+execute orders, hold customer funds or securities, or manage accounts.
+
+All inputs are yours. Outputs are arithmetic results of the numbers you enter
+(or leave blank). They are not personalized recommendations, suitability or
+best-interest determinations, performance predictions, or guarantees.
+
+Trading securities, forex, and commodities involves substantial risk of loss
+and is not appropriate for every person. Past results (including any example
+numbers) do not predict future results. For investor education on forex and
+online trading risks, see Investor.gov, CFTC.gov, and FINRA.org.
+
+<a href="/disclaimer.html">Full disclaimer</a> · <a href="/terms.html">Terms</a></aside>
 <h2>The formula</h2>
-<p><strong>Position size = (Account equity × Risk %) ÷ (Entry − Stop) ÷ Contract size</strong></p>
-<p>If you risk 1% of a $10,000 account ($100) with a $5 stop, you can hold 20 shares (or 20 units) before the stop hits your planned loss. Leverage is an <em>output</em> of this math — never the starting input.</p>
-<h2>Why this matters</h2>
+<p><strong>Position size = (Account equity × Risk %) ÷ |Price A − Price B| ÷ Contract size</strong></p>
+<p>Illustrative arithmetic only (not a recommendation): if equity is 10000, risk input is 1, and |A − B| is 5, the formula yields 20 units. Leverage is an <em>output</em> of this math when you supply the inputs — never a suggested starting point from ClearPath.</p>
+<h2>What the math shows</h2>
 <ul>
-<li>Ten losing trades at 1% risk leave you down about 10% — survivable. Ten losers at 10% risk can end the account.</li>
-<li>Volatility changes stop distance; the calculator forces you to resize instead of hoping.</li>
-<li>Read the full framework in <a href="/guides/leverage-risk">Leverage &amp; Risk</a>.</li>
+<li>Changing the risk-percent input changes the arithmetic result linearly; the tool does not choose a percent for you.</li>
+<li>A wider |A − B| distance yields a smaller size for the same risk dollars — that is algebra, not advice.</li>
+<li>Read related educational framing in <a href="/guides/leverage-risk">Leverage &amp; Risk</a>.</li>
 </ul>
 ${faqSectionHtml([
   {
-    question: 'What risk percent should I use?',
+    question: 'How does the risk percent input work?',
     answer:
-      'Many educators suggest 0.5%–2% of equity per trade. Lower is safer during learning. The calculator does not recommend a percent — it only sizes to the percent you choose.',
+      'ClearPath does not recommend a risk percent. The formula multiplies account equity by the percent you type, then divides by the absolute price distance you supply (and optional contract size). Enter only a percent you have already chosen for your own education. Placeholder text is illustrative only and is not a suggested value.',
   },
   {
     question: 'Does this include fees or slippage?',
     answer:
-      'No. Treat fees and slippage as extra stop distance, or reduce size further. The tool is an educational sizing aid, not an order ticket.',
+      'No. Fees and slippage are not modeled. If you want to reflect them in the arithmetic, widen the price distance you enter or reduce the size the formula returns. This tool is educational math only, not an order ticket.',
   },
   {
     question: 'Can I use this for forex or futures?',
     answer:
-      'Yes if you express stop distance in account-currency terms per unit (pip value × pip distance, or tick value × ticks). Set contract size to match your instrument’s unit multiplier.',
+      'Yes if you express price distance in account-currency terms per unit (for example pip value × pip distance, or tick value × ticks). Set contract size to match your instrument’s unit multiplier. ClearPath does not recommend any pair, contract, or strategy.',
   },
 ])}
-<p><a href="/guides/leverage-risk">Leverage guide</a> · <a href="/education">Education</a> · <a href="/ui">UI modes</a></p>
+<p><a href="/guides/leverage-risk">Leverage guide</a> · <a href="/education">Education</a> · <a href="/ui">UI modes</a> · <a href="/disclaimer.html">Disclaimer</a></p>
 </article>
 <script>
 window.__CLEARPATH_POSITION_SIZE__=1;
@@ -1265,7 +1288,7 @@ window.__CLEARPATH_POSITION_SIZE__=1;
     document.getElementById('riskDollars').textContent = money(riskDollars);
     document.getElementById('stopDist').textContent = isFinite(stopDist) ? stopDist.toFixed(4) : '—';
     document.getElementById('qty').textContent = isFinite(qty) ? qty.toLocaleString(undefined,{maximumFractionDigits:4}) : '—';
-    document.getElementById('qtyLabel').textContent = 'Units / shares to hold (at your risk budget)';
+    document.getElementById('qtyLabel').textContent = 'Calculated position size (illustrative)';
   }
   ['equity','riskPct','entry','stop','contract'].forEach(function(id){
     var el=document.getElementById(id); if(el) el.addEventListener('input', calc);
