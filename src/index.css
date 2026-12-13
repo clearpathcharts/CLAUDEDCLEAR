@@ -419,6 +419,11 @@ canvas {
   }
 }
 
+.tv-lightweight-charts tr td:last-child,
+.tv-lightweight-charts tr td:last-child canvas {
+  touch-action: none;
+}
+
 /* Nested scrollbars — neon indigo → hot pink on every track (page, panel, lists). */
 .custom-scrollbar,
 .custom-scrollbar-lava,

@@ -44,6 +44,7 @@ import { focusRecentBars, visibleBarTarget } from "../../lib/charts/chartZoom";
 import { isChartDisposedError, isEmptyVisibleRange } from "../../lib/charts/chartLifecycle";
 import {
   attachShiftWheelPriceScale,
+  attachTouchPriceScale,
   chartHandleScroll,
   CHART_HANDLE_SCALE,
   CHART_PRICE_SCALE_GESTURE,
@@ -1411,6 +1412,11 @@ export const LightweightCandles = memo(function LightweightCandles({
 
     resizeObserver.observe(containerRef.current);
 
+    const detachTouchPrice = attachTouchPriceScale(
+      containerRef.current,
+      () => (active && !disposedRef.current ? chart : null),
+    );
+
     const detachShiftWheel = attachShiftWheelPriceScale(
       containerRef.current,
       () => (active && !disposedRef.current ? chart : null),
@@ -1420,6 +1426,7 @@ export const LightweightCandles = memo(function LightweightCandles({
       active = false;
       disposedRef.current = true;
       detachShiftWheel();
+      detachTouchPrice();
       chartRef.current = null;
       candleSeriesRef.current = null;
       setLiveChartApi(null);
