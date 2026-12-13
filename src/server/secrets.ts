@@ -240,6 +240,9 @@ export function getSecretPresenceReport(): Record<string, boolean> {
     FIREBASE_SERVICE_ACCOUNT: Boolean(clean(process.env.FIREBASE_SERVICE_ACCOUNT)),
     VITE_FIREBASE_API_KEY: Boolean(clean(process.env.VITE_FIREBASE_API_KEY) || clean(process.env.FIREBASE_WEB_API_KEY)),
     SMTP_HOST: Boolean(clean(process.env.SMTP_HOST)),
+    OUTREACH_CRON_SECRET: Boolean(clean(process.env.OUTREACH_CRON_SECRET)),
+    OUTREACH_POSTAL_ADDRESS: Boolean(clean(process.env.OUTREACH_POSTAL_ADDRESS)),
+    OUTREACH_FROM_ADDRESS: Boolean(clean(process.env.OUTREACH_FROM_ADDRESS)),
     TWILIO_ACCOUNT_SID: Boolean(clean(process.env.TWILIO_ACCOUNT_SID)),
     TWILIO_FROM: Boolean(clean(process.env.TWILIO_FROM) || clean(process.env.TWILIO_PHONE_NUMBER)),
   };

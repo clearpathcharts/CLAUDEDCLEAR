@@ -104,6 +104,7 @@
     "test:ga-web-tracker": "tsx scripts/ga-web-tracker.selftest.ts",
     "test:company-valuation": "tsx scripts/company-valuation.selftest.ts",
     "test:community-outreach": "tsx scripts/community-outreach.selftest.ts",
+    "test:outreach-invite": "tsx scripts/outreach-invite.selftest.ts",
     "test:daily-pattern-review": "tsx scripts/daily-pattern-review.selftest.ts",
     "test:marketing-campaign": "tsx scripts/marketing-campaign.selftest.ts",
     "test:marketing-funnel": "tsx scripts/marketing-funnel.selftest.ts",

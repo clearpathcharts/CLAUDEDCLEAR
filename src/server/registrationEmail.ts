@@ -7,6 +7,8 @@ type EmailPayload = {
   text: string;
   /** Optional From override. Falls back to SMTP_FROM. */
   from?: string;
+  replyTo?: string;
+  headers?: Record<string, string>;
 };
 
 let transporter: Transporter | null = null;
@@ -65,8 +67,13 @@ async function sendEmail(payload: EmailPayload): Promise<boolean> {
   }
 
   try {
-    const { from: _ignored, ...rest } = payload;
-    await mailer.sendMail({ ...rest, from });
+    const { from: _ignored, replyTo, headers, ...rest } = payload;
+    await mailer.sendMail({
+      ...rest,
+      from,
+      ...(replyTo ? { replyTo } : {}),
+      ...(headers ? { headers } : {}),
+    });
     return true;
   } catch (error) {
     console.error('[Registration Email] Send failed:', error);

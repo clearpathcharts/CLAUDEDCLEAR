@@ -146,6 +146,9 @@ jobs:
       - name: Company valuation scenarios
         run: npm run test:company-valuation
 
+      - name: Partnership outreach invite sequence
+        run: npm run test:outreach-invite
+
       - name: Third-party automation vendors absent from tree
         run: npm run test:no-third-party-automation
 

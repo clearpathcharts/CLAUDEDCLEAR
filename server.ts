@@ -285,6 +285,16 @@ import {
   sendInviteMailToEmail,
 } from './src/server/inviteMailService';
 import {
+  cronSecretOk,
+  getOutreachDashboardStatus,
+  runOutreachInviteJob,
+} from './src/server/outreach/outreachJob';
+import {
+  addSuppression,
+  saveOutreachConfig,
+} from './src/server/outreach/outreachStore';
+import { verifyUnsubscribeToken } from './src/server/outreach/outreachEmail';
+import {
   bumpPrivateApply,
   bumpPublicApply,
   getPublicEntry,
@@ -2198,6 +2208,145 @@ async function startServer() {
       });
     }
   });
+
+  /**
+   * Partnership outreach (CEO) — prospect invite sequence.
+   * Safe by default: dry-run until founder enables sending after approving copy.
+   */
+  const refuseCrossSiteWrites = (req: any, res: any): boolean => {
+    const site = String(req.get('sec-fetch-site') || '');
+    if (site && site !== 'same-origin' && site !== 'none') {
+      res.status(403).json({
+        error: 'Forbidden',
+        message: 'Cross-site state-changing requests are blocked.',
+      });
+      return true;
+    }
+    return false;
+  };
+
+  app.post(
+    '/api/admin/outreach/status',
+    requireFounderOrCatalogAdmin,
+    requireFounderActionHeader,
+    async (_req, res) => {
+      try {
+        res.json(await getOutreachDashboardStatus());
+      } catch (error: any) {
+        console.error('[admin/outreach/status] Failed:', error);
+        res.status(500).json({ error: error?.message || 'Failed to load outreach status' });
+      }
+    }
+  );
+
+  app.post(
+    '/api/admin/outreach/dry-run',
+    requireFounderOrCatalogAdmin,
+    requireFounderActionHeader,
+    async (req, res) => {
+      if (refuseCrossSiteWrites(req, res)) return;
+      try {
+        const limit =
+          typeof req.body?.limit === 'number' && req.body.limit > 0
+            ? Math.min(50, Math.floor(req.body.limit))
+            : 5;
+        const result = await runOutreachInviteJob({
+          forceDryRun: true,
+          ignoreScheduleWindow: true,
+          limit,
+        });
+        res.json(result);
+      } catch (error: any) {
+        console.error('[admin/outreach/dry-run] Failed:', error);
+        res.status(500).json({ error: error?.message || 'Dry-run failed' });
+      }
+    }
+  );
+
+  app.post(
+    '/api/admin/outreach/config',
+    requireFounderOrCatalogAdmin,
+    requireFounderActionHeader,
+    async (req, res) => {
+      if (refuseCrossSiteWrites(req, res)) return;
+      try {
+        const body = req.body || {};
+        const patch: Record<string, unknown> = {};
+        if (typeof body.sendingEnabled === 'boolean') patch.sendingEnabled = body.sendingEnabled;
+        if (typeof body.paused === 'boolean') patch.paused = body.paused;
+        if (typeof body.copyApproved === 'boolean') patch.copyApproved = body.copyApproved;
+        if (!Object.keys(patch).length) {
+          return res.status(400).json({ error: 'No config fields provided' });
+        }
+        // Enabling live send requires copy approval (dashboard + file flag still gate the job).
+        if (patch.sendingEnabled === true && body.copyApproved !== true && body.acknowledgeCopy !== true) {
+          return res.status(400).json({
+            error: 'copy_not_acknowledged',
+            message:
+              'Review outreach/email-drafts.md and set copyApproved (or acknowledgeCopy) before enabling live sends.',
+          });
+        }
+        if (patch.sendingEnabled === true && body.copyApproved === true) {
+          patch.copyApproved = true;
+        }
+        const config = await saveOutreachConfig(patch as any, 'ceo_dashboard');
+        res.json({ ok: true, config });
+      } catch (error: any) {
+        console.error('[admin/outreach/config] Failed:', error);
+        res.status(500).json({ error: error?.message || 'Failed to update outreach config' });
+      }
+    }
+  );
+
+  /** Secured cron endpoint — GitHub Actions Mon/Sat 09:00 America/Los_Angeles (DST-safe dual UTC cron). */
+  app.post('/api/cron/outreach/run', async (req, res) => {
+    try {
+      const provided =
+        req.get('x-outreach-cron-secret') ||
+        req.get('x-cron-secret') ||
+        (typeof req.body?.secret === 'string' ? req.body.secret : '');
+      if (!cronSecretOk(provided)) {
+        return res.status(401).json({ error: 'Unauthorized', message: 'Invalid or missing OUTREACH_CRON_SECRET.' });
+      }
+      const result = await runOutreachInviteJob();
+      res.json(result);
+    } catch (error: any) {
+      console.error('[cron/outreach/run] Failed:', error);
+      res.status(500).json({ error: error?.message || 'Outreach cron failed' });
+    }
+  });
+
+  /** One-click unsubscribe — honored immediately (CAN-SPAM). */
+  const handleOutreachUnsubscribe = async (req: any, res: any) => {
+    try {
+      const token =
+        (typeof req.query?.token === 'string' && req.query.token) ||
+        (typeof req.body?.token === 'string' && req.body.token) ||
+        '';
+      const email = verifyUnsubscribeToken(token);
+      if (!email) {
+        return res.status(400).type('html').send(
+          '<!doctype html><html><body style="font-family:system-ui;padding:2rem"><h1>Invalid unsubscribe link</h1><p>This link is invalid or expired.</p></body></html>'
+        );
+      }
+      await addSuppression(email);
+      res
+        .status(200)
+        .type('html')
+        .send(
+          `<!doctype html><html><body style="font-family:system-ui;padding:2rem;background:#050505;color:#eee">
+            <h1 style="color:#00E5FF">Unsubscribed</h1>
+            <p>You will not receive further partnership invitation emails from Clear Path Markets Science Corp.</p>
+            <p style="color:#888;font-size:13px">${email.replace(/</g, '')}</p>
+          </body></html>`
+        );
+    } catch (error: any) {
+      console.error('[outreach/unsubscribe] Failed:', error);
+      res.status(500).type('html').send('<!doctype html><html><body><h1>Error</h1><p>Could not process unsubscribe.</p></body></html>');
+    }
+  };
+  app.get('/api/outreach/unsubscribe', handleOutreachUnsubscribe);
+  app.post('/api/outreach/unsubscribe', handleOutreachUnsubscribe);
 
   // The River — compiler manifest (controlled self-update channel)
   app.get('/api/river/compiler/manifest', (_req, res) => {

@@ -8,6 +8,7 @@ import { AnimatePresence } from 'framer-motion';
 import QuarantineModal from './QuarantineModal';
 import DailyOpsDesk from './DailyOpsDesk';
 import DailyPatternReviewDesk from './DailyPatternReviewDesk';
+import OutreachInviteDesk from './OutreachInviteDesk';
 import CeoAlwaysOnMonitor from './CeoAlwaysOnMonitor';
 import CeoVideoLibrary from './CeoVideoLibrary';
 import { MemberMessagesDesk } from './inbox/MemberMessagesDesk';
@@ -853,7 +854,7 @@ export default function CeoDashboard() {
         CEO Dashboard — Founder Console
       </h1>
       <p className="mb-4 font-mono text-xs md:text-sm font-bold uppercase tracking-wide md:tracking-wider text-zinc-400 break-words">
-        Ops only · Explainer videos · Daily Ops · Daily structure briefing · Budget · Members · Alerts · Disaster backup · Force everyone out · Source ZIP · Site Doctor
+        Ops only · Explainer videos · Daily Ops · Partnership invites · Daily structure briefing · Budget · Members · Alerts · Disaster backup · Force everyone out · Source ZIP · Site Doctor
         <span className="mx-2 text-zinc-600">·</span>
         Deep link <a href="/ceo" className="text-[#00FFFF] underline-offset-2 hover:underline">/ceo</a>
         <span className="mx-2 text-zinc-600">·</span>
@@ -941,6 +942,7 @@ export default function CeoDashboard() {
                 getHeaders={founderApiHeaders}
                 kickEveryone={{ busy: kickBusy, message: convertMsg, onKick: () => void kickEveryoneOut() }}
             />
+      <OutreachInviteDesk getHeaders={founderApiHeaders} />
       <DailyPatternReviewDesk getHeaders={founderApiHeaders} />
 
       {/* CEO Micro-Tabs */}

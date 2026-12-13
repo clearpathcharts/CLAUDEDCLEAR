@@ -1,0 +1,56 @@
+# Partnership invite sequence — Monday step 1 + Saturday step 2 at 09:00 America/Los_Angeles.
+# GitHub cron is UTC-only; we fire at both 16:00 and 17:00 UTC Mon/Sat and the server
+# accepts only the tick whose local LA hour is 09 (DST-safe). GitHub Actions only — no in-process timers.
+name: Outreach invite cron
+
+on:
+  schedule:
+    # 09:00 PDT (UTC-7) → 16:00 UTC
+    - cron: '0 16 * * 1,6'
+    # 09:00 PST (UTC-8) → 17:00 UTC
+    - cron: '0 17 * * 1,6'
+  workflow_dispatch:
+    inputs:
+      dry_run_note:
+        description: 'Manual dispatch still hits the secured endpoint; server stays dry-run until CEO enables sending.'
+        required: false
+        default: 'manual'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: outreach-invite-cron
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call secured outreach cron endpoint
+        env:
+          OUTREACH_CRON_SECRET: ${{ secrets.OUTREACH_CRON_SECRET }}
+          # Optional repo variable; defaults to production.
+          OUTREACH_CRON_URL: ${{ vars.OUTREACH_CRON_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${OUTREACH_CRON_SECRET}" ]]; then
+            echo "OUTREACH_CRON_SECRET GitHub secret is not set — refusing to call endpoint."
+            exit 1
+          fi
+          URL="${OUTREACH_CRON_URL:-https://clearpathtrader.com/api/cron/outreach/run}"
+          echo "POST ${URL}"
+          HTTP_CODE=$(curl -sS -X POST "${URL}" \
+            -H "Content-Type: application/json" \
+            -H "x-outreach-cron-secret: ${OUTREACH_CRON_SECRET}" \
+            -d '{}' \
+            -o /tmp/outreach-cron.json \
+            -w "%{http_code}")
+          echo "HTTP ${HTTP_CODE}"
+          echo "Response:"
+          cat /tmp/outreach-cron.json || true
+          echo
+          if [[ "${HTTP_CODE}" != "200" ]]; then
+            echo "Outreach cron endpoint returned HTTP ${HTTP_CODE}"
+            exit 1
+          fi
