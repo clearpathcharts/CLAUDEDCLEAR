@@ -879,54 +879,146 @@ export function enrichHtmlWithMetadata(
     title = 'Reset Private Login password | ClearPath Trader';
     description = 'Choose a new password for your ClearPath Trader Private Login.';
     robotsMeta = 'noindex, nofollow';
-  } else if (pathClean === '/tools' || pathClean === '/tools/position-size') {
+  } else if (
+    pathClean === '/tools' ||
+    pathClean === '/tools/position-size' ||
+    pathClean === '/tools/pip-lot-value' ||
+    pathClean === '/tools/risk-reward' ||
+    pathClean === '/tools/drawdown-streak' ||
+    pathClean === '/tools/session-clock'
+  ) {
+    const toolCrumbs: Array<{ name: string; url: string }> = [
+      { name: 'Home', url: '' },
+      { name: 'Tools', url: '/tools' },
+    ];
+    let webAppName = '';
+    let faqEntities: Array<{ question: string; answer: string }> = [];
+
     if (pathClean === '/tools') {
-      title = 'Free Trading Calculators & Tools | ClearPathTrader';
-      description = 'Free trading tools starting with a position size calculator — size trades from equity, risk percent, and stop distance.';
-    } else {
+      title = 'Free Trader Tools (Educational Calculators) | ClearPath Trader';
+      description =
+        'Educational calculator hub — not investment advice; ClearPath is not a broker. User-input arithmetic and an informational session clock.';
+      keywords = 'educational calculator, free trading tools, pip value, risk reward, session clock, not investment advice';
+    } else if (pathClean === '/tools/position-size') {
       title = 'Position Size Calculator (Educational Math) | ClearPath Trader';
       description =
         'Educational calculator — not investment advice; ClearPath is not a broker. User-input arithmetic for educational sizing from equity, risk %, and price distance.';
       keywords =
         'position size calculator, educational calculator, fixed fractional position sizing, trading calculator, not investment advice';
+      toolCrumbs.push({ name: 'Position size', url: '/tools/position-size' });
+      webAppName = 'ClearPath Position Size Calculator';
+      faqEntities = [
+        {
+          question: 'How does the risk percent input work?',
+          answer:
+            'ClearPath does not recommend a risk percent. The formula multiplies account equity by the percent you type, then divides by the absolute price distance you supply (and optional contract size). Enter only a percent you have already chosen for your own education. Placeholder text is illustrative only and is not a suggested value.',
+        },
+        {
+          question: 'Does this include fees or slippage?',
+          answer:
+            'No. Fees and slippage are not modeled. If you want to reflect them in the arithmetic, widen the price distance you enter or reduce the size the formula returns. This tool is educational math only, not an order ticket.',
+        },
+      ];
+    } else if (pathClean === '/tools/pip-lot-value') {
+      title = 'Pip & Lot Value Calculator (Educational Math) | ClearPath Trader';
+      description =
+        'Educational calculator — not investment advice; ClearPath is not a broker. User-input pip and lot unit conversion for forex and metals study.';
+      keywords = 'pip value calculator, lot value, educational calculator, forex math, gold unit conversion, not investment advice';
+      toolCrumbs.push({ name: 'Pip / lot value', url: '/tools/pip-lot-value' });
+      webAppName = 'ClearPath Pip & Lot Value Calculator';
+      faqEntities = [
+        {
+          question: 'What does contract units mean in this formula?',
+          answer:
+            'Contract units are whatever unit count you type — for example 100000 for a standard forex notional, 10000 for a mini, or 100 ounces for a metal contract illustration. ClearPath does not recommend a lot size; placeholders are illustrative only.',
+        },
+        {
+          question: 'Does this include leverage, spreads, or swaps?',
+          answer:
+            'No. The page multiplies the numbers you enter. Spreads, swaps, leverage, and fills are not modeled. This is educational unit conversion, not an order ticket.',
+        },
+      ];
+    } else if (pathClean === '/tools/risk-reward') {
+      title = 'Risk/Reward & Breakeven Calculator (Educational Math) | ClearPath Trader';
+      description =
+        'Educational calculator — not investment advice; ClearPath is not a broker. Ratio and fee-ignored breakeven win rate from three prices you enter.';
+      keywords = 'risk reward calculator, breakeven win rate, educational calculator, trading math, not investment advice';
+      toolCrumbs.push({ name: 'Risk / reward', url: '/tools/risk-reward' });
+      webAppName = 'ClearPath Risk Reward Calculator';
+      faqEntities = [
+        {
+          question: 'What do Price A, B, and C represent?',
+          answer:
+            'They are three numbers you choose. Common educational use maps A to a reference price, B to a risk-side price, and C to a reward-side price. ClearPath does not fill or suggest any of them.',
+        },
+        {
+          question: 'Are fees or slippage included?',
+          answer:
+            'No. If you want to illustrate costs, widen |A − B| or shrink |C − A| yourself. The calculator does not model costs.',
+        },
+      ];
+    } else if (pathClean === '/tools/drawdown-streak') {
+      title = 'Hypothetical Streak Math (Educational) | ClearPath Trader';
+      description =
+        'Educational calculator — not investment advice; ClearPath is not a broker. Hypothetical drawdown and win-rate algebra on assumptions you type — not performance.';
+      keywords = 'drawdown calculator, win rate math, losing streak probability, educational calculator, not investment advice';
+      toolCrumbs.push({ name: 'Hypothetical streak math', url: '/tools/drawdown-streak' });
+      webAppName = 'ClearPath Hypothetical Streak Math';
+      faqEntities = [
+        {
+          question: 'Is this a strategy analyzer or performance report?',
+          answer:
+            'No. It is hypothetical streak math. ClearPath does not load your history into this page. Outputs change only when you change the numbers.',
+        },
+        {
+          question: 'What does arithmetic expectancy (R) mean here?',
+          answer:
+            'It is the weighted sum (p × winR) − ((1 − p) × lossR) using the win rate and R multiples you typed. It is not a dollar forecast and not a claim about future results.',
+        },
+      ];
+    } else if (pathClean === '/tools/session-clock') {
+      title = 'Trading Session Clock (Informational) | ClearPath Trader';
+      description =
+        'Educational tool — not investment advice; ClearPath is not a broker. Approximate Sydney, Tokyo, London, and New York session windows in UTC.';
+      keywords = 'trading session clock, forex sessions, london new york tokyo sydney, market hours educational, not investment advice';
+      toolCrumbs.push({ name: 'Session clock', url: '/tools/session-clock' });
+      webAppName = 'ClearPath Trading Session Clock';
+      faqEntities = [
+        {
+          question: 'Are these official exchange hours?',
+          answer:
+            'No. They are commonly cited OTC session approximations for education. Actual venue hours vary and can change with holidays and daylight-saving rules.',
+        },
+        {
+          question: 'Does an “open” label mean I should trade?',
+          answer:
+            'No. Open/closed here only compares the current UTC hour to the approximate windows listed on this page. ClearPath does not recommend trading in any session.',
+        },
+      ];
     }
-    schemas.push(makeBreadcrumb([
-      { name: 'Home', url: '' },
-      { name: 'Tools', url: '/tools' },
-      ...(pathClean === '/tools/position-size' ? [{ name: 'Position size', url: '/tools/position-size' }] : []),
-    ]));
-    if (pathClean === '/tools/position-size') {
+
+    schemas.push(makeBreadcrumb(toolCrumbs));
+    if (webAppName) {
       schemas.push({
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
-        name: 'ClearPath Position Size Calculator',
+        name: webAppName,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'Web',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         description,
         url: canonicalUrl,
       });
+    }
+    if (faqEntities.length > 0) {
       schemas.push({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How does the risk percent input work?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'ClearPath does not recommend a risk percent. The formula multiplies account equity by the percent you type, then divides by the absolute price distance you supply (and optional contract size). Enter only a percent you have already chosen for your own education. Placeholder text is illustrative only and is not a suggested value.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Does this include fees or slippage?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No. Fees and slippage are not modeled. If you want to reflect them in the arithmetic, widen the price distance you enter or reduce the size the formula returns. This tool is educational math only, not an order ticket.',
-            },
-          },
-        ],
+        mainEntity: faqEntities.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
       });
     }
   } else if (canonicalPath === '/literacy') {

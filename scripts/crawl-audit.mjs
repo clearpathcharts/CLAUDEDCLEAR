@@ -47,6 +47,10 @@ const mustCheck = [
   '/companies',
   '/tools',
   '/tools/position-size',
+  '/tools/pip-lot-value',
+  '/tools/risk-reward',
+  '/tools/drawdown-streak',
+  '/tools/session-clock',
   '/ui',
   '/ui/calm_focus',
   '/ui/autism_predictable',
@@ -114,6 +118,21 @@ for (const path of toCheck) {
   }
   if (path === '/tools/position-size' && !html.includes('pos-tool')) {
     problems.push('position size calculator missing');
+  }
+  if (path === '/tools/pip-lot-value' && !html.includes('pip-tool')) {
+    problems.push('pip/lot calculator missing');
+  }
+  if (path === '/tools/risk-reward' && !html.includes('rr-tool')) {
+    problems.push('risk/reward calculator missing');
+  }
+  if (path === '/tools/drawdown-streak' && !html.includes('streak-tool')) {
+    problems.push('streak math calculator missing');
+  }
+  if (path === '/tools/session-clock' && !html.includes('session-tool')) {
+    problems.push('session clock missing');
+  }
+  if (path.startsWith('/tools') && !html.includes('EDUCATIONAL CALCULATOR — NOT ADVICE')) {
+    problems.push('free tools disclaimer missing');
   }
   if (['/encyclopedia', '/indicators', '/education'].includes(path) && !html.includes('live=1')) {
     problems.push('missing interactive ?live=1 CTA');

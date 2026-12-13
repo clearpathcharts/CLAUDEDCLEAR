@@ -70,6 +70,7 @@
     "test:social-os": "tsx scripts/social-os.selftest.ts",
     "test:no-third-party-automation": "tsx scripts/no-third-party-automation.selftest.ts",
     "test:plan-catalog": "tsx scripts/plan-catalog.selftest.ts",
+    "test:free-tools-math": "tsx scripts/free-tools-math.selftest.ts",
     "test:hallucination-guard": "node hallucination-guard/selftest.mjs",
     "hallucination-guard:install": "node hallucination-guard/guard.mjs install",
     "test:marketing-console": "node marketing-console/clearpath-publisher/scripts/test-security.mjs",

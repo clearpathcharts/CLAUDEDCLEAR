@@ -246,6 +246,24 @@ try {
   assert.ok(posPage);
   const posHtml = enrichHtmlWithMetadata(posPage, '/tools/position-size', { cspNonce: 'abc123' });
   assert.match(posHtml, /<script nonce="abc123">[\s\S]*window\.__CLEARPATH_POSITION_SIZE__/);
+
+  for (const toolPath of [
+    '/tools',
+    '/tools/pip-lot-value',
+    '/tools/risk-reward',
+    '/tools/drawdown-streak',
+    '/tools/session-clock',
+  ]) {
+    const page = renderStaticContentPage(toolPath);
+    assert.ok(page, `missing static HTML for ${toolPath}`);
+    const html = enrichHtmlWithMetadata(page!, toolPath, { cspNonce: 'abc123' });
+    assert.match(html, /EDUCATIONAL CALCULATOR — NOT ADVICE/);
+    assert.match(html, /Open the live chart in ClearPath/);
+  }
+  const pipHtml = enrichHtmlWithMetadata(renderStaticContentPage('/tools/pip-lot-value')!, '/tools/pip-lot-value', {
+    cspNonce: 'abc123',
+  });
+  assert.match(pipHtml, /<script nonce="abc123">[\s\S]*window\.__CLEARPATH_PIP_LOT__/);
 } finally {
   if (prevK === undefined) delete process.env.K_REVISION;
   else process.env.K_REVISION = prevK;

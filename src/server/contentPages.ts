@@ -715,6 +715,47 @@ function liveDeskCta(path: string, label: string): string {
 </div>`;
 }
 
+/** Exact educational disclaimer required beside every Free Tools output panel. */
+function freeToolsDisclaimerHtml(): string {
+  return `<aside class="tool-disclaimer" style="margin-top:1rem;padding:1rem;border:1px solid currentColor;white-space:pre-wrap;font-size:0.9rem;line-height:1.45">EDUCATIONAL CALCULATOR — NOT ADVICE, NOT A BROKER, NOT A CTA
+
+ClearPath Trader / Clear Path Markets Science Corp. provides this tool for
+general educational mathematics only. It does not provide investment, trading,
+tax, or legal advice; does not recommend any security, forex pair, metal,
+contract, or strategy; and does not tell you what to buy, sell, enter, exit,
+or size.
+
+ClearPath is not a broker-dealer, exchange, custodian, introducing broker,
+futures commission merchant, commodity trading advisor, or investment adviser,
+and is not registered with the SEC, FINRA, CFTC, or NFA as such. We do not
+execute orders, hold customer funds or securities, or manage accounts.
+
+All inputs are yours. Outputs are arithmetic results of the numbers you enter
+(or leave blank). They are not personalized recommendations, suitability or
+best-interest determinations, performance predictions, or guarantees.
+
+Trading securities, forex, and commodities involves substantial risk of loss
+and is not appropriate for every person. Past results (including any example
+numbers) do not predict future results. For investor education on forex and
+online trading risks, see Investor.gov, CFTC.gov, and FINRA.org.
+
+<a href="/disclaimer.html">Full disclaimer</a> · <a href="/terms.html">Terms</a></aside>`;
+}
+
+function freeToolsChartCtaHtml(): string {
+  return `<p class="btn-row" style="margin-top:1.25rem"><a class="btn ghost" href="/">Open the live chart in ClearPath</a></p>
+<p style="font-size:0.85rem;color:rgba(255,255,255,0.55);margin:0 0 1rem">Charts are for study. ClearPath is not a broker and does not place orders from Free Tools.</p>`;
+}
+
+const FREE_TOOL_PATHS = [
+  '/tools',
+  '/tools/position-size',
+  '/tools/pip-lot-value',
+  '/tools/risk-reward',
+  '/tools/drawdown-streak',
+  '/tools/session-clock',
+] as const;
+
 function renderEncyclopediaHub(): string {
   const counts = catalogCounts();
   const economyCards = ECONOMY_TOPICS.map(
@@ -1205,7 +1246,7 @@ ${liveDeskCta('/literacy', 'Open Literacy OS')}
 function renderPositionSizeTool(): string {
   return `${breadcrumbHtml([
     { name: 'Home', url: '/' },
-    { name: 'Tools', url: '/tools/position-size' },
+    { name: 'Tools', url: '/tools' },
     { name: 'Position size' },
   ])}
 <h1>Position Size Calculator</h1>
@@ -1224,29 +1265,8 @@ function renderPositionSizeTool(): string {
   <div class="big" id="qty">—</div>
   <div id="qtyLabel">Calculated position size (illustrative)</div>
 </div>
-<aside class="tool-disclaimer" style="margin-top:1rem;padding:1rem;border:1px solid currentColor;white-space:pre-wrap;font-size:0.9rem;line-height:1.45">EDUCATIONAL CALCULATOR — NOT ADVICE, NOT A BROKER, NOT A CTA
-
-ClearPath Trader / Clear Path Markets Science Corp. provides this tool for
-general educational mathematics only. It does not provide investment, trading,
-tax, or legal advice; does not recommend any security, forex pair, metal,
-contract, or strategy; and does not tell you what to buy, sell, enter, exit,
-or size.
-
-ClearPath is not a broker-dealer, exchange, custodian, introducing broker,
-futures commission merchant, commodity trading advisor, or investment adviser,
-and is not registered with the SEC, FINRA, CFTC, or NFA as such. We do not
-execute orders, hold customer funds or securities, or manage accounts.
-
-All inputs are yours. Outputs are arithmetic results of the numbers you enter
-(or leave blank). They are not personalized recommendations, suitability or
-best-interest determinations, performance predictions, or guarantees.
-
-Trading securities, forex, and commodities involves substantial risk of loss
-and is not appropriate for every person. Past results (including any example
-numbers) do not predict future results. For investor education on forex and
-online trading risks, see Investor.gov, CFTC.gov, and FINRA.org.
-
-<a href="/disclaimer.html">Full disclaimer</a> · <a href="/terms.html">Terms</a></aside>
+${freeToolsDisclaimerHtml()}
+${freeToolsChartCtaHtml()}
 <h2>The formula</h2>
 <p><strong>Position size = (Account equity × Risk %) ÷ |Price A − Price B| ÷ Contract size</strong></p>
 <p>Illustrative arithmetic only (not a recommendation): if equity is 10000, risk input is 1, and |A − B| is 5, the formula yields 20 units. Leverage is an <em>output</em> of this math when you supply the inputs — never a suggested starting point from ClearPath.</p>
@@ -1273,7 +1293,7 @@ ${faqSectionHtml([
       'Yes if you express price distance in account-currency terms per unit (for example pip value × pip distance, or tick value × ticks). Set contract size to match your instrument’s unit multiplier. ClearPath does not recommend any pair, contract, or strategy.',
   },
 ])}
-<p><a href="/guides/leverage-risk">Leverage guide</a> · <a href="/education">Education</a> · <a href="/ui">UI modes</a> · <a href="/disclaimer.html">Disclaimer</a></p>
+<p><a href="/tools">All Free Tools</a> · <a href="/guides/leverage-risk">Leverage guide</a> · <a href="/education">Education</a> · <a href="/disclaimer.html">Disclaimer</a></p>
 </article>
 <script>
 window.__CLEARPATH_POSITION_SIZE__=1;
@@ -1298,16 +1318,366 @@ window.__CLEARPATH_POSITION_SIZE__=1;
 </script>`;
 }
 
+function renderPipLotValueTool(): string {
+  return `${breadcrumbHtml([
+    { name: 'Home', url: '/' },
+    { name: 'Tools', url: '/tools' },
+    { name: 'Pip / lot value' },
+  ])}
+<h1>Pip &amp; Lot Value Calculator (Educational Math)</h1>
+<p class="lead">Currency and metal unit conversion from numbers you supply. Enter contract units, pip/point size, and distance — the page multiplies them. It is not a forex or gold trade builder and does not recommend any pair, metal, or size.</p>
+<article>
+<div class="tool-grid" id="pip-tool">
+  <label>Instrument style
+    <select id="style">
+      <option value="usd_quote">Forex — quote already in account currency</option>
+      <option value="yen_style">Forex — convert via quote price you enter</option>
+      <option value="metal">Metal / gold — ounces × point size</option>
+    </select>
+  </label>
+  <label>Contract units<input id="units" type="number" min="0" step="any" placeholder="e.g. 100000 or 100" /></label>
+  <label>Pip / point size<input id="pipSize" type="number" min="0" step="any" placeholder="e.g. 0.0001 or 0.01" /></label>
+  <label>Pip / point distance<input id="pipDistance" type="number" min="0" step="any" placeholder="e.g. 10" /></label>
+  <label>Quote price (only if converting)<input id="quotePrice" type="number" min="0" step="any" placeholder="leave blank if not needed" /></label>
+  <label>Account conversion factor (optional)<input id="conversion" type="number" min="0" step="any" placeholder="e.g. 1" /></label>
+</div>
+<div class="tool-result">
+  <div>Value per pip (quote terms): <strong id="pipQuote">—</strong></div>
+  <div>Value per pip (account terms): <strong id="pipAccount">—</strong></div>
+  <div class="big" id="moveValue">—</div>
+  <div id="moveLabel">Calculated move value (illustrative)</div>
+</div>
+${freeToolsDisclaimerHtml()}
+<p style="font-size:0.9rem;color:rgba(255,255,255,0.7)">Forex and metals involve substantial risk of loss. See the <a href="https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CustomerAdvisory_MustKnowForex.html" rel="noopener noreferrer">CFTC forex advisory</a> and the <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/foreign" rel="noopener noreferrer">Investor.gov forex bulletin</a>.</p>
+${freeToolsChartCtaHtml()}
+<h2>The formula</h2>
+<p><strong>Value per pip (quote) = Contract units × Pip/point size</strong></p>
+<p>When you choose the convert-via-quote style and supply a quote price: <strong>Account value per pip = (Units × Pip size) ÷ Quote price × Conversion</strong>. Otherwise account value equals quote value × your conversion factor (default 1). Move value = account value per pip × distance.</p>
+${faqSectionHtml([
+  {
+    question: 'What does contract units mean in this formula?',
+    answer:
+      'Contract units are whatever unit count you type — for example 100000 for a standard forex notional, 10000 for a mini, or 100 ounces for a metal contract illustration. ClearPath does not recommend a lot size; placeholders are illustrative only.',
+  },
+  {
+    question: 'When do I enter a quote price?',
+    answer:
+      'Only when you select the convert-via-quote style and the pip value is not already in your account currency. The tool divides by the quote price you supply. If the quote already matches your account currency, leave quote price blank and use the first style.',
+  },
+  {
+    question: 'Does this include leverage, spreads, or swaps?',
+    answer:
+      'No. The page multiplies the numbers you enter. Spreads, swaps, leverage, and fills are not modeled. This is educational unit conversion, not an order ticket.',
+  },
+])}
+<p><a href="/tools">All Free Tools</a> · <a href="/education/forex">Forex school</a> · <a href="/disclaimer.html">Disclaimer</a></p>
+</article>
+<script>
+window.__CLEARPATH_PIP_LOT__=1;
+(function(){
+  function n(id){ var el=document.getElementById(id); return el ? parseFloat(el.value) : NaN; }
+  function fmt(x){ return isFinite(x) ? x.toLocaleString(undefined,{maximumFractionDigits:6}) : '—'; }
+  function calc(){
+    var units=n('units'), pipSize=n('pipSize'), distance=n('pipDistance'), quote=n('quotePrice'), conv=n('conversion');
+    var styleEl=document.getElementById('style'); var style=styleEl ? styleEl.value : 'usd_quote';
+    if(!(units>0) || !(pipSize>0) || !(distance>=0)){
+      document.getElementById('pipQuote').textContent='—';
+      document.getElementById('pipAccount').textContent='—';
+      document.getElementById('moveValue').textContent='—';
+      return;
+    }
+    var perQuote = units * pipSize;
+    var conversion = (isFinite(conv) && conv>0) ? conv : 1;
+    var perAccount = perQuote * conversion;
+    if(style==='yen_style' && isFinite(quote) && quote>0){ perAccount = (perQuote / quote) * conversion; }
+    document.getElementById('pipQuote').textContent = fmt(perQuote);
+    document.getElementById('pipAccount').textContent = fmt(perAccount);
+    document.getElementById('moveValue').textContent = fmt(perAccount * distance);
+    document.getElementById('moveLabel').textContent = 'Calculated move value (illustrative)';
+  }
+  ['units','pipSize','pipDistance','quotePrice','conversion','style'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.addEventListener('input', calc);
+    if(el) el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>`;
+}
+
+function renderRiskRewardTool(): string {
+  return `${breadcrumbHtml([
+    { name: 'Home', url: '/' },
+    { name: 'Tools', url: '/tools' },
+    { name: 'Risk / reward' },
+  ])}
+<h1>Risk / Reward &amp; Breakeven Calculator (Educational Math)</h1>
+<p class="lead">Arithmetic from three prices you supply. The page computes distances and a ratio. It does not propose prices, grade setups, or tell you whether any numbers are worth using.</p>
+<article>
+<div class="tool-grid" id="rr-tool">
+  <label>Price A (your reference)<input id="priceA" type="number" step="any" placeholder="e.g. 100" /></label>
+  <label>Price B (your risk-side price)<input id="priceB" type="number" step="any" placeholder="e.g. 95" /></label>
+  <label>Price C (your reward-side price)<input id="priceC" type="number" step="any" placeholder="e.g. 110" /></label>
+</div>
+<div class="tool-result">
+  <div>Risk distance (|A − B|): <strong id="riskDist">—</strong></div>
+  <div>Reward distance (|C − A|): <strong id="rewardDist">—</strong></div>
+  <div class="big" id="rrRatio">—</div>
+  <div id="rrLabel">Ratio from your inputs (illustrative)</div>
+  <div style="margin-top:0.75rem">Breakeven win rate (ignoring fees): <strong id="beWin">—</strong></div>
+</div>
+${freeToolsDisclaimerHtml()}
+<p style="font-size:0.9rem;color:rgba(255,255,255,0.7)">Fees and slippage are not included. Outputs are algebra on your inputs only.</p>
+${freeToolsChartCtaHtml()}
+<h2>The formula</h2>
+<p><strong>Ratio = |Price C − Price A| ÷ |Price A − Price B|</strong></p>
+<p><strong>Breakeven win rate (fees ignored) = 1 ÷ (1 + Ratio)</strong> — the win fraction at which expected R is zero when wins pay the ratio and losses cost 1R. This is textbook algebra, not a forecast and not a suggestion to take or skip any setup.</p>
+${faqSectionHtml([
+  {
+    question: 'What do Price A, B, and C represent?',
+    answer:
+      'They are three numbers you choose. Common educational use maps A to a reference price, B to a risk-side price, and C to a reward-side price. ClearPath does not fill or suggest any of them.',
+  },
+  {
+    question: 'Why is the breakeven win rate shown?',
+    answer:
+      'It is the closed-form solution of setting expectancy to zero under a 1R loss and Ratio×R win assumption, ignoring fees. It is not a prediction of how often outcomes will occur.',
+  },
+  {
+    question: 'Are fees or slippage included?',
+    answer:
+      'No. If you want to illustrate costs, widen |A − B| or shrink |C − A| yourself. The calculator does not model costs.',
+  },
+])}
+<p><a href="/tools">All Free Tools</a> · <a href="/guides/leverage-risk">Leverage guide</a> · <a href="/disclaimer.html">Disclaimer</a></p>
+</article>
+<script>
+window.__CLEARPATH_RISK_REWARD__=1;
+(function(){
+  function n(id){ var el=document.getElementById(id); return el ? parseFloat(el.value) : NaN; }
+  function fmt(x,d){ return isFinite(x) ? x.toLocaleString(undefined,{maximumFractionDigits:d==null?4:d}) : '—'; }
+  function calc(){
+    var a=n('priceA'), b=n('priceB'), c=n('priceC');
+    var risk=Math.abs(a-b), reward=Math.abs(c-a);
+    var ratio = (risk>0 && isFinite(risk) && isFinite(reward)) ? reward/risk : NaN;
+    var be = isFinite(ratio) ? 1/(1+ratio) : NaN;
+    document.getElementById('riskDist').textContent = fmt(risk);
+    document.getElementById('rewardDist').textContent = fmt(reward);
+    document.getElementById('rrRatio').textContent = isFinite(ratio) ? (ratio.toFixed(3)+' : 1') : '—';
+    document.getElementById('rrLabel').textContent = 'Ratio from your inputs (illustrative)';
+    document.getElementById('beWin').textContent = isFinite(be) ? ((be*100).toFixed(2)+'%') : '—';
+  }
+  ['priceA','priceB','priceC'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.addEventListener('input', calc);
+  });
+  calc();
+})();
+</script>`;
+}
+
+function renderDrawdownStreakTool(): string {
+  return `${breadcrumbHtml([
+    { name: 'Home', url: '/' },
+    { name: 'Tools', url: '/tools' },
+    { name: 'Hypothetical streak math' },
+  ])}
+<h1>Hypothetical Streak Math (Drawdown &amp; Win-Rate Illustration)</h1>
+<p class="lead">Closed-form arithmetic on assumptions you type. Results are <strong>not</strong> performance, not ClearPath trade history, and not a prediction. Hypothetical information; not actual results; not a guarantee of future results.</p>
+<article>
+<p style="border:1px solid rgba(255,46,166,0.45);padding:0.75rem 1rem;border-radius:8px;font-size:0.9rem">This page shows algebra only. It does not say whether any strategy will continue, recover, or fit any person. ClearPath does not import replay stats or chat context into these fields.</p>
+<div class="tool-grid" id="streak-tool">
+  <label>Starting equity<input id="equity" type="number" min="0" step="any" placeholder="e.g. 10000" /></label>
+  <label>Risk fraction per loss trial (%)<input id="riskPct" type="number" min="0" max="99.999" step="any" placeholder="enter your own %" /></label>
+  <label>Assumed win rate (%)<input id="winRate" type="number" min="0" max="100" step="any" placeholder="e.g. 40" /></label>
+  <label>Win multiple (R)<input id="winR" type="number" step="any" placeholder="e.g. 2" /></label>
+  <label>Loss multiple (R)<input id="lossR" type="number" step="any" placeholder="e.g. 1" /></label>
+  <label>Consecutive losses (integer)<input id="streakN" type="number" min="0" step="1" placeholder="e.g. 10" /></label>
+</div>
+<div class="tool-result">
+  <div>Arithmetic expectancy (R units): <strong id="expectancy">—</strong></div>
+  <div>Equity after N fractional losses: <strong id="equityAfter">—</strong></div>
+  <div>Compound drawdown fraction: <strong id="ddFrac">—</strong></div>
+  <div class="big" id="streakProb">—</div>
+  <div id="streakLabel">Calculated (1 − p)^N under independent trials (illustrative)</div>
+</div>
+${freeToolsDisclaimerHtml()}
+${freeToolsChartCtaHtml()}
+<h2>The formulas</h2>
+<p><strong>Expectancy (R) = (winRate × winR) − ((1 − winRate) × lossR)</strong></p>
+<p><strong>Equity after N losses = Starting equity × (1 − riskFraction)^N</strong></p>
+<p><strong>Drawdown fraction = 1 − (1 − riskFraction)^N</strong></p>
+<p><strong>Independent loss-streak probability = (1 − winRate)^N</strong></p>
+<p>Each line is textbook probability/compounding on your inputs. None of them is a backtest, an edge claim, or a statement about what any account will do.</p>
+${faqSectionHtml([
+  {
+    question: 'Is this a strategy analyzer or performance report?',
+    answer:
+      'No. It is hypothetical streak math. ClearPath does not load your history into this page. Outputs change only when you change the numbers.',
+  },
+  {
+    question: 'What does arithmetic expectancy (R) mean here?',
+    answer:
+      'It is the weighted sum (p × winR) − ((1 − p) × lossR) using the win rate and R multiples you typed. It is not a dollar forecast and not a claim about future results.',
+  },
+  {
+    question: 'Why show (1 − p)^N?',
+    answer:
+      'Under an independent Bernoulli assumption, that expression is the probability of N losses in a row given win probability p. Real outcomes are often not independent; the formula does not claim they are.',
+  },
+])}
+<p><a href="/tools">All Free Tools</a> · <a href="/guides/leverage-risk">Leverage guide</a> · <a href="/disclaimer.html">Disclaimer</a></p>
+</article>
+<script>
+window.__CLEARPATH_STREAK_MATH__=1;
+(function(){
+  function n(id){ var el=document.getElementById(id); return el ? parseFloat(el.value) : NaN; }
+  function money(x){ return isFinite(x) ? x.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:2}) : '—'; }
+  function pct(x){ return isFinite(x) ? ((x*100).toFixed(4)+'%') : '—'; }
+  function calc(){
+    var equity=n('equity'), riskPct=n('riskPct'), winPct=n('winRate'), winR=n('winR'), lossR=n('lossR'), streakN=n('streakN');
+    var f = riskPct/100, p = winPct/100;
+    var ok = equity>0 && f>=0 && f<1 && p>=0 && p<=1 && isFinite(winR) && isFinite(lossR) && streakN>=0 && Math.floor(streakN)===streakN;
+    if(!ok){
+      document.getElementById('expectancy').textContent='—';
+      document.getElementById('equityAfter').textContent='—';
+      document.getElementById('ddFrac').textContent='—';
+      document.getElementById('streakProb').textContent='—';
+      return;
+    }
+    var exp = p*winR - (1-p)*lossR;
+    var after = equity * Math.pow(1-f, streakN);
+    var dd = 1 - Math.pow(1-f, streakN);
+    var prob = Math.pow(1-p, streakN);
+    document.getElementById('expectancy').textContent = isFinite(exp) ? exp.toFixed(4)+' R' : '—';
+    document.getElementById('equityAfter').textContent = money(after);
+    document.getElementById('ddFrac').textContent = pct(dd);
+    document.getElementById('streakProb').textContent = pct(prob);
+    document.getElementById('streakLabel').textContent = 'Calculated (1 − p)^N under independent trials (illustrative)';
+  }
+  ['equity','riskPct','winRate','winR','lossR','streakN'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.addEventListener('input', calc);
+  });
+  calc();
+})();
+</script>`;
+}
+
+function renderSessionClockTool(): string {
+  return `${breadcrumbHtml([
+    { name: 'Home', url: '/' },
+    { name: 'Tools', url: '/tools' },
+    { name: 'Session clock' },
+  ])}
+<h1>Trading Session Clock (Informational)</h1>
+<p class="lead">Approximate Sydney, Tokyo, London, and New York session windows in UTC. Labels are educational and venue-dependent. This page does not say when to trade or which session is preferable.</p>
+<article>
+<div class="tool-result" id="session-tool">
+  <div>UTC now: <strong id="utcNow">—</strong></div>
+  <div class="big" id="openList">—</div>
+  <div id="openLabel">Sessions marked open at this UTC minute (illustrative)</div>
+  <ul id="sessionList" style="margin:1rem 0 0;padding-left:1.1rem;color:rgba(255,255,255,0.8)"></ul>
+</div>
+${freeToolsDisclaimerHtml()}
+${freeToolsChartCtaHtml()}
+<h2>Approximate UTC windows used here</h2>
+<ul>
+<li>Sydney: 22:00–07:00 UTC</li>
+<li>Tokyo: 00:00–09:00 UTC</li>
+<li>London: 07:00–16:00 UTC</li>
+<li>New York: 12:00–21:00 UTC</li>
+</ul>
+<p>Exchanges and dealers use different conventions; daylight-saving shifts change local wall clocks. Treat these rows as a study aid for market-structure education only.</p>
+${faqSectionHtml([
+  {
+    question: 'Are these official exchange hours?',
+    answer:
+      'No. They are commonly cited OTC session approximations for education. Actual venue hours vary and can change with holidays and daylight-saving rules.',
+  },
+  {
+    question: 'Does an “open” label mean I should trade?',
+    answer:
+      'No. Open/closed here only compares the current UTC hour to the approximate windows listed on this page. ClearPath does not recommend trading in any session.',
+  },
+  {
+    question: 'What timezone is used?',
+    answer:
+      'Calculations use Coordinated Universal Time (UTC) from your browser clock. Convert to your local zone separately if you need wall-clock times.',
+  },
+])}
+<p><a href="/tools">All Free Tools</a> · <a href="/education">Education</a> · <a href="/disclaimer.html">Disclaimer</a></p>
+</article>
+<script>
+window.__CLEARPATH_SESSION_CLOCK__=1;
+(function(){
+  var SESSIONS=[
+    {id:'sydney',label:'Sydney',open:22,close:7},
+    {id:'tokyo',label:'Tokyo',open:0,close:9},
+    {id:'london',label:'London',open:7,close:16},
+    {id:'newyork',label:'New York',open:12,close:21}
+  ];
+  function isOpen(s,h){
+    h=((h%24)+24)%24;
+    if(s.open===s.close) return true;
+    if(s.open<s.close) return h>=s.open && h<s.close;
+    return h>=s.open || h<s.close;
+  }
+  function pad(n){ return n<10 ? '0'+n : String(n); }
+  function tick(){
+    var d=new Date();
+    var h=d.getUTCHours()+d.getUTCMinutes()/60;
+    document.getElementById('utcNow').textContent =
+      pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())+' UTC';
+    var openNames=[];
+    var html='';
+    SESSIONS.forEach(function(s){
+      var on=isOpen(s,h);
+      if(on) openNames.push(s.label);
+      html+='<li><strong>'+s.label+'</strong>: '+pad(s.open)+':00–'+pad(s.close)+':00 UTC — '+(on?'open now':'closed now')+'</li>';
+    });
+    document.getElementById('sessionList').innerHTML=html;
+    document.getElementById('openList').textContent = openNames.length ? openNames.join(', ') : 'None of the listed windows';
+    document.getElementById('openLabel').textContent = 'Sessions marked open at this UTC minute (illustrative)';
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>`;
+}
+
 function renderToolsIndex(): string {
   return `${breadcrumbHtml([{ name: 'Home', url: '/' }, { name: 'Tools' }])}
-<h1>Free Trading Calculators</h1>
-<p class="lead">Practical tools you can use without signing up — starting with position sizing, the math that keeps accounts alive.</p>
+<h1>Free Trader Tools (Educational Calculators)</h1>
+<p class="lead">User-driven arithmetic and an informational session clock. Every calculator uses only the numbers you enter. ClearPath does not recommend securities, forex pairs, metals, sizes, or strategies — and is not a broker.</p>
+${freeToolsDisclaimerHtml()}
 <article>
 <ul class="card-list">
-<li><a class="card" href="/tools/position-size"><h2>Position Size Calculator</h2><p>Equity × risk % ÷ stop distance. Fixed-fractional sizing in seconds.</p></a></li>
+<li><a class="card" href="/tools/position-size"><h2>Position Size Calculator</h2><p>Educational fixed-fractional sizing from equity, risk %, and price distance you supply.</p></a></li>
+<li><a class="card" href="/tools/pip-lot-value"><h2>Pip &amp; Lot Value Calculator</h2><p>Currency and metal unit conversion from contract units, pip size, and distance.</p></a></li>
+<li><a class="card" href="/tools/risk-reward"><h2>Risk / Reward &amp; Breakeven</h2><p>Ratio and fee-ignored breakeven win rate from three prices you enter.</p></a></li>
+<li><a class="card" href="/tools/drawdown-streak"><h2>Hypothetical Streak Math</h2><p>Drawdown and win-rate algebra on assumptions you type — not performance.</p></a></li>
+<li><a class="card" href="/tools/session-clock"><h2>Trading Session Clock</h2><p>Which approximate Sydney/Tokyo/London/New York windows are open in UTC.</p></a></li>
 </ul>
-<p><a href="/guides/leverage-risk">Read the leverage &amp; risk guide</a> before you size up.</p>
+${freeToolsChartCtaHtml()}
+<p><a href="/guides/leverage-risk">Leverage &amp; risk guide</a> · <a href="/education">Education</a> · <a href="/disclaimer.html">Disclaimer</a></p>
 </article>`;
+}
+
+function renderFreeToolPage(pathClean: string): string | null {
+  switch (pathClean) {
+    case '/tools':
+      return renderToolsIndex();
+    case '/tools/position-size':
+      return renderPositionSizeTool();
+    case '/tools/pip-lot-value':
+      return renderPipLotValueTool();
+    case '/tools/risk-reward':
+      return renderRiskRewardTool();
+    case '/tools/drawdown-streak':
+      return renderDrawdownStreakTool();
+    case '/tools/session-clock':
+      return renderSessionClockTool();
+    default:
+      return null;
+  }
 }
 
 /**
@@ -1927,8 +2297,8 @@ export function renderStaticContentPage(reqPath: string): string | null {
     body = renderTraderDesk('fundamental');
   }
   else if (parts[0] === 'ui' && parts.length === 2) body = renderUiProfile(parts[1]);
-  else if (pathClean === '/tools' || pathClean === '/tools/position-size') {
-    body = pathClean === '/tools' ? renderToolsIndex() : renderPositionSizeTool();
+  else if ((FREE_TOOL_PATHS as readonly string[]).includes(pathClean)) {
+    body = renderFreeToolPage(pathClean);
   } else if (parts[0] === 'stocks' && parts.length === 2) body = renderStockProfile(parts[1]);
   else if (parts[0] === 'crypto' && parts.length === 2) body = renderCryptoProfile(parts[1]);
   else if (parts[0] === 'forex' && parts.length === 2) body = renderForexProfile(parts[1]);

@@ -4359,6 +4359,10 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
     '/desk/:deskId/screen/:pane',
     '/tools',
     '/tools/position-size',
+    '/tools/pip-lot-value',
+    '/tools/risk-reward',
+    '/tools/drawdown-streak',
+    '/tools/session-clock',
     '/u/:username',
     '/reset-password',
   ];
