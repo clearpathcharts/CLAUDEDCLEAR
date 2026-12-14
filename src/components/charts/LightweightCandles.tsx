@@ -290,6 +290,7 @@ export const LightweightCandles = memo(function LightweightCandles({
   /** Publish drawing controls to the Pattern Scanner column toolbox (Charts tab). */
   publishDrawingSession = false,
   hideChartToolbar = false,
+  hideAppearanceToggle = false,
   hidePatternOverlays = false,
   /** Market Replay: chart is driven only by parent-sliced history (no live quotes). */
   replayMode = false,
@@ -327,6 +328,8 @@ export const LightweightCandles = memo(function LightweightCandles({
   publishDrawingSession?: boolean;
   /** Hide the in-plot CROSSHAIR/zoom bar so candles fill the empty-slot box. */
   hideChartToolbar?: boolean;
+  /** Parent already renders ChartBackgroundToggle — avoid a second picker. */
+  hideAppearanceToggle?: boolean;
   /** Hide forming/pattern HUD (Retail Door keeps the chart visually quiet). */
   hidePatternOverlays?: boolean;
   /**
@@ -537,9 +540,10 @@ export const LightweightCandles = memo(function LightweightCandles({
     const chosenBg = useCeoDaily
       ? colorPref.backgroundHex || CEO_DAILY_TRADING_COLORS.chartBackground
       : colorPref.backgroundHex;
-    // Appearance owns glare-safe bg/grid/text. Custom hex and CEO daily still
-    // win when set. Desk paint can tint on top. Saved chartThemes / customTheme
-    // keep their candle inks (below) so colorblind palettes still paint.
+    // Appearance owns glare-safe bg/grid/text. Custom hex / CEO daily still win
+    // when set (the Colors box). Picking an appearance theme clears those prefs
+    // so White / Mid gray / Light gray / Charcoal always take effect.
+    // Desk visualPaint may still tint candle inks — not the chart background.
     const base = chartBackgroundColors(backgroundMode, fallback, chosenBg);
     const themeCandleUp = activeCustomTheme
       ? (activeCustomTheme.upColor || activeCustomTheme.candleUp || appearance.candleUp)
@@ -565,9 +569,9 @@ export const LightweightCandles = memo(function LightweightCandles({
       };
     }
     return {
-      background: visualPaint?.chart || base.background,
-      text: visualPaint?.text || base.text,
-      grid: visualPaint?.grid || base.grid,
+      background: base.background,
+      text: base.text,
+      grid: base.grid,
       frame: undefined as string | undefined,
       candleUp: visualPaint?.candleUp || themeCandleUp,
       candleDown: visualPaint?.candleDown || themeCandleDown,
@@ -1757,7 +1761,7 @@ export const LightweightCandles = memo(function LightweightCandles({
             Gold Bar {goldBarOn ? "on" : "off"}
           </button>
           <GoldBarChartVideoTrigger compact />
-          <ChartBackgroundToggle compact />
+          {hideAppearanceToggle ? null : <ChartBackgroundToggle compact />}
           <div className="ml-auto flex items-center gap-1">
             <button
               type="button"

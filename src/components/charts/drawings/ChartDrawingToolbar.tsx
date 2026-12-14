@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   MousePointer2,
   TrendingUp,
@@ -33,6 +33,7 @@ import {
   Activity,
   Box,
   CircleDot,
+  ChevronRight,
 } from "lucide-react";
 import type { DrawingColor, DrawingToolId } from "./types";
 import { DRAWING_COLORS } from "./types";
@@ -135,7 +136,8 @@ interface ChartDrawingToolbarProps {
   annotationGlyph: string;
   onAnnotationGlyph: (glyph: string) => void;
   className?: string;
-  variant?: "rail" | "panel";
+  /** panel = accordion list (mobile); flyout = compact group menus (desktop); rail = slim subset */
+  variant?: "rail" | "panel" | "flyout";
   forceExpanded?: boolean;
   allowedTools?: "basic" | "all";
 }
@@ -169,25 +171,95 @@ function ToolRow({
   );
 }
 
-export function ChartDrawingToolbar({
-  activeTool,
-  onToolChange,
+function toolIcon(id: DrawingToolId): React.ReactNode {
+  return ICONS[id] ?? <Spline size={13} />;
+}
+
+function groupFaceTool(
+  groupId: ToolGroupId,
+  activeTool: DrawingToolId,
+  tools: typeof DRAWING_TOOLS,
+): DrawingToolId {
+  const inGroup = tools.filter((t) => t.group === groupId);
+  const active = inGroup.find((t) => t.id === activeTool);
+  return active?.id ?? inGroup[0]?.id ?? "select";
+}
+
+function ColorAndHistory({
   drawColor,
   onColorChange,
-  hint,
   canUndo,
   onUndo,
   onClear,
+  compact = false,
+}: {
+  drawColor: DrawingColor;
+  onColorChange: (c: DrawingColor) => void;
+  canUndo: boolean;
+  onUndo: () => void;
+  onClear: () => void;
+  /** Narrow desktop flyout rail — stack swatches so the panel stays slim. */
+  compact?: boolean;
+}) {
+  return (
+    <div
+      className={`border-t border-white/10 pt-2 ${
+        compact ? "flex flex-col items-center gap-1.5" : "flex items-center justify-between gap-2"
+      }`}
+    >
+      <div
+        className={compact ? "grid grid-cols-2 gap-1" : "flex items-center gap-1.5"}
+        aria-label="Drawing color"
+      >
+        {DRAWING_COLORS.map((c) => (
+          <button
+            key={c}
+            type="button"
+            title={`Color ${c}`}
+            aria-label={`Drawing color ${c}`}
+            onClick={() => onColorChange(c)}
+            className={`h-4 w-4 rounded-full border-2 transition-transform active:scale-90 ${
+              drawColor === c ? "scale-110 border-white" : "border-white/30"
+            }`}
+            style={{ backgroundColor: c }}
+          />
+        ))}
+      </div>
+      <div className={`flex items-center gap-1 ${compact ? "flex-col" : ""}`}>
+        <button
+          type="button"
+          title="Undo last drawing"
+          onClick={() => canUndo && onUndo()}
+          className="flex h-8 w-8 items-center justify-center rounded-md border border-red-500/30 text-red-400 hover:bg-red-500/10"
+        >
+          <Undo2 size={13} className={!canUndo ? "opacity-40" : undefined} />
+        </button>
+        <button
+          type="button"
+          title="Clear all drawings"
+          onClick={() => canUndo && onClear()}
+          className="flex h-8 w-8 items-center justify-center rounded-md border border-red-500/30 text-red-400 hover:bg-red-500/10"
+        >
+          <Trash2 size={13} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function AnnotationEditors({
+  activeTool,
   annotationText,
   onAnnotationText,
   annotationGlyph,
   onAnnotationGlyph,
-  className = "",
-  variant = "rail",
-  forceExpanded = false,
-  allowedTools = "all",
-}: ChartDrawingToolbarProps) {
-  const panel = variant === "panel" || forceExpanded;
+}: {
+  activeTool: DrawingToolId;
+  annotationText: string;
+  onAnnotationText: (text: string) => void;
+  annotationGlyph: string;
+  onAnnotationGlyph: (glyph: string) => void;
+}) {
   const showTextComposer =
     activeTool === "text" ||
     activeTool === "note" ||
@@ -199,55 +271,8 @@ export function ChartDrawingToolbar({
     activeTool === "flag";
   const showGlyphs = activeTool === "emoji" || activeTool === "sticker";
 
-  const visibleTools =
-    allowedTools === "all"
-      ? DRAWING_TOOLS
-      : DRAWING_TOOLS.filter(
-          (t) => t.group === "nav" || t.id === "trend" || t.id === "horizontal" || t.id === "vertical",
-        );
-  const visibleIds = new Set(visibleTools.map((t) => t.id));
-  const groups = (panel
-    ? TOOL_GROUPS
-    : TOOL_GROUPS.filter((g) => g.id === "nav" || g.id === "lines" || g.id === "text")
-  ).filter((g) => visibleTools.some((t) => t.group === g.id));
-
   return (
-    <div
-      className={`pointer-events-auto flex min-h-0 flex-col gap-2 ${className}`}
-      aria-label="Chart drawing tools"
-      data-testid="chart-drawing-toolbar"
-    >
-      {hint ? (
-        <div className="rounded bg-[#00D9FF]/10 px-2 py-1 text-center text-[9px] font-mono uppercase tracking-wide text-[#00D9FF]">
-          {hint}
-        </div>
-      ) : null}
-
-      <div className={panel ? "min-h-0 max-h-[min(58vh,34rem)] space-y-1 overflow-y-auto overscroll-contain pr-0.5" : "space-y-1"}>
-        {groups.map((group) => (
-          <details key={group.id} open={group.defaultOpen} className="rounded-md border border-white/5 bg-black/20">
-            <summary className="cursor-pointer list-none px-2 py-1 text-[8px] font-black uppercase tracking-widest text-zinc-500 [&::-webkit-details-marker]:hidden">
-              {group.label}
-            </summary>
-            <div className="flex flex-col pb-1">
-              {DRAWING_TOOLS.filter((t) => t.group === group.id && visibleIds.has(t.id)).map((t) => (
-                <ToolRow
-                  key={t.id}
-                  active={activeTool === t.id}
-                  title={t.hint}
-                  onClick={() => onToolChange(t.id)}
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[#00D9FF]">
-                    {ICONS[t.id] ?? <Spline size={13} />}
-                  </span>
-                  <span className="min-w-0 truncate">{t.label}</span>
-                </ToolRow>
-              ))}
-            </div>
-          </details>
-        ))}
-      </div>
-
+    <>
       {showTextComposer ? (
         <label className="block space-y-1">
           <span className="text-[8px] font-black uppercase tracking-widest text-zinc-500">Label text</span>
@@ -287,52 +312,297 @@ export function ChartDrawingToolbar({
           </div>
         </div>
       ) : null}
+    </>
+  );
+}
 
-      <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-2">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1" aria-label="Drawing color">
-          {DRAWING_COLORS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              title={`Color ${c}`}
-              aria-label={`Drawing color ${c}`}
-              onClick={() => onColorChange(c)}
-              className={`h-3.5 w-3.5 rounded-sm border transition-transform active:scale-90 ${
-                drawColor.toUpperCase() === c.toUpperCase() ? "scale-110 border-white" : "border-white/30"
-              }`}
-              style={{ backgroundColor: c }}
-            />
-          ))}
-          <label className="relative grid h-3.5 w-3.5 place-items-center overflow-hidden rounded-sm border border-dashed border-white/40 text-[9px] text-white">
-            +
-            <input
-              type="color"
-              value={/^#[0-9A-Fa-f]{6}$/.test(drawColor) ? drawColor : "#00D9FF"}
-              aria-label="Custom drawing color"
-              className="absolute inset-0 cursor-pointer opacity-0"
-              onChange={(e) => onColorChange(e.target.value)}
-            />
-          </label>
+/** Desktop: compact group buttons with flyout menus so candles stay visible. */
+function FlyoutToolbar({
+  activeTool,
+  onToolChange,
+  groups,
+  tools,
+  hint,
+  drawColor,
+  onColorChange,
+  canUndo,
+  onUndo,
+  onClear,
+  annotationText,
+  onAnnotationText,
+  annotationGlyph,
+  onAnnotationGlyph,
+}: {
+  activeTool: DrawingToolId;
+  onToolChange: (tool: DrawingToolId) => void;
+  groups: typeof TOOL_GROUPS;
+  tools: typeof DRAWING_TOOLS;
+  hint: string;
+  drawColor: DrawingColor;
+  onColorChange: (c: DrawingColor) => void;
+  canUndo: boolean;
+  onUndo: () => void;
+  onClear: () => void;
+  annotationText: string;
+  onAnnotationText: (text: string) => void;
+  annotationGlyph: string;
+  onAnnotationGlyph: (glyph: string) => void;
+}) {
+  const [openGroup, setOpenGroup] = useState<ToolGroupId | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!openGroup) return;
+    const onDoc = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpenGroup(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenGroup(null);
+    };
+    document.addEventListener("mousedown", onDoc);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openGroup]);
+
+  const navTools = tools.filter((t) => t.group === "nav");
+  const menuGroups = groups.filter((g) => g.id !== "nav");
+
+  return (
+    <div ref={rootRef} className="flex flex-col gap-1.5" data-drawing-toolbar-layout="flyout">
+      {hint ? (
+        <div className="rounded bg-[#00D9FF]/10 px-2 py-1 text-center text-[9px] font-mono uppercase tracking-wide text-[#00D9FF]">
+          {hint}
         </div>
-        <div className="flex items-center justify-end gap-1">
+      ) : null}
+
+      <div className="flex flex-col gap-0.5">
+        {navTools.map((t) => (
           <button
+            key={t.id}
             type="button"
-            title="Undo last drawing"
-            onClick={() => canUndo && onUndo()}
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-red-500/30 text-red-400 hover:bg-red-500/10"
+            title={t.hint}
+            aria-label={t.label}
+            aria-pressed={activeTool === t.id}
+            onClick={() => {
+              setOpenGroup(null);
+              onToolChange(t.id);
+            }}
+            className={`flex h-9 w-9 items-center justify-center rounded-md border transition-colors ${
+              activeTool === t.id
+                ? "border-[#00D9FF]/70 bg-[#00D9FF]/15 text-[#00D9FF]"
+                : "border-white/10 text-zinc-300 hover:border-white/25 hover:bg-white/5"
+            }`}
           >
-            <Undo2 size={13} className={!canUndo ? "opacity-40" : undefined} />
+            {toolIcon(t.id)}
           </button>
-          <button
-            type="button"
-            title="Clear all drawings"
-            onClick={() => canUndo && onClear()}
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-red-500/30 text-red-400 hover:bg-red-500/10"
-          >
-            <Trash2 size={13} />
-          </button>
-        </div>
+        ))}
+
+        {menuGroups.map((group) => {
+          const face = groupFaceTool(group.id, activeTool, tools);
+          const groupActive = tools.some((t) => t.group === group.id && t.id === activeTool);
+          const open = openGroup === group.id;
+          const groupTools = tools.filter((t) => t.group === group.id);
+          if (groupTools.length === 0) return null;
+          return (
+            <div key={group.id} className="relative">
+              <button
+                type="button"
+                title={group.label}
+                aria-label={`${group.label} drawing tools`}
+                aria-haspopup="menu"
+                aria-expanded={open}
+                data-tool-group={group.id}
+                onClick={() => setOpenGroup(open ? null : group.id)}
+                className={`flex h-9 w-9 items-center justify-center rounded-md border transition-colors ${
+                  groupActive || open
+                    ? "border-[#00D9FF]/70 bg-[#00D9FF]/15 text-[#00D9FF]"
+                    : "border-white/10 text-zinc-300 hover:border-white/25 hover:bg-white/5"
+                }`}
+              >
+                <span className="relative flex items-center justify-center">
+                  {toolIcon(face)}
+                  <ChevronRight
+                    size={9}
+                    className="absolute -right-1.5 -bottom-1 opacity-70"
+                    aria-hidden
+                  />
+                </span>
+              </button>
+              {open ? (
+                <div
+                  role="menu"
+                  aria-label={group.label}
+                  className="absolute left-full top-0 z-30 ml-1.5 min-w-[11.5rem] max-h-[min(60vh,22rem)] overflow-y-auto overscroll-contain rounded-lg border border-[#00D9FF]/35 bg-black/95 p-1 shadow-[0_0_20px_rgba(0,217,255,0.2)] backdrop-blur-md"
+                >
+                  <p className="px-2 py-1 text-[8px] font-black uppercase tracking-widest text-zinc-500">
+                    {group.label}
+                  </p>
+                  {groupTools.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      role="menuitem"
+                      title={t.hint}
+                      aria-label={t.label}
+                      onClick={() => {
+                        onToolChange(t.id);
+                        setOpenGroup(null);
+                      }}
+                      className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[11px] ${
+                        activeTool === t.id
+                          ? "bg-white/12 text-white"
+                          : "text-zinc-200 hover:bg-white/8"
+                      }`}
+                    >
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[#00D9FF]">
+                        {toolIcon(t.id)}
+                      </span>
+                      <span className="min-w-0 truncate">{t.label}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
       </div>
+
+      <AnnotationEditors
+        activeTool={activeTool}
+        annotationText={annotationText}
+        onAnnotationText={onAnnotationText}
+        annotationGlyph={annotationGlyph}
+        onAnnotationGlyph={onAnnotationGlyph}
+      />
+
+      <ColorAndHistory
+        compact
+        drawColor={drawColor}
+        onColorChange={onColorChange}
+        canUndo={canUndo}
+        onUndo={onUndo}
+        onClear={onClear}
+      />
+    </div>
+  );
+}
+
+export function ChartDrawingToolbar({
+  activeTool,
+  onToolChange,
+  drawColor,
+  onColorChange,
+  hint,
+  canUndo,
+  onUndo,
+  onClear,
+  annotationText,
+  onAnnotationText,
+  annotationGlyph,
+  onAnnotationGlyph,
+  className = "",
+  variant = "rail",
+  forceExpanded = false,
+  allowedTools = "all",
+}: ChartDrawingToolbarProps) {
+  const panel = variant === "panel" || forceExpanded;
+  const flyout = variant === "flyout";
+
+  const visibleTools =
+    allowedTools === "all"
+      ? DRAWING_TOOLS
+      : DRAWING_TOOLS.filter(
+          (t) => t.group === "nav" || t.id === "trend" || t.id === "horizontal" || t.id === "vertical",
+        );
+  const visibleIds = new Set(visibleTools.map((t) => t.id));
+  const groups = (
+    panel || flyout
+      ? TOOL_GROUPS
+      : TOOL_GROUPS.filter((g) => g.id === "nav" || g.id === "lines" || g.id === "text")
+  ).filter((g) => visibleTools.some((t) => t.group === g.id));
+
+  if (flyout) {
+    return (
+      <div
+        className={`pointer-events-auto flex min-h-0 flex-col gap-2 ${className}`}
+        aria-label="Chart drawing tools"
+        data-testid="chart-drawing-toolbar"
+      >
+        <FlyoutToolbar
+          activeTool={activeTool}
+          onToolChange={onToolChange}
+          groups={groups}
+          tools={visibleTools}
+          hint={hint}
+          drawColor={drawColor}
+          onColorChange={onColorChange}
+          canUndo={canUndo}
+          onUndo={onUndo}
+          onClear={onClear}
+          annotationText={annotationText}
+          onAnnotationText={onAnnotationText}
+          annotationGlyph={annotationGlyph}
+          onAnnotationGlyph={onAnnotationGlyph}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`pointer-events-auto flex min-h-0 flex-col gap-2 ${className}`}
+      aria-label="Chart drawing tools"
+      data-testid="chart-drawing-toolbar"
+    >
+      {hint ? (
+        <div className="rounded bg-[#00D9FF]/10 px-2 py-1 text-center text-[9px] font-mono uppercase tracking-wide text-[#00D9FF]">
+          {hint}
+        </div>
+      ) : null}
+
+      <div className={panel ? "min-h-0 max-h-[min(58vh,34rem)] space-y-1 overflow-y-auto overscroll-contain pr-0.5" : "space-y-1"}>
+        {groups.map((group) => (
+          <details key={group.id} open={group.defaultOpen} className="rounded-md border border-white/5 bg-black/20">
+            <summary className="cursor-pointer list-none px-2 py-1 text-[8px] font-black uppercase tracking-widest text-zinc-500 [&::-webkit-details-marker]:hidden">
+              {group.label}
+            </summary>
+            <div className="flex flex-col pb-1">
+              {DRAWING_TOOLS.filter((t) => t.group === group.id && visibleIds.has(t.id)).map((t) => (
+                <ToolRow
+                  key={t.id}
+                  active={activeTool === t.id}
+                  title={t.hint}
+                  onClick={() => onToolChange(t.id)}
+                >
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[#00D9FF]">
+                    {toolIcon(t.id)}
+                  </span>
+                  <span className="min-w-0 truncate">{t.label}</span>
+                </ToolRow>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <AnnotationEditors
+        activeTool={activeTool}
+        annotationText={annotationText}
+        onAnnotationText={onAnnotationText}
+        annotationGlyph={annotationGlyph}
+        onAnnotationGlyph={onAnnotationGlyph}
+      />
+
+      <ColorAndHistory
+        drawColor={drawColor}
+        onColorChange={onColorChange}
+        canUndo={canUndo}
+        onUndo={onUndo}
+        onClear={onClear}
+      />
     </div>
   );
 }

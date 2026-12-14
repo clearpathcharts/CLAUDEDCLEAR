@@ -855,6 +855,7 @@ export default function RetailDashboard() {
                   useDedicatedPatternPanel={i === 0 && !scanHeld}
                   hidePatternOverlays={i !== 0}
                   publishDrawingSession={layout === 1 && i === 0}
+                  hideAppearanceToggle
                 />
               </DeskChartFill>
             ))}

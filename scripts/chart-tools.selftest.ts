@@ -134,11 +134,21 @@ const toolbar = fs.readFileSync(path.join(root, "src/components/charts/drawings/
 assert.match(toolbar, /elliott_impulse/);
 assert.match(toolbar, /CHART_EMOJIS/);
 assert.match(toolbar, /Write on the chart/);
+assert.match(toolbar, /flyout/);
+assert.match(toolbar, /data-drawing-toolbar-layout="flyout"/);
+assert.match(toolbar, /aria-haspopup="menu"/);
+assert.match(toolbar, /groupFaceTool/);
+
+const panel = fs.readFileSync(path.join(root, "src/components/charts/drawings/ChartDrawingToolsPanel.tsx"), "utf8");
+assert.match(panel, /variant=\{desktopFlyout \? "flyout" : "panel"\}/);
+assert.match(panel, /data-drawing-panel-layout/);
 
 const retail = fs.readFileSync(path.join(root, "src/components/desks/retail/RetailDashboard.tsx"), "utf8");
 assert.match(retail, /priceSeriesType/);
 
 const market = fs.readFileSync(path.join(root, "src/components/markets/LightweightMarketUI.tsx"), "utf8");
 assert.match(market, /ChartSeriesStylePicker/);
+assert.match(market, /lg:hidden[\s\S]*ChartDrawingToolsPanel compact/, "mobile keeps compact accordion panel");
+assert.match(market, /hidden lg:flex[\s\S]*ChartDrawingToolsPanel/);
 
 console.log("chart-tools.selftest: ok");

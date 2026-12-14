@@ -4,6 +4,8 @@
  * Display preference only — does not change candle signal logic.
  */
 
+import { clearChartColorPreference } from "./ceoDailyColors";
+
 export type ChartAppearanceId =
   | "black"
   | "charcoal"
@@ -153,10 +155,17 @@ export function writeChartAppearance(id: ChartAppearanceId): void {
     // Keep legacy readers in sync for white/black only.
     if (id === "white" || id === "black") {
       localStorage.setItem(LEGACY_CHART_BACKGROUND_STORAGE_KEY, id);
+    } else {
+      // Gray presets are appearance-only; drop stale legacy white/black so
+      // older readers do not fight the new gray theme after reload.
+      localStorage.removeItem(LEGACY_CHART_BACKGROUND_STORAGE_KEY);
     }
   } catch {
     /* quota / private mode */
   }
+  // Stale clearpath_chart_bg_hex / CEO-daily flags silently override appearance
+  // paint with no UI left to clear them — drop them when the user picks a theme.
+  clearChartColorPreference();
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event(CHART_APPEARANCE_EVENT));
     // Legacy listeners on the old background event.

@@ -136,13 +136,44 @@ assert.doesNotMatch(
   /colorPref\.ceoDaily, appearanceId, paint\.candleUp, paint\.candleDown\]/,
 );
 assert.match(candles, /activeCustomTheme\.upColor \|\| activeCustomTheme\.candleUp/);
+assert.match(candles, /hideAppearanceToggle/);
+assert.match(candles, /hideAppearanceToggle \? null : <ChartBackgroundToggle/);
 
 const appearanceLib = fs.readFileSync(path.join(root, 'src/lib/charts/chartAppearance.ts'), 'utf8');
 assert.match(appearanceLib, /clearpath_chart_appearance_v1/);
 assert.match(appearanceLib, /DEFAULT_CHART_APPEARANCE/);
+assert.match(
+  appearanceLib,
+  /clearChartColorPreference/,
+  'picking an appearance theme must clear stale hex/CEO-daily overrides',
+);
+assert.match(
+  candles,
+  /background: base\.background/,
+  'appearance owns chart background — desk visualPaint.chart must not override it',
+);
+assert.doesNotMatch(
+  candles,
+  /background: visualPaint\?\.chart \|\| base\.background/,
+);
+
+// Stale hex override is cleared when the user picks a gray/white theme
+mem.clear();
+mem.set('clearpath_chart_bg_hex', '#000000');
+mem.set('clearpath_ceo_daily_colors', '1');
+writeChartAppearance('light_gray');
+assert.equal(readChartAppearance(), 'light_gray');
+assert.equal(mem.get(CHART_APPEARANCE_STORAGE_KEY), 'light_gray');
+assert.equal(mem.has('clearpath_chart_bg_hex'), false);
+assert.equal(mem.get('clearpath_ceo_daily_colors'), '0');
 
 const publicChart = fs.readFileSync(path.join(root, 'src/components/PublicLiveChart.tsx'), 'utf8');
 assert.match(publicChart, /ChartBackgroundToggle/);
+assert.match(
+  publicChart,
+  /narrow \|\| shortViewport \? \([\s\S]*ChartBackgroundToggle/,
+  'public chart must not double-render appearance on desktop',
+);
 
 const market = fs.readFileSync(path.join(root, 'src/components/markets/LightweightMarketUI.tsx'), 'utf8');
 assert.match(market, /ChartBackgroundToggle/);

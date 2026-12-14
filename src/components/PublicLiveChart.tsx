@@ -89,7 +89,10 @@ export default function PublicLiveChart() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <TimeframeMenu compact={narrow || shortViewport} value={timeframe} onChange={setTimeframe} />
       </div>
-      <ChartBackgroundToggle compact={narrow || shortViewport} />
+      {/* Mobile-only: desktop keeps a single picker inside the chart toolbar. */}
+      {narrow || shortViewport ? (
+        <ChartBackgroundToggle compact={narrow || shortViewport} />
+      ) : null}
     </>
   );
 

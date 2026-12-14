@@ -541,6 +541,7 @@ export default function NeurodivergentDashboard() {
               height={640}
               hidePatternOverlays
               publishDrawingSession
+              hideAppearanceToggle
             />
           </DeskChartFill>
           <p className="border-t border-white/10 px-3 py-2 text-sm font-bold uppercase tracking-wider opacity-60">
