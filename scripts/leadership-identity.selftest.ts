@@ -20,10 +20,17 @@ for (const leader of PUBLIC_LEADERS) {
 const brent = PUBLIC_LEADERS.find((l) => l.id === 'brent');
 const brian = PUBLIC_LEADERS.find((l) => l.id === 'brian-weber');
 assert.ok(brent && brian, 'Brent and Brian must be on the public board');
-assert.match(brent.bio, /not a founder/i);
-assert.match(brent.bio, /zero shares/i);
-assert.match(brian.bio, /not a founder/i);
-assert.match(brian.bio, /zero shares/i);
+// Public bios: neutral board/equity facts — no slap phrasing ("not a founder" / "zero shares").
+assert.match(brent.bio, /board/i);
+assert.match(brent.bio, /does not hold company stock or options/i);
+assert.match(brian.bio, /board/i);
+assert.match(brian.bio, /does not hold company stock or options/i);
+assert.doesNotMatch(brent.bio, /not a founder/i);
+assert.doesNotMatch(brent.bio, /zero shares/i);
+assert.doesNotMatch(brian.bio, /not a founder/i);
+assert.doesNotMatch(brian.bio, /zero shares/i);
+assert.doesNotMatch(brent.roleLine ?? '', /not a founder|zero shares/i);
+assert.doesNotMatch(brian.roleLine ?? '', /not a founder|zero shares/i);
 assert.doesNotMatch(brent.jobTitle, /Founder/i);
 assert.doesNotMatch(brian.jobTitle, /Founder/i);
 
