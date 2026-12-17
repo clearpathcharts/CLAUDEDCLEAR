@@ -91,6 +91,7 @@
     "test:chart-overlay-prefs": "tsx scripts/chart-overlay-prefs.selftest.ts",
     "test:public-chart-profile": "tsx scripts/public-chart-profile.selftest.ts",
     "test:pattern-dismiss": "tsx scripts/pattern-dismiss.selftest.ts",
+    "test:pattern-callout-labels": "tsx scripts/pattern-callout-labels.selftest.ts",
     "test:cot": "tsx scripts/cot-indicator.selftest.ts",
     "test:magazine-rack": "tsx scripts/magazine-rack.selftest.ts",
     "test:rss-discover": "tsx scripts/rss-discover.selftest.ts",

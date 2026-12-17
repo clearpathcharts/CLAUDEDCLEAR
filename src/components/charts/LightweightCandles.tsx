@@ -22,6 +22,7 @@ import { buildPatternLineOverlays, buildCandlestickMarkers, buildPatternPeakMark
 import type { PatternScanResult, FormingStructureBrief } from "../../patterns";
 import { ChartPatternHud } from "./ChartPatternHud";
 import { PatternDismissPins } from "./PatternDismissPins";
+import { PatternCalloutLabels } from "./PatternCalloutLabels";
 import { ChartFormingWatch } from "./ChartFormingWatch";
 import { ChartZoomControls } from "./ChartZoomControls";
 import { ChartBackgroundToggle } from "./ChartBackgroundToggle";
@@ -90,7 +91,7 @@ import {
 } from "../../lib/charts/goldBarOverlay";
 
 /** Visible in the chart chrome — if live does not show this string, Cloud Run is on an old build. */
-export const CHART_UI_BUILD_STAMP = "CHART-BUILD-2026-10-10-GOLD-BAR";
+export const CHART_UI_BUILD_STAMP = "CHART-BUILD-2026-12-16-PATTERN-CALLOUTS";
 
 export type { PriceSeriesType };
 
@@ -389,6 +390,7 @@ export const LightweightCandles = memo(function LightweightCandles({
   dismissedPatternKeysRef.current = dismissedPatternKeys;
   const patternOverlaySeriesRef = useRef<ISeriesApi<SeriesType>[]>([]);
   const scanCandlesRef = useRef<Candle[] | null>(null);
+  const [scanCandles, setScanCandles] = useState<Candle[] | null>(null);
   const [formingBrief, setFormingBrief] = useState<FormingStructureBrief | null>(null);
   const [narrowViewport, setNarrowViewport] = useState(() => isNarrowChartViewport());
   const [shortViewport, setShortViewport] = useState(() => isShortChartViewport());
@@ -865,6 +867,7 @@ export const LightweightCandles = memo(function LightweightCandles({
         if (hidePatternOverlaysRef.current) {
           cancelChartVision(sym, timeframe);
           scanCandlesRef.current = null;
+          setScanCandles(null);
           setPatternScan(null);
           setFormingBrief(null);
         } else {
@@ -873,6 +876,7 @@ export const LightweightCandles = memo(function LightweightCandles({
             (output) => {
               if (!active) return;
               scanCandlesRef.current = tierOptimizedData;
+              setScanCandles(tierOptimizedData);
               setPatternScan(output.scan);
               setFormingBrief(output.forming);
             },
@@ -1845,12 +1849,20 @@ export const LightweightCandles = memo(function LightweightCandles({
       >
         <ChartWatermark />
         {!embedMode && !hidePatternOverlays ? (
-          <PatternDismissPins
-            chart={liveChartApi}
-            series={liveCandleSeries}
-            patterns={visiblePatternScan?.patterns ?? []}
-            onDismiss={dismissChartPattern}
-          />
+          <>
+            <PatternCalloutLabels
+              chart={liveChartApi}
+              series={liveCandleSeries}
+              candles={scanCandles}
+              patterns={visiblePatternScan?.patterns ?? []}
+            />
+            <PatternDismissPins
+              chart={liveChartApi}
+              series={liveCandleSeries}
+              patterns={visiblePatternScan?.patterns ?? []}
+              onDismiss={dismissChartPattern}
+            />
+          </>
         ) : null}
         {!embedMode && hideChartToolbar ? (
           <button

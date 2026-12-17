@@ -12,10 +12,14 @@ export {
   buildPatternLineOverlays,
   buildCandlestickMarkers,
   buildPatternPeakMarkers,
+  buildPatternCallouts,
+  layoutPatternCallouts,
+  patternAnnotationLabel,
   chartPatternDismissKey,
   chartPatternDismissAnchor,
   filterDismissedChartPatterns,
 } from './overlay';
+export type { PatternCalloutSpec, PatternCalloutLayout, PatternCalloutLayoutInput } from './overlay';
 export {
   CHART_PATTERN_META,
   PATTERN_GROUP_LABELS,
