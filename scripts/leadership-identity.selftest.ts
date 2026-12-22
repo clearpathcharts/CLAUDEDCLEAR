@@ -9,6 +9,7 @@ import { enrichHtmlWithMetadata } from '../src/server/semanticDatabase.ts';
 import { PUBLIC_LEADERS } from '../src/content/leadershipPublic.ts';
 import { ORG_INSTAGRAM_URL, ORG_LEGAL_NAME } from '../src/content/organizationPublic.ts';
 import { isPublicIdentityPath } from '../src/lib/publicIdentityRoutes.ts';
+import { personSchema, publicPersonSchemaDescription } from '../src/server/organizationSchema.ts';
 
 const root = process.cwd();
 
@@ -33,6 +34,11 @@ assert.doesNotMatch(brent.roleLine ?? '', /not a founder|zero shares/i);
 assert.doesNotMatch(brian.roleLine ?? '', /not a founder|zero shares/i);
 assert.doesNotMatch(brent.jobTitle, /Founder/i);
 assert.doesNotMatch(brian.jobTitle, /Founder/i);
+
+assert.equal(publicPersonSchemaDescription('Board of Directors · Not a founder · Zero shares'), 'Board of Directors');
+assert.equal(publicPersonSchemaDescription('Board of Directors'), 'Board of Directors');
+assert.doesNotMatch(JSON.stringify(personSchema(brent)), /not a founder|zero shares/i);
+assert.doesNotMatch(JSON.stringify(personSchema(brian)), /not a founder|zero shares/i);
 
 const ownershipBylaw = fs.readFileSync(path.join(root, 'legal/coding-ownership-bylaw.md'), 'utf8');
 assert.match(ownershipBylaw, /Richard Anthony Floyd/);
@@ -92,5 +98,7 @@ assert.match(leadershipHtml, /Chief Communications Officer/);
 assert.match(leadershipHtml, /#brent-cco/);
 assert.doesNotMatch(leadershipHtml, /Brent Miller/);
 assert.doesNotMatch(leadershipHtml, /Dustin/);
+assert.doesNotMatch(leadershipHtml, /Not a founder/i);
+assert.doesNotMatch(leadershipHtml, /Zero shares/i);
 
 console.log('leadership-identity.selftest.ts: OK');

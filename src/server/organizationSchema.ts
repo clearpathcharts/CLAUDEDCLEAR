@@ -37,7 +37,21 @@ export function organizationSchema(baseUrl: string = ORG_BASE_URL) {
   };
 }
 
+/** Public Person JSON-LD must never carry equity slap lines (lawsuit / diligence risk). */
+const FORBIDDEN_PUBLIC_PERSON_DESCRIPTION = /not a founder|zero shares/i;
+
+export function publicPersonSchemaDescription(roleLine?: string): string | undefined {
+  if (!roleLine) return undefined;
+  const trimmed = roleLine.trim();
+  if (!trimmed) return undefined;
+  if (FORBIDDEN_PUBLIC_PERSON_DESCRIPTION.test(trimmed)) {
+    return 'Board of Directors';
+  }
+  return trimmed;
+}
+
 export function personSchema(leader: (typeof PUBLIC_LEADERS)[number], baseUrl: string = ORG_BASE_URL) {
+  const description = publicPersonSchemaDescription(leader.roleLine);
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -47,7 +61,7 @@ export function personSchema(leader: (typeof PUBLIC_LEADERS)[number], baseUrl: s
     image: `${baseUrl}${leader.imageUrl}`,
     url: `${baseUrl}${leader.id === 'richard-floyd' ? '/press' : `/meet-the-board#${leader.id}`}`,
     worksFor: { '@id': `${baseUrl}/#organization` },
-    ...(leader.roleLine ? { description: leader.roleLine } : {}),
+    ...(description ? { description } : {}),
   };
 }
 
