@@ -14,4 +14,6 @@ RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/data ./data
 EXPOSE 8080
+RUN chown -R 1000:1000 /app
+USER 1000
 CMD ["node", "dist/server.cjs"]
