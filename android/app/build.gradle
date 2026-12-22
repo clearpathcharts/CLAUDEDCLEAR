@@ -33,6 +33,14 @@ repositories {
 configurations {
     configureEach {
         resolutionStrategy.activateDependencyLocking()
+        // Fix netty CVEs pulled transitively via the Android unified test platform (grpc-netty)
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'io.netty' &&
+                    ['netty-codec-http', 'netty-codec-http2', 'netty-codec-socks', 'netty-handler-proxy'].contains(details.requested.name)) {
+                details.useVersion '4.1.139.Final'
+                details.because 'CVE fixes in netty (pulled in transitively via grpc-netty)'
+            }
+        }
     }
 }
 
