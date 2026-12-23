@@ -62,14 +62,14 @@ for (const img of ['richard-floyd.jpg', 'brent.jpg', 'brian-weber.jpg', 'sarah-w
   const p = path.join(root, 'public/team', img);
   assert.ok(fs.existsSync(p) && fs.statSync(p).size > 1000, `missing ${img}`);
 }
-assert.ok(
-  PUBLIC_LEADERS.some((l) => l.id === 'sarah-weber'),
-  'Sarah Weber must appear on the public board',
-);
 assert.equal(
-  PUBLIC_LEADERS.find((l) => l.id === 'sarah-weber')?.boardLoginName,
-  undefined,
-  'Sarah stays public-only until a board portal passcode is issued',
+  PUBLIC_LEADERS.some((l) => l.id === 'sarah-weber'),
+  false,
+  'Sarah Weber is not a board member and must not appear on the public board',
+);
+assert.doesNotMatch(
+  PUBLIC_LEADERS.map((l) => `${l.displayName} ${l.jobTitle} ${l.roleLine ?? ''} ${l.bio}`).join('\n'),
+  /Sarah Weber/i,
 );
 
 const app = fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8');
@@ -93,7 +93,8 @@ assert.match(enriched, /2026-05-12/);
 
 const leadershipHtml = enrichHtmlWithMetadata(html, '/meet-the-board');
 assert.match(leadershipHtml, /Brian Weber/);
-assert.match(leadershipHtml, /Sarah Weber/);
+assert.doesNotMatch(leadershipHtml, /Sarah Weber/);
+assert.doesNotMatch(leadershipHtml, /sarah-weber-board/);
 assert.match(leadershipHtml, /Chief Communications Officer/);
 assert.match(leadershipHtml, /#brent-cco/);
 assert.doesNotMatch(leadershipHtml, /Brent Miller/);

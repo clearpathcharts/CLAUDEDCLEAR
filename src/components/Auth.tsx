@@ -438,6 +438,11 @@ export default function Auth() {
           line-height: 1.25;
           white-space: nowrap;
         }
+        .auth-site-menu .auth-nav-tab-label {
+          white-space: normal;
+          width: 100%;
+          text-align: left;
+        }
         @media (min-width: 640px) {
           .auth-nav-tab-label { font-size: 16px; letter-spacing: 0.08em; }
         }
@@ -504,7 +509,7 @@ export default function Auth() {
                 <Menu size={16} aria-hidden="true" />
                 <span className="sr-only">Site menu</span>
               </summary>
-              <div className="absolute right-0 z-50 mt-2 max-h-[70vh] w-[min(92vw,20rem)] overflow-y-auto rounded-xl border border-white/15 bg-black/95 p-3 shadow-[0_12px_40px_rgba(0,0,0,0.65)]" role="navigation" aria-label="Site sections">
+              <div className="auth-site-menu fixed left-3 right-3 top-[4.75rem] z-50 max-h-[70vh] overflow-x-hidden overflow-y-auto rounded-xl border border-white/15 bg-black/95 p-3 shadow-[0_12px_40px_rgba(0,0,0,0.65)]" role="navigation" aria-label="Site sections">
                 <div className="flex flex-col gap-2">
             <a href="#home" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Home</a>
             <a href="#choose-path" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Four Desks</a>
@@ -513,6 +518,7 @@ export default function Auth() {
             <a href="/about" className="auth-nav-tab-label auth-nav-lava-text shrink-0">About</a>
             <a href="/founder" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Founder</a>
             <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
+            <a href="/professional-opinions-and-publications" className="auth-nav-tab-label auth-nav-lava-text">Professional opinions and publications</a>
             <a href="/faq" className="auth-nav-tab-label auth-nav-lava-text shrink-0">FAQ</a>
                 </div>
               </div>
@@ -537,6 +543,7 @@ export default function Auth() {
           <a href="/about" className="auth-nav-tab-label auth-nav-lava-text shrink-0">About</a>
           <a href="/founder" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Founder</a>
           <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
+          <a href="/professional-opinions-and-publications" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Professional opinions and publications</a>
           <a href="/faq" className="auth-nav-tab-label auth-nav-lava-text shrink-0">FAQ</a>
         </div>
       </nav>
@@ -805,6 +812,9 @@ export default function Auth() {
             </a>
             <a href="/press" className="text-zinc-400 hover:text-[#FF1493] transition-colors">
               Press
+            </a>
+            <a href="/professional-opinions-and-publications" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
+              Professional opinions and publications
             </a>
             <a
               href="/accessibility"

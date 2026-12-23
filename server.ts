@@ -4449,6 +4449,7 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
     '/about',
     '/company',
     '/meet-the-board',
+    '/professional-opinions-and-publications',
     '/founder',
     '/ceo-statement',
     '/press',

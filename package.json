@@ -35,6 +35,7 @@
     "test:fundamental-door": "tsx scripts/fundamental-door.selftest.ts",
     "test:about-manifesto": "tsx scripts/about-manifesto.selftest.ts",
     "test:leadership-identity": "tsx scripts/leadership-identity.selftest.ts",
+    "test:professional-opinions": "tsx scripts/professional-opinions.selftest.ts",
     "test:identity-pages-seo": "tsx scripts/identity-pages-seo.selftest.ts",
     "test:regional-hubs": "tsx scripts/regional-hubs.selftest.ts",
     "test:twelvedata-secrets": "tsx scripts/twelvedata-secrets.selftest.ts",

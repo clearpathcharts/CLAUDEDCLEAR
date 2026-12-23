@@ -292,6 +292,8 @@ export default function ExternalAboutPage() {
             <span className="text-white/10 hidden md:block">•</span>
             <a href="/meet-the-board" className="hover:text-indigo-400 transition-colors">Meet the Board</a>
             <span className="text-white/10 hidden md:block">•</span>
+            <a href="/professional-opinions-and-publications" className="hover:text-indigo-400 transition-colors">Professional opinions and publications</a>
+            <span className="text-white/10 hidden md:block">•</span>
             <a href="/press" className="hover:text-indigo-400 transition-colors">Press Kit</a>
             <span className="text-white/10 hidden md:block">•</span>
             <a href="/platform-scope.html" className="hover:text-indigo-400 transition-colors">Platform Scope</a>
