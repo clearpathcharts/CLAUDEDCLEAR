@@ -39,7 +39,6 @@ export const PUBLIC_LEADERS: PublicLeader[] = [
     roleLine: 'Board of Directors',
     imageUrl: '/team/brent.jpg',
     portraitObjectPosition: '50% 18%',
-    portraitZoom: 1.55,
     schemaKey: 'brent-cco',
     boardLoginName: 'Brent',
     bio: `Brent serves on the board of directors and leads communications as Chief Communications Officer. He holds a board and communications role with ClearPath Trader and does not hold company stock or options. His focus is clear, permission-based outreach to members — explaining the platform honestly, without hype — and keeping public messaging aligned with ClearPath’s educational mission.`,

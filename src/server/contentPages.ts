@@ -2142,11 +2142,13 @@ function renderIdentityCompanyBody(): string {
 }
 
 function renderIdentityMeetTheBoardBody(): string {
-  const cards = PUBLIC_LEADERS.map(
-    (l) => `<section id="${escapeHtml(l.id)}"><h2>${escapeHtml(l.displayName)}</h2>
+  const cards = PUBLIC_LEADERS.map((l) => {
+    const showTeamPhoto = l.id === 'brent' || l.id === 'brian-weber';
+    return `<section id="${escapeHtml(l.id)}"><h2>${escapeHtml(l.displayName)}</h2>
 <p><strong>${escapeHtml(l.jobTitle)}</strong>${l.roleLine ? ` · ${escapeHtml(l.roleLine)}` : ''}</p>
-<p>${escapeHtml(l.bio)}</p></section>`,
-  ).join('\n');
+${showTeamPhoto ? `<p><img src="${escapeHtml(l.imageUrl)}" alt="${escapeHtml(`${l.displayName}, ${l.jobTitle}`)}" width="240" height="300"></p>` : ''}
+<p>${escapeHtml(l.bio)}</p></section>`;
+  }).join('\n');
   return `${breadcrumbHtml([{ name: 'Home', url: '/' }, { name: 'Meet the Board' }])}
 <h1>Meet the Board</h1>
 <p class="lead">Leadership of ${escapeHtml(ORG_LEGAL_NAME)} (ClearPath Trader). Public page — no login required.</p>
