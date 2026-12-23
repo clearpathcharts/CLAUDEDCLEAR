@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PATH_CARDS, LEARNING_PHILOSOPHY } from '../content/chooseYourPath';
+import { PROFESSIONAL_OPINIONS_PATH, PROFESSIONAL_OPINIONS_TITLE } from '../content/professionalOpinionsPublic';
 import type { TraderDeskId } from '../lib/traderDesks';
 import { BrandMark } from './brand/BrandMark';
 
@@ -170,7 +171,7 @@ export default function ChooseYourPath({ onChoosePath }: Props) {
               ))}
 
               <blockquote
-                data-board-quote="sarah-weber"
+                data-professional-opinion="sarah-weber"
                 className="mt-2 border-l-2 border-[#FFD700]/70 pl-4 sm:pl-5 space-y-3"
               >
                 <p className="text-sm sm:text-base leading-relaxed text-zinc-200 font-sans italic">
@@ -197,10 +198,10 @@ export default function ChooseYourPath({ onChoosePath }: Props) {
                   Open Neurodivergent Traders
                 </button>
                 <a
-                  href="/meet-the-board#sarah-weber"
+                  href={PROFESSIONAL_OPINIONS_PATH}
                   className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.18em] text-zinc-300 hover:border-[#FFD700]/50 hover:text-[#FFD700] transition-colors"
                 >
-                  Meet the Board
+                  {PROFESSIONAL_OPINIONS_TITLE}
                 </a>
               </div>
             </div>

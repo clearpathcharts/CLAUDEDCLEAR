@@ -50,6 +50,11 @@ import { DESK_INDEX_SEO, DESK_SEO } from '../content/traderDesksCopy';
 import { deskCanonicalPath, isTraderDeskId, TRADER_DESK_IDS, TRADER_DESKS } from '../lib/traderDesks';
 import { organizationSchema, leadershipPersonSchemas, personSchema } from './organizationSchema';
 import { FOUNDER_LEADER } from '../content/leadershipPublic';
+import {
+  PROFESSIONAL_OPINIONS,
+  PROFESSIONAL_OPINIONS_PATH,
+  PROFESSIONAL_OPINIONS_TITLE,
+} from '../content/professionalOpinionsPublic';
 import { COMPANY_META_DESCRIPTION, ORG_LEGAL_NAME } from '../content/organizationPublic';
 import { CEO_COMMITMENT_META } from '../content/ceoCommitmentStatement';
 
@@ -455,8 +460,8 @@ export function enrichHtmlWithMetadata(
   } else if (pathClean === '/meet-the-board' || pathClean === '/leadership') {
     title = 'Meet the Board | ClearPath Trader';
     description =
-      'Meet the board of Clear Path Markets Science Corp.: Richard Anthony Floyd (Founder & CEO), Brent (CCO), Brian Weber (CFO Advisor), and Sarah Weber, LSCSW. Public page — no login required.';
-    keywords = 'ClearPath Trader board, Meet the Board, Richard Floyd founder, Sarah Weber LSCSW, Clear Path Markets Science';
+      'Meet the board of Clear Path Markets Science Corp.: Richard Anthony Floyd (Founder & CEO), Brent (CCO), and Brian Weber (CFO Advisor). Public page — no login required.';
+    keywords = 'ClearPath Trader board, Meet the Board, Richard Floyd founder, Clear Path Markets Science';
     schemas.push(...leadershipPersonSchemas(baseUrl));
     schemas.push(makeBreadcrumb([
       { name: 'Home', url: '' },
@@ -468,6 +473,36 @@ export function enrichHtmlWithMetadata(
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: title,
+      description,
+      isPartOf: { '@type': 'WebSite', url: baseUrl, name: 'ClearPathTrader' },
+    });
+  } else if (pathClean === PROFESSIONAL_OPINIONS_PATH) {
+    title = `${PROFESSIONAL_OPINIONS_TITLE} | ClearPath Trader`;
+    description =
+      'Professional opinions and publications about ClearPath Trader. Sarah Weber, LSCSW, is an external professional giving her opinion about the site. Public page — no login required.';
+    keywords = 'ClearPath Trader, professional opinions, Sarah Weber LSCSW, behavioral therapist';
+    for (const opinion of PROFESSIONAL_OPINIONS) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        '@id': `${baseUrl}/#${opinion.id}-opinion`,
+        name: opinion.displayName,
+        jobTitle: opinion.professionalTitle,
+        image: `${baseUrl}${opinion.imageUrl}`,
+        url: `${baseUrl}${PROFESSIONAL_OPINIONS_PATH}#${opinion.id}`,
+        description: `${opinion.credentialLine}. External professional giving an opinion about ClearPath Trader.`,
+      });
+    }
+    schemas.push(makeBreadcrumb([
+      { name: 'Home', url: '' },
+      { name: PROFESSIONAL_OPINIONS_TITLE, url: PROFESSIONAL_OPINIONS_PATH },
+    ]));
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: PROFESSIONAL_OPINIONS_TITLE,
       description,
       isPartOf: { '@type': 'WebSite', url: baseUrl, name: 'ClearPathTrader' },
     });

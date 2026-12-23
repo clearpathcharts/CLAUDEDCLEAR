@@ -58,6 +58,12 @@ import { DESK_INDEX_SEO, DESK_SEO } from '../content/traderDesksCopy';
 import { TRADER_DESK_IDS, TRADER_DESKS, isTraderDeskId } from '../lib/traderDesks';
 import { PUBLIC_LEADERS, FOUNDER_LEADER } from '../content/leadershipPublic';
 import {
+  EXISTING_PUBLICATIONS,
+  PROFESSIONAL_OPINIONS,
+  PROFESSIONAL_OPINIONS_PATH,
+  PROFESSIONAL_OPINIONS_TITLE,
+} from '../content/professionalOpinionsPublic';
+import {
   COMPANY_META_DESCRIPTION,
   ORG_FOUNDING_DATE,
   ORG_JURISDICTION_LABEL,
@@ -2153,7 +2159,30 @@ ${showTeamPhoto ? `<p><img src="${escapeHtml(l.imageUrl)}" alt="${escapeHtml(`${
 <h1>Meet the Board</h1>
 <p class="lead">Leadership of ${escapeHtml(ORG_LEGAL_NAME)} (ClearPath Trader). Public page — no login required.</p>
 ${cards}
-<p><a href="/company">Company</a> · <a href="/founder">Founder</a> · <a href="/press">Press</a></p>`;
+<p><a href="/company">Company</a> · <a href="/founder">Founder</a> · <a href="/press">Press</a> · <a href="${PROFESSIONAL_OPINIONS_PATH}">${escapeHtml(PROFESSIONAL_OPINIONS_TITLE)}</a></p>`;
+}
+
+function renderProfessionalOpinionsBody(): string {
+  const cards = PROFESSIONAL_OPINIONS.map((opinion) => {
+    return `<section id="${escapeHtml(opinion.id)}"><h2>${escapeHtml(opinion.displayName)}</h2>
+<p><strong>${escapeHtml(opinion.professionalTitle)}</strong> · ${escapeHtml(opinion.credentialLine)}</p>
+<p><img src="${escapeHtml(opinion.imageUrl)}" alt="${escapeHtml(opinion.photoAlt)}" width="240" height="300"></p>
+<blockquote><p>${escapeHtml(opinion.quote)}</p></blockquote>
+<p>${escapeHtml(opinion.disclaimer)}</p></section>`;
+  }).join('\n');
+  const publications =
+    EXISTING_PUBLICATIONS.length > 0
+      ? `<section><h2>Publications</h2><ul>${EXISTING_PUBLICATIONS.map(
+          (item) =>
+            `<li>${item.href ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>` : escapeHtml(item.title)}</li>`,
+        ).join('')}</ul></section>`
+      : '';
+  return `${breadcrumbHtml([{ name: 'Home', url: '/' }, { name: PROFESSIONAL_OPINIONS_TITLE }])}
+<h1>${escapeHtml(PROFESSIONAL_OPINIONS_TITLE)}</h1>
+<p class="lead">External professional opinion about ClearPath Trader. Public page — no login required.</p>
+${cards}
+${publications}
+<p><a href="/meet-the-board">Meet the Board</a> · <a href="/about">About</a></p>`;
 }
 
 function renderIdentityFounderBody(): string {
@@ -2226,6 +2255,7 @@ function renderCommunityOutreachBody(): string {
 const IDENTITY_BOT_PATHS: Record<string, () => string> = {
   '/company': renderIdentityCompanyBody,
   '/meet-the-board': renderIdentityMeetTheBoardBody,
+  [PROFESSIONAL_OPINIONS_PATH]: renderProfessionalOpinionsBody,
   '/founder': renderIdentityFounderBody,
   '/ceo-statement': renderCeoCommitmentStatementBody,
   '/press': renderIdentityPressBody,

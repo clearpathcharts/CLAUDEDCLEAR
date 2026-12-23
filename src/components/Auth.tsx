@@ -513,6 +513,7 @@ export default function Auth() {
             <a href="/about" className="auth-nav-tab-label auth-nav-lava-text shrink-0">About</a>
             <a href="/founder" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Founder</a>
             <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
+            <a href="/professional-opinions-and-publications" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Professional opinions and publications</a>
             <a href="/faq" className="auth-nav-tab-label auth-nav-lava-text shrink-0">FAQ</a>
                 </div>
               </div>
@@ -537,6 +538,7 @@ export default function Auth() {
           <a href="/about" className="auth-nav-tab-label auth-nav-lava-text shrink-0">About</a>
           <a href="/founder" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Founder</a>
           <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
+          <a href="/professional-opinions-and-publications" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Professional opinions and publications</a>
           <a href="/faq" className="auth-nav-tab-label auth-nav-lava-text shrink-0">FAQ</a>
         </div>
       </nav>
@@ -805,6 +807,9 @@ export default function Auth() {
             </a>
             <a href="/press" className="text-zinc-400 hover:text-[#FF1493] transition-colors">
               Press
+            </a>
+            <a href="/professional-opinions-and-publications" className="text-zinc-400 hover:text-[#00FFFF] transition-colors">
+              Professional opinions and publications
             </a>
             <a
               href="/accessibility"
