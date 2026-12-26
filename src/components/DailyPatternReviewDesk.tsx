@@ -279,7 +279,7 @@ export default function DailyPatternReviewDesk({
             <p className="text-white/55 text-sm max-w-2xl mb-2 break-words">
               Sun–Fri sweeps at NYSE close (4 PM ET) and 1 AM ET. Weekly + daily geometry, in-between prints, DXY,
               DJI, metals, crude, top 25 forex & commodities. CEO reviews each set before publish. Not a trade
-              signal.
+              recommendation.
             </p>
             {report?.scannerNote ? (
               <p className="text-amber-100/80 text-xs max-w-2xl border border-amber-400/20 rounded-md px-3 py-2 mb-2">

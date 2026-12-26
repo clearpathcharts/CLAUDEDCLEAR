@@ -434,7 +434,7 @@ function IndicatorArticle({
           {item.chartAbbr ? `Add ${item.chartAbbr} to Charts` : "Save to indicator list"} <ArrowRight size={16} />
         </button>
         <p className="sm:hidden text-[10px] text-[#00B6FF]/60 font-mono text-center tracking-wide">
-          Educational labeling only — not a broker signal.
+          Educational labeling only — not a broker recommendation.
         </p>
       </div>
       <p className="hidden sm:block px-6 pb-6 -mt-3 text-[10px] text-[#00B6FF]/60 font-mono tracking-wide">

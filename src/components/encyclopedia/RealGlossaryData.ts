@@ -1188,7 +1188,7 @@ export const REAL_GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     term: "Head And Shoulders Pattern",
-    definition: "A technical analysis chart pattern showing a peak, a subsequent higher peak, and a third lower peak, signalling trend reversals.",
+    definition: "A technical analysis chart pattern showing a peak, a subsequent higher peak, and a third lower peak, indicating trend reversals.",
     category: "Stocks",
     related: ["Technical Science", "Volatility"]
   },
@@ -1448,7 +1448,7 @@ export const REAL_GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     term: "Inverted Yield Curve",
-    definition: "An anomaly where short-term debt instruments yield better than long-term notes, historically a pre-recession signal.",
+    definition: "An anomaly where short-term debt instruments yield better than long-term notes, historically a pre-recession indicator.",
     category: "Bond Physics",
     related: ["Yield Curve", "10-Year Treasury Note"]
   },
@@ -2574,7 +2574,7 @@ export const REAL_GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     term: "Quantitative Trading",
-    definition: "Algorithmic trade execution models utilizing mathematical signals and mathematical formulas.",
+    definition: "Algorithmic trade execution models utilizing mathematical conditions and mathematical formulas.",
     category: "Algorithmic Arbitrage",
     related: ["Algorithmic Arbitrage", "Hedge Fund"]
   },
@@ -2690,7 +2690,7 @@ export const REAL_GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     term: "Relative Strength Index (RSI)",
-    definition: "A classic technical analysis momentum indicator checking overbought or oversold price signals.",
+    definition: "A classic technical analysis momentum indicator checking overbought or oversold price formations.",
     category: "Stocks",
     related: ["Technical Science", "Volatility"]
   },

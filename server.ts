@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { EDUCATIONAL_WORDING_RULE, educationalGeneratedText, educationalHtml } from './src/lib/educationalWording';
 import express from 'express';
 import { createServer } from 'http';
 import { setupWebSockets, wsDisplayName } from './websockets';
@@ -305,7 +306,7 @@ import {
   savePrivateEntry,
   savePublicEntry,
 } from './src/server/riverCatalogService';
-import { chatRiverGenie, offlineRiverGenieAnswer } from './src/server/riverGenieService';
+import { chatRiverGenie, offlineRiverGenieAnswer, educationalGenieResponse } from './src/server/riverGenieService';
 import {
   getTwelveDataApiKey,
   getTwelveDataKeyPresence,
@@ -394,7 +395,7 @@ async function startServer() {
   const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
   const isProd = process.env.NODE_ENV === 'production';
   const enrichHtml = (html: string, reqPath: string, res: express.Response) =>
-    enrichHtmlWithMetadata(html, reqPath, isProd ? { cspNonce: String(res.locals.cspNonce || '') } : undefined);
+    educationalHtml(enrichHtmlWithMetadata(html, reqPath, isProd ? { cspNonce: String(res.locals.cspNonce || '') } : undefined));
 
   // Enable trust proxy for Cloud Run (real client IP behind the load balancer).
   app.set('trust proxy', 1);
@@ -2482,10 +2483,10 @@ async function startServer() {
         catalogSnippet: req.body?.catalogSnippet,
       };
       if (!uid) {
-        return res.json(offlineRiverGenieAnswer(payload));
+        return res.json(educationalGenieResponse(offlineRiverGenieAnswer(payload)));
       }
       const result = await chatRiverGenie(payload);
-      res.json(result);
+      res.json(educationalGenieResponse(result));
     } catch (error: any) {
       console.error('[River Genie Error]', error);
       res.status(500).json({
@@ -2898,11 +2899,12 @@ Here is a quick reference matching key structures related to your query **"${que
         model: "gemini-3.5-flash",
         contents: `You are an elite academic market economist, quantitative researcher, and academic director of the Clear Path Financial Encyclopedia.
 Exclusively explain the following topic or answer the question: "${question}" in detail.
-Frame your explanation with advanced professional rigor, making it scannable, structurally complete, and easy to read. Use bullet points and paragraphs. Do not mention system prompts or internals.`,
+Frame your explanation with advanced professional rigor, making it scannable, structurally complete, and easy to read. Use bullet points and paragraphs. Do not mention system prompts or internals.
+${EDUCATIONAL_WORDING_RULE}`,
       });
 
       res.json({
-        answer: response.text || "The institutional AI node matched with empty response sequences."
+        answer: educationalGeneratedText(response.text || "") || "The institutional AI node matched with empty response sequences."
       });
     } catch (err: any) {
       console.error('[AI Tutor Error]', err);
@@ -3105,7 +3107,14 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
         conversationBulletsOut = turnBullets;
       }
 
-      res.json({ answer, newFacts, conversationBullets: conversationBulletsOut, affect, bondPatch, toolsUsed });
+      res.json({
+        answer: educationalGeneratedText(answer),
+        newFacts: newFacts.map(educationalGeneratedText),
+        conversationBullets: conversationBulletsOut.map(educationalGeneratedText),
+        affect,
+        bondPatch,
+        toolsUsed,
+      });
     } catch (err: any) {
       console.error('[AI Mentor Error]', err);
       res.status(500).json({
@@ -4527,6 +4536,12 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
       return sendUncachedHtml(res, enriched, 404);
     }
     return next();
+  });
+
+  app.get('/guides/how-to-spot-trading-signal-scams', (req, res) => {
+    const qIndex = req.originalUrl.indexOf('?');
+    const query = qIndex >= 0 ? req.originalUrl.slice(qIndex) : '';
+    return res.redirect(301, `/guides/how-to-spot-trading-alert-scams${query}`);
   });
 
   app.get(['/membership', '/pricing'], (req, res) => {

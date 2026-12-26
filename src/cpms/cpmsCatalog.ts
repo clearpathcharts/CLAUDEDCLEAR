@@ -156,7 +156,7 @@ export const SAMPLE_LIBRARY_VIDEOS: CpmsVideoItem[] = [
   {
     id: 'gold-bar-strategy',
     title: 'Gold Bar ATR Trailing Stop — Strategy Brief',
-    description: 'The ClearPath Gold Bar pattern: ATR trailing stops, crossover signals, and signal-colored candles on live charts.',
+    description: 'The ClearPath Gold Bar pattern: ATR trailing stops, crossover formations, and highlighted candles on live charts.',
     category: 'Trading Anarchy TV',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
     thumbnailUrl: 'https://images.unsplash.com/photo-1610375228957-80da9977ce25?auto=format&fit=crop&w=1200&q=80',

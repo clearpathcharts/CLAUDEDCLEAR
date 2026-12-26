@@ -251,7 +251,7 @@ const COMIC_LIBRARY_DATA: ComicIssue[] = [
     characters: [
       { name: "Aiden (Apprentice)", role: "The Curious Mind", desc: "Fires up a student trading application and notices that whenever he tries to buy a stock, the execution price is $0.01 higher than the bid." },
       { name: "Midas (Market Maker)", role: "The Systems Guide", desc: "Reveals how the speed of light in fiber glass governs market execution and how dark pools internalize order parameters." },
-      { name: "The Algo-Ghost", role: "The HFT Node", desc: "A silicon-based high-speed algorithmic agent that monitors order signals at nanosecond speeds to extract rent from slower lines." }
+      { name: "The Algo-Ghost", role: "The HFT Node", desc: "A silicon-based high-speed algorithmic agent that monitors order messages at nanosecond speeds to extract rent from slower lines." }
     ],
     pages: [
       {
@@ -264,14 +264,14 @@ const COMIC_LIBRARY_DATA: ComicIssue[] = [
             caption: "Behind the screen, specialized dark fibers and microwave dishes monitor the horizon."
           },
           {
-            visual: "The Algo-Ghost, located on a mountain peak, monitors Aiden's signal. It fires a laser signal to Chicago, purchases the $50.00 widget, and places its own offer at $50.01 in front of Aiden's slower line.",
+            visual: "The Algo-Ghost, located on a mountain peak, monitors Aiden's order. It sends a laser transmission to Chicago, purchases the $50.00 widget, and places its own offer at $50.01 in front of Aiden's slower line.",
             dialogue: "ALGO-GHOST: 'Got your data packet, kid. I bought the stock three milliseconds before you got here, and I will resell it to you for $50.01. Thanks for the penny.'"
           }
         ],
         grades: {
           third: "Some players have supercomputers sitting right inside the game board office. They watch your move traveling through space, jump in front of you, buy the gold, and sell it to you for more.",
           sixth: "High-Frequency Traders (HFT) use co-location and custom chips to exploit latency arbitrage. They detect purchase orders traveling across the network and buy the underlying shares first to harvest spreads.",
-          eighth: "Latency Arbitrage: When a retail trade signal is routed from a remote brokerage, HFT systems located closest to the matching exchange engine intercept the quote, co-opting order matching mechanics.",
+          eighth: "Latency Arbitrage: When a retail trade order is routed from a remote brokerage, HFT systems located closest to the matching exchange engine intercept the quote, co-opting order matching mechanics.",
           highSchool: "Deconstruct Payment for Order Flow (PFOF). Free-brokerage apps monetize retail accounts by selling active order-route streams to wholesale market makers who internalize order books to secure spreads."
         }
       }
@@ -291,7 +291,7 @@ const COMIC_LIBRARY_DATA: ComicIssue[] = [
       }
     ],
     systemsEquations: [
-      { label: "Signal Latency Constraint", formula: "t = d / c_medium", utility: "Determines the physical limit of transaction execution based on the distance (d) to the exchange matching core." }
+      { label: "Transmission Latency Constraint", formula: "t = d / c_medium", utility: "Determines the physical limit of transaction execution based on the distance (d) to the exchange matching core." }
     ]
   },
   {
@@ -567,7 +567,7 @@ export default function ComicLibraryView() {
     doc.setTextColor(70, 70, 70);
     doc.text("- Fractional commercial multiplication risk audits.", 25, 184);
     doc.text("- Executive dilutive asset offerings and split mathematics.", 25, 190);
-    doc.text("- High-frequency co-location nanosecond signal arbitrage.", 25, 196);
+    doc.text("- High-frequency co-location nanosecond transmission arbitrage.", 25, 196);
     doc.text("- Transition from hard gold standards back to pure fiat faith vectors.", 25, 202);
     doc.text("- Trustless algorithmic cryptography structures.", 25, 208);
 
@@ -740,7 +740,7 @@ export default function ComicLibraryView() {
         panel1_desc = "Aiden clicks a bright red buy button on his home trading screen. The transaction travels like a slow blue light pulse down a long glass pipeline under the city.";
         panel1_dial = "AIDEN: 'My transaction speed is lightning-fast! I purchased my shares at exactly $50.00!'";
         panel1_capt = "The retail order travels along standard communication channels, exposed to global surveillance nodes.";
-        panel2_desc = "A fast robotic server array (The Algo-Ghost) intercepts the signal, purchases the shares at the source exchange for $50.00, and lists an offer at $50.01 before Aiden's order arrives.";
+        panel2_desc = "A fast robotic server array (The Algo-Ghost) intercepts the message, purchases the shares at the source exchange for $50.00, and lists an offer at $50.01 before Aiden's order arrives.";
         panel2_dial = "ALGO-GHOST: 'Processed your query, apprentice. I jumped ahead, bought the shares first, and marked up the cost by $0.01. I did this ten thousand times today.'";
         level3Text = "Imagine if someone had a super running shoe that let them run to the shop, buy the candy you wanted, and stand at the register to charge you an extra penny for it.";
         level6Text = "High-Frequency Trading (HFT) firms co-locate their computer units within exchanges to exploit milliseconds. They capture arbitrage spreads on slower retail order routes.";

@@ -273,7 +273,7 @@ function SectionGuidePlayerModal({
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-t border-white/10">
           <p className="text-[11px] text-zinc-500">
             {guide.beats.length} clips · ~{guide.targetSeconds}s total · education only · no
-            trading signals
+            trading recommendations
           </p>
           <div className="flex items-center gap-2">
             <button

@@ -1,3 +1,4 @@
+import { educationalHtml, educationalWording } from '../lib/educationalWording';
 import nodemailer, { type Transporter } from 'nodemailer';
 
 type EmailPayload = {
@@ -70,6 +71,9 @@ async function sendEmail(payload: EmailPayload): Promise<boolean> {
     const { from: _ignored, replyTo, headers, ...rest } = payload;
     await mailer.sendMail({
       ...rest,
+      subject: educationalWording(rest.subject),
+      text: educationalWording(rest.text),
+      html: educationalHtml(rest.html),
       from,
       ...(replyTo ? { replyTo } : {}),
       ...(headers ? { headers } : {}),

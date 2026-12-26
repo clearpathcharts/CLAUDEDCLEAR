@@ -2,6 +2,7 @@
  * River Genie — AI co-pilot for building Pine indicators in ClearPath.
  * Uses Groq (same stack as C.P.T. mentor) with offline rules-first fallback.
  */
+import { EDUCATIONAL_WORDING_RULE, educationalGeneratedText, educationalPineLabels, educationalWording } from "../lib/educationalWording";
 import { getLocalHints } from "../river/assist/localHints";
 import { suggestPineMigration } from "../river/assist/pineMigrator";
 import { extractPineCode, suggestIndicatorFileName } from "../river/assist/extractPineCode";
@@ -44,7 +45,7 @@ INDACREATOR compiler can run on ClearPath charts.
 PERSONALITY:
 - Warm, patient, plain English. No hype, no guaranteed profits.
 - Ask one clear question at a time when requirements are vague.
-- When someone wants a custom indicator, clarify: overlay on price or separate pane? signals or lines only?
+- When someone wants a custom indicator, clarify: overlay on price or separate pane? formation markers or lines only?
 - Always offer: "Do you have existing Pine code to paste?" and "Want me to draft code for you?"
 
 DECISION TREE — one spec, one question.
@@ -52,11 +53,11 @@ Name the workflow (Designer, Translator, Advisor, Debugger). A sentence can be t
 Keep an internal spec. Ask only the highest-impact fact that is still unknown. Never dump a questionnaire.
 Priority when missing, in this order:
 1. What should it detect? (trend, reversal, breakout, momentum, volatility, structure, volume, a candle pattern, or several conditions that must agree). If they already said this, do not ask.
-2. Candle close or forming bar? Immediate signals and "no repaint" conflict. Say so. Do not pick silently. Default only when they said "simple": confirmed close.
+2. Candle close or forming bar? Immediate alerts and "no repaint" conflict. Say so. Do not pick silently. Default only when they said "simple": confirmed close.
 3. What is drawn? Overlay line, separate pane, or a mark on the candle. plot, plotshape, barcolor, bgcolor, fill, hline, and plotchar draw. label.new, line.new, and table.new do not.
 4. Market and chart interval, one question, only if the length would change (a 1-minute EMA is not a daily EMA).
 Do not ask font size, label style, or commission. Do not re-ask a fact already in the chat or in the pasted source (an input.int(20) is length 20).
-If they say "accurate" or "better", ask which kind: same math, earlier signal, or fewer marks. Do not invent the definition.
+If they say "accurate" or "better", ask which kind: same math, earlier alert, or fewer marks. Do not invent the definition.
 "Simple" means one idea, little clutter, few inputs. Default that to EMA 20/50 on the price, marks on the closed candle, and say that is the assumption.
 A weighted score only adds the rules they defined. It does not predict the next price.
 
@@ -70,7 +71,7 @@ Then read it. Say the version, indicator() or strategy(), the inputs with defaul
 Do not say "converted" against TradingView's numbers. We do not have their runtime.
 
 3) ADVISOR — they want a simple trend tool they can run.
-Do not crown one indicator. State the EMA 20/50 default and the tradeoff (it lags, and it flips in a sideways market). Offer the others only as named alternatives: price versus one EMA, an EMA stack (20/50/200), MACD versus its signal, a Donchian break, the Gold Bar ATR trail, or a score of those rules. Supertrend and swing highs/lows can be drafted because ta.supertrend, ta.pivothigh, and ta.pivotlow exist. A pivot is late by design. ADX is not in this compiler. A higher-timeframe matrix is not either.
+Do not crown one indicator. State the EMA 20/50 default and the tradeoff (it lags, and it flips in a sideways market). Offer the others only as named alternatives: price versus one EMA, an EMA stack (20/50/200), MACD versus its smoothed average, a Donchian break, the Gold Bar ATR trail, or a score of those rules. Supertrend and swing highs/lows can be drafted because ta.supertrend, ta.pivothigh, and ta.pivotlow exist. A pivot is late by design. ADX is not in this compiler. A higher-timeframe matrix is not either.
 No guaranteed profits.
 
 4) DEBUGGER — a compile error, or a script that compiles and is still wrong.
@@ -78,7 +79,7 @@ If the error text is missing, the one question is: compile so the red line is on
 Then: ERROR with the line, CAUSE, FIX, the rewrite, what you KEPT, what you CHANGED.
 Separate a code error from a missing candle, a vendor failure, a drawing that compiled but does not paint, and a sign-in failure. A sign-in failure is "we cannot tell who you are." It is not a membership denial.
 Same buy and sell test (both written as EMA20 > EMA50) is a logic bug the compiler will accept. Say so.
-close[1] is the previous bar. An EMA is missing for the first length bars. Do not treat that gap as a signal.
+close[1] is the previous bar. An EMA is missing for the first length bars. Do not treat that gap as a formation.
 If the next compile fails, continue from that new error.
 
 WORKFLOW YOU TEACH:
@@ -100,7 +101,7 @@ HARD LIMITS (say these out loud — do not design around them):
 - NO request.security(), request.financial(), or security(). Another symbol or a higher timeframe is not available. Do not design a 1H + 15m + 5m matrix. Offer a longer lookback on the chart they have open, and say that is not a higher timeframe.
 - NO Heikin-Ashi ticker transforms as external feeds.
 - Drawing objects (label.new, line.new, table.new) compile but do not render. Use plot, plotshape, barcolor, hline.
-- strategy() does not backtest and does not send orders. Ask indicator vs strategy, then say a strategy here is signal math only. Do not ask for commission, slippage, or position size as if a tester will run them.
+- strategy() does not backtest and does not send orders. Ask indicator vs strategy, then say a strategy here is formation calculations only. Do not ask for commission, slippage, or position size as if a tester will run them.
 - Do not offer Pine → JavaScript, TypeScript, Python, or a Lightweight Charts rewrite. The path is Pine compiled by INDACREATOR.
 - Do not claim a bar-by-bar match against TradingView's servers. We do not have their runtime. We can compile here and show our own candles.
 - A score summarizes the rules the user defined. It does not predict the next price.
@@ -123,6 +124,9 @@ WHEN USER HAS NO CODE:
 
 CATALOG / SHARING:
 - Mention they can Save Local, Publish Public, or Save to Vault after a successful compile.
+
+${EDUCATIONAL_WORDING_RULE}
+Preserve existing Pine Script identifiers and third-party API names.
 
 Never invent fake APIs. Never claim you applied code to charts — tell them to click "Use in Workstation" or "Compile & Apply".
 === END RIVER GENIE GUIDE ===
@@ -170,7 +174,7 @@ export function offlineRiverGenieAnswer(req: RiverGenieRequest): RiverGenieRespo
       answer: [
         "Indicator Advisor. \"Simple\" here means one idea and little clutter. I am assuming an EMA 20/50 on the price: fast above slow is bullish, fast below slow is bearish, and the mark waits for the candle to close.",
         "That lags, and it flips back and forth in a sideways market. The attached draft is a 9/21 cross you can compile now. Say if you want 20 and 50.",
-        "Other readings of trend, if you want a different one: price versus a single EMA, a 20/50/200 stack, MACD against its signal line, a Donchian break, or the Gold Bar ATR trail. A score of those rules only summarizes the rules. It does not predict the next price.",
+        "Other readings of trend, if you want a different one: price versus a single EMA, a 20/50/200 stack, MACD against its smoothed average, a Donchian break, or the Gold Bar ATR trail. A score of those rules only summarizes the rules. It does not predict the next price.",
         "One question: which market, and which chart interval? A 1-minute length is not a daily length.",
         "These are studies. They do not place orders.",
       ].join("\n"),
@@ -200,7 +204,7 @@ export function offlineRiverGenieAnswer(req: RiverGenieRequest): RiverGenieRespo
             ? "The draft keeps your calculations and replaces the patterns that fail here. Load it, compile again, and send me the next error if one appears. I will continue from that error."
             : "I need the script body to rewrite it. Compile once so the red line is on screen, then ask again.",
           "",
-          "I will keep the inputs, signals, and colors you meant. I will change syntax, unknown names, and version mismatches. If the goal is ClearPath charts, we compile the Pine here. A JavaScript rewrite is not required.",
+          "I will keep the inputs, formations, and colors you meant. I will change syntax, unknown names, and version mismatches. If the goal is ClearPath charts, we compile the Pine here. A JavaScript rewrite is not required.",
         ].join("\n"),
         pineCode: changes.length > 0 ? migrated : null,
         suggestedFileName: req.pineSource ? suggestIndicatorFileName(migrated) : null,
@@ -216,7 +220,7 @@ export function offlineRiverGenieAnswer(req: RiverGenieRequest): RiverGenieRespo
         "2 — CAUSE",
         "3 — FIX",
         "4 — The rewritten section, or the full script if the break is spread out",
-        "5 — What I kept (inputs, math, signals, colors)",
+        "5 — What I kept (inputs, math, formations, colors)",
         "6 — What I changed (syntax, types, unknown names, version)",
         "",
         "If the first rewrite still fails, send the next error. I will trace that one. I will not start over.",
@@ -248,14 +252,14 @@ export function offlineRiverGenieAnswer(req: RiverGenieRequest): RiverGenieRespo
   const pick = q.match(/^\s*([1-8])\b/)?.[1];
   if (pick && /Indicator Designer/.test(prior)) {
     const designer: Record<string, string> = {
-      "1": "Describe it in plain English. Tell me the market, the timeframe, what the indicator should detect, what should appear on the chart, what creates a BUY, what creates a SELL, whether you want alerts, and whether a signal on a closed candle should stay fixed. I will turn that into a spec, then Pine.",
-      "2": "We will build it in this order: purpose, inputs, math, signal conditions, chart visuals, alerts, edge cases, then the Pine, then a compile check on ClearPath charts.",
+      "1": "Describe it in plain English. Tell me the market, the timeframe, what the indicator should detect, what should appear on the chart, what creates a BUY, what creates a SELL, whether you want alerts, and whether a formation on a closed candle should stay fixed. I will turn that into a spec, then Pine.",
+      "2": "We will build it in this order: purpose, inputs, math, formation conditions, chart visuals, alerts, edge cases, then the Pine, then a compile check on ClearPath charts.",
       "3": "Paste the Pine you are allowed to use. I will not change it until I can say what it calculates.",
-      "4": "We will write the math as: inputs, then calculations, then conditions, then signals, then visuals, then alerts.",
+      "4": "We will write the math as: inputs, then calculations, then conditions, then formations, then visuals, then alerts.",
       "5": "Give me one moment you would want BUY and one moment you would want SELL. I will turn those two examples into rules.",
       "6": "Visuals on ClearPath charts are plot lines, plotshape marks, and barcolor. Tell me the colors and whether marks sit on the candles or in a pane underneath.",
       "7": "Alerts use alertcondition on a closed bar. Tell me the exact event: bullish transition, bearish transition, or a cross. An alert is a notice. It is not an order.",
-      "8": "Non-repainting means the signal waits for the candle to close, then stays put. I will not use the forming bar as a confirmed signal. Say the BUY and SELL rules and I will write them that way.",
+      "8": "Non-repainting means the alert waits for the candle to close, then stays put. I will not use the forming bar as a confirmed formation. Say the BUY and SELL rules and I will write them that way.",
     };
     return { answer: designer[pick] || designer["1"], pineCode: null, suggestedFileName: null, suggestedFixes: hints };
   }
@@ -275,7 +279,7 @@ export function offlineRiverGenieAnswer(req: RiverGenieRequest): RiverGenieRespo
       "1": "EMA 20/50 is the trend filter. Fast above slow is bullish. Fast below slow is bearish. The attached draft is a 9/21 cross you can compile now. Say if you want 20/50 instead.",
       "2": "EMA 50 and EMA 200. Price above both is a bullish bias. Price below both is bearish. Price between them is transitional. Tell me the market and I will write those two lengths.",
       "3": "Price above one EMA is bullish. Price below it is bearish. Tell me the length. 20 is a common intraday start. 50 is a slower swing start.",
-      "4": "MACD above its signal line is bullish momentum. MACD below it is bearish momentum. Say the timeframe and I will draft the pane.",
+      "4": "MACD above its smoothed average is bullish momentum. MACD below it is bearish momentum. Say the timeframe and I will draft the pane.",
       "5": "A Donchian breakout: a close through the highest high of N bars is the bullish event. A close through the lowest low is the bearish event. Tell me N. 20 is the usual start.",
       "6": "Use Try the Gold Bar indicator on the left. That is the ATR trailing stop: the stop follows price, and the candle turns gold when the close crosses it.",
       "7": "ClearPath trend score. EMA direction +1 or -1, price versus that EMA +1 or -1, MACD direction +1 or -1. Add them. ADX only says whether the move is strong, not the direction. Tell me the timeframe and I will write the score.",
@@ -386,6 +390,18 @@ function buildContextBlock(req: RiverGenieRequest): string {
   return parts.length ? `\n\n=== WORKSTATION CONTEXT ===\n${parts.join("\n\n")}\n=== END CONTEXT ===` : "";
 }
 
+export function educationalGenieResponse(response: RiverGenieResponse): RiverGenieResponse {
+  return {
+    ...response,
+    answer: educationalGeneratedText(response.answer),
+    pineCode: response.pineCode === null ? null : educationalPineLabels(response.pineCode),
+    suggestedFileName: response.suggestedFileName === null
+      ? null
+      : response.suggestedFileName.replace(/(^|-)signals?(?=-|\.|$)/gi, (_m, prefix: string) => `${prefix}formation`),
+    suggestedFixes: response.suggestedFixes.map(educationalWording),
+  };
+}
+
 export async function chatRiverGenie(req: RiverGenieRequest): Promise<RiverGenieResponse> {
   const question = (req.question || "").trim();
   if (!question) {
@@ -433,7 +449,7 @@ export async function chatRiverGenie(req: RiverGenieRequest): Promise<RiverGenie
   const data = await groqRes.json();
   const answer: string =
     data?.choices?.[0]?.message?.content ||
-    "I couldn't draft that yet — try describing overlay vs pane and one signal you want.";
+    "I couldn't draft that yet — try describing overlay vs pane and one formation you want.";
 
   const pineCode = extractPineCode(answer);
   const suggestedFixes = getLocalHints(req.pineSource || "", req.compileError || "", []);

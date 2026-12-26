@@ -341,7 +341,7 @@ export const CURRICULUM: School[] = [
       { id: "econ-u1", title: "Unit 1 — Why the Data Matters", lessons: L("econ", 1, ["Markets Trade the Future, Data Reveals the Present", "Leading, Lagging, and Coincident Indicators", "The Economic Calendar as a Trading Tool", "Expectations vs. Actual: Why the Surprise Moves Price", "How to Read a Data Release Without Overreacting"]) },
       { id: "econ-u2", title: "Unit 2 — Growth and Output", lessons: L("econ", 2, ["GDP: The Big Picture", "Manufacturing and Services PMIs", "Retail Sales and the Consumer", "Industrial Production", "Housing Data"]) },
       { id: "econ-u3", title: "Unit 3 — Jobs and Inflation", lessons: L("econ", 3, ["The Monthly Jobs Report (Nonfarm Payrolls)", "Unemployment and Wage Growth", "CPI: Measuring Inflation", "PPI and Producer Prices", "The Fed's Preferred Gauge (PCE)"]) },
-      { id: "econ-u4", title: "Unit 4 — Central Banks and Sentiment", lessons: L("econ", 4, ["Interest Rate Decisions and Statements", "Reading Central Bank Language", "Consumer Confidence and Sentiment Surveys", "The Yield Curve as a Recession Signal", "Putting It Together: A Macro Dashboard"]) },
+      { id: "econ-u4", title: "Unit 4 — Central Banks and Sentiment", lessons: L("econ", 4, ["Interest Rate Decisions and Statements", "Reading Central Bank Language", "Consumer Confidence and Sentiment Surveys", "The Yield Curve as a Recession Indicator", "Putting It Together: A Macro Dashboard"]) },
     ],
   },
 ];

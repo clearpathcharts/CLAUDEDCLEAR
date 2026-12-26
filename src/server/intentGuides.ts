@@ -328,7 +328,7 @@ See the live [plans page](/plans) for current details and trial terms.
 *   **Data fees.** Some platforms charge extra for real-time exchange data on top of the plan price. Check what is delayed and what is live.
 *   **Annual-only discounts.** A low monthly figure may require paying a full year up front.
 *   **Feature caps.** Indicator limits per chart, alert expiry, and saved-layout limits often push you to upgrade sooner than expected.
-*   **Upsells inside the product.** Add-on scripts, signal packs, or premium chat rooms can cost more than the platform itself.
+*   **Upsells inside the product.** Add-on scripts, trading-alert packs, or premium chat rooms can cost more than the platform itself.
 *   **Brokerage tie-ins.** "Free" charts funded by order flow can nudge you toward trading more often. ClearPath Trader is not a brokerage and does not earn from your trades.
 
 ### How to decide
@@ -410,7 +410,7 @@ Detailed definitions are in the [glossary](/glossary) and [indicator library](/i
 ### Common beginner mistakes
 
 1. Trading a single candle without looking at the trend and nearby levels.
-2. Ignoring the timeframe — a daily hammer and a one-minute hammer are not the same signal.
+2. Ignoring the timeframe — a daily hammer and a one-minute hammer are not the same formation.
 3. Skipping risk. Decide your stop and size first with the [position size calculator](/tools/position-size).
 
 You can practice on live charts with the free Basic plan, and Gold members can turn on automatic [pattern overlay](/guides/automatic-chart-pattern-recognition) to check their reads.
@@ -526,14 +526,14 @@ ${footer}`,
     ],
   },
 
-  'how-to-spot-trading-signal-scams': {
-    id: 'how-to-spot-trading-signal-scams',
-    title: 'How to Spot Trading Signal and Course Scams Before You Pay',
+  'how-to-spot-trading-alert-scams': {
+    id: 'how-to-spot-trading-alert-scams',
+    title: 'How to Spot Trading Alert and Course Scams Before You Pay',
     summary:
-      'The warning signs of fake trading signal groups, “guaranteed profit” courses, and recruitment schemes, the questions to ask before paying anyone, and how to learn trading without hype.',
+      'The warning signs of fake trading alert groups, “guaranteed profit” courses, and recruitment schemes, the questions to ask before paying anyone, and how to learn trading without hype.',
     keywords: [
-      'trading signal scam',
-      'forex signals scam',
+      'trading alert scam',
+      'forex alerts scam',
       'trading course scam',
       'how to spot trading scams',
       'trading MLM',
@@ -556,7 +556,7 @@ Trading combines fast money, private results, and a lot of people who want to le
 7. **Unregistered advice.** In many countries, managing money or giving personalized investment advice requires a license.
 8. **Lifestyle marketing.** Cars and travel are not a track record.
 9. **No explanation of losses.** Real education spends as much time on risk as on wins.
-10. **Copy-only signals with no reasoning.** If you cannot learn why a trade was taken, you are renting someone else’s judgment.
+10. **Copy-only trading alerts with no reasoning.** If you cannot learn why a trade was taken, you are renting someone else’s judgment.
 
 ### Questions to ask before paying anyone
 
@@ -568,14 +568,14 @@ Trading combines fast money, private results, and a lot of people who want to le
 
 ### Learning without hype
 
-Build skill you can check yourself: learn to read [candlestick charts](/guides/how-to-read-candlestick-charts), size every trade with a [position size calculator](/tools/position-size), and study terms in a neutral [glossary](/glossary) and [encyclopedia](/encyclopedia). ClearPath Trader’s position is simple: education over hype. It is an analytics and education platform, **not a brokerage and not a signal service** — it does not hold your money or tell you what to buy.
+Build skill you can check yourself: learn to read [candlestick charts](/guides/how-to-read-candlestick-charts), size every trade with a [position size calculator](/tools/position-size), and study terms in a neutral [glossary](/glossary) and [encyclopedia](/encyclopedia). ClearPath Trader’s position is simple: education over hype. It is an analytics and education platform, **not a brokerage and not a trading recommendation service** — it does not hold your money or tell you what to buy.
 
 If you think you have been targeted by an investment scam, contact your national financial regulator or consumer protection agency.
 
 ${footer}`,
     faqs: [
       {
-        question: 'Are trading signal groups a scam?',
+        question: 'Are trading alert groups a scam?',
         answer:
           'Not all of them, but many make money from subscriptions and recruitment rather than trading. Be wary of guaranteed returns, unverifiable screenshots, pressure tactics, and any request to send money to a private account.',
       },
@@ -585,9 +585,9 @@ ${footer}`,
           'Look for a verified track record that includes losses, clear risk education, no guaranteed returns, no recruitment incentives, and teaching that explains the reasoning behind each idea.',
       },
       {
-        question: 'Does ClearPath Trader sell trading signals?',
+        question: 'Does ClearPath Trader sell trading recommendations?',
         answer:
-          'No. ClearPath Trader is an analytics and education platform. It is not a brokerage or a signal service and does not tell members what to buy or sell.',
+          'No. ClearPath Trader is an analytics and education platform. It is not a brokerage or a trading recommendation service and does not tell members what to buy or sell.',
       },
     ],
   },
@@ -630,7 +630,7 @@ These tools open in a browser (or mobile app) and prioritize fast access to char
 
 Installed platforms for multi-monitor traders, often futures or equities focused, with deeper customization and data feeds sold separately.
 
-*   **[NinjaTrader](https://ninjatrader.com/)**, **[Sierra Chart](https://www.sierrachart.com/)**, **[MultiCharts](https://www.multicharts.com/)**, **[TradeStation](https://www.tradestation.com/)**, **[eSignal](https://www.esignal.com/)**, **[TC2000](https://www.worden.com/)**, **[Optuma](https://www.optuma.com/)**, **[AmiBroker](https://www.amibroker.com/)** — Each targets active discretionary or systematic traders who want local performance, vendor-specific indicators, or broker-dealer bundles.
+*   **[NinjaTrader](https://ninjatrader.com/)**, **[Sierra Chart](https://www.sierrachart.com/)**, **[MultiCharts](https://www.multicharts.com/)**, **[TradeStation](https://www.tradestation.com/)**, **[TC2000](https://www.worden.com/)**, **[Optuma](https://www.optuma.com/)**, **[AmiBroker](https://www.amibroker.com/)** — Each targets active discretionary or systematic traders who want local performance, vendor-specific indicators, or broker-dealer bundles.
 
 ### FX and CFD stacks
 

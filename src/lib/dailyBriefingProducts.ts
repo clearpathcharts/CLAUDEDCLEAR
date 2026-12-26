@@ -77,5 +77,5 @@ export function scannerAccuracyNote(): string {
 }
 
 export function briefingDisclaimer(): string {
-  return "Educational geometry on completed daily & weekly bars. Possible / forming — never a confirmed signal. Full live overlays stay on MARKETS/CHARTS.";
+  return "Educational geometry on completed daily & weekly bars. Possible / forming — never a confirmed formation. Full live overlays stay on MARKETS/CHARTS.";
 }

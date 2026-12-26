@@ -172,7 +172,7 @@ export const SECTION_GUIDES: Record<SectionGuideId, SectionGuideEntry> = {
       {
         id: '01-what-it-is',
         title: 'What Charts is',
-        flow: 'Wide shot of the Clear Path Command Terminal — multi-slot candlestick charts on dark glass, cyan accents. Educational market structure, no signal arrows.',
+        flow: 'Wide shot of the Clear Path Command Terminal — multi-slot candlestick charts on dark glass, cyan accents. Educational market structure, no trading arrows.',
         narration:
           'This is Charts — ClearPath’s live market desk. You are looking at structure, not tips.',
       },
@@ -231,7 +231,7 @@ export const SECTION_GUIDES: Record<SectionGuideId, SectionGuideEntry> = {
         title: 'What INDACREATOR is',
         flow: 'INDACREATOR workstation establishing shot — code editor and chart side by side on dark glass. Technical, empowering, not flashy hacker tropes.',
         narration:
-          'INDACREATOR is where you bring Pine Script indicators into ClearPath — a studio, not a signal service.',
+          'INDACREATOR is where you bring Pine Script indicators into ClearPath — a studio for educational study only.',
       },
       {
         id: '02-honest-limits',

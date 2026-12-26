@@ -24,7 +24,7 @@ export function HomePage() {
           Today&apos;s market, <span className="text-violet-400">decoded</span>
         </h1>
         <p className="text-zinc-400 max-w-xl mx-auto leading-relaxed">
-          A calm daily brief built from public macro, policy, and market headlines — written for traders who want signal
+          A calm daily brief built from public macro, policy, and market headlines — written for traders who want clarity
           without the noise.
         </p>
       </section>
