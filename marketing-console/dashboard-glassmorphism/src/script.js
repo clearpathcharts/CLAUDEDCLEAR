@@ -1118,7 +1118,7 @@ RULES
 - Max 8–12 tags on Instagram/TikTok
 - 3–5 tags on LinkedIn
 - Skip hashtags on WhatsApp
-- Never use broker/signal spam tags
+- Never use broker or trading-advisory spam tags
 - Keep veteran + accessibility tags in every education post`;
 }
 
@@ -1185,7 +1185,7 @@ function formatCommunityCatalog() {
       lines.push(`${pack.name} (${pack.focus})`, pack.tags, "");
     }
   }
-  lines.push("RULES", "- Grab 3–8 tags max per post", "- Always keep #ClearPathTrader + #NotABrokerage on public social", "- Never use pump, signal, or deposit CTAs");
+  lines.push("RULES", "- Grab 3–8 tags max per post", "- Always keep #ClearPathTrader + #NotABrokerage on public social", "- Never use pump, trading-advisory, or deposit CTAs");
   return lines.join("\n");
 }
 

@@ -7,7 +7,7 @@ export const SEED_WIKI: WikiNode[] = [
     id: "wiki_candles",
     title: "Candlesticks",
     summary: "OHLC picture language for price over a fixed time window.",
-    body: "Each candle encodes open, high, low, and close. Bodies and wicks are a visual grammar for studying structure — not a signal to act.",
+    body: "Each candle encodes open, high, low, and close. Bodies and wicks are a visual grammar for studying structure — not an instruction to act.",
     links: ["wiki_structure", "wiki_timeframes", "wiki_psychology"],
     tags: ["charts", "basics"],
     updatedAt: now,

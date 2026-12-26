@@ -80,7 +80,7 @@ export const LITERACY_TRACKS: LiteracyTrack[] = [
         minutes: 5,
         body: "Run Source Sentinel on at least one Fed, SEC, or Treasury page. Save any change excerpt into Thesis Vault.",
         unlocksWikiIds: ["wiki_risk_language"],
-        neuroHint: "Reduced Signal Load if alerts feel noisy.",
+        neuroHint: "Reduced Visual Load if alerts feel noisy.",
       },
       {
         id: "src_2",

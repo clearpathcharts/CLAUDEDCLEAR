@@ -26,7 +26,7 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
   },
   "EMA (Exponential Moving Average)": {
     formula: "EMA_t = k·P_t + (1−k)·EMA_{t-1},  k = 2/(n+1)",
-    howToRead: "Responds faster than SMA. Price/EMA relationship plus EMA slope define the trend. EMA crossovers are classic timing signals.",
+    howToRead: "Responds faster than SMA. Price/EMA relationship plus EMA slope define the trend. EMA crossovers are classic timing events.",
     limitations: "Still lags. More sensitive to last bars, so noisier than SMA of the same length.",
     typicalSettings: "12 & 26 (MACD pair), 21, 50",
   },
@@ -105,7 +105,7 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
   "Zig Zag Indicator": {
     formula: "Connect swings that move at least p% (or ATR multiple) from the last confirmed pivot",
     howToRead: "Clarifies swing structure for Fibonacci, waves, or market-structure labels.",
-    limitations: "Repaints until a swing is confirmed. Never a live entry signal by itself.",
+    limitations: "Repaints until a swing is confirmed. Never an entry recommendation by itself.",
     typicalSettings: "5% or 2×ATR",
   },
   "Pivot Points": {
@@ -139,15 +139,15 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
     typicalSettings: "14; 2-period for short-term mean reversion",
   },
   MACD: {
-    formula: "MACD = EMA(fast) − EMA(slow); Signal = EMA(MACD, s); Hist = MACD − Signal",
-    howToRead: "Histogram expanding = momentum building. Signal-line cross and zero-line cross are the two main timing reads.",
+    formula: "MACD = EMA(fast) − EMA(slow); Smoothed average = EMA(MACD, s); Hist = MACD − smoothed average",
+    howToRead: "Histogram expanding = momentum building. Smoothed-average cross and zero-line cross are the two main timing reads.",
     limitations: "Lags by construction. Double-cross noise in ranges.",
     typicalSettings: "12 / 26 / 9",
   },
   "MACD Histogram": {
-    formula: "Histogram = MACD line − signal line",
+    formula: "Histogram = MACD line − smoothed average",
     howToRead: "Rising histogram (even below zero) is improving momentum; shrinking histogram is fading momentum.",
-    limitations: "Same lag as MACD. Tiny histogram wiggles are not signals.",
+    limitations: "Same lag as MACD. Tiny histogram wiggles are not meaningful formations.",
     typicalSettings: "12 / 26 / 9",
   },
   "Fast Stochastic": {
@@ -189,7 +189,7 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
   ROC: {
     formula: "ROC = 100 · (C_t − C_{t-n}) / C_{t-n}",
     howToRead: "Short name for Rate of Change. Crosses of zero and divergences are the main uses.",
-    limitations: "Lookback drop-off can fake signals when an old spike leaves the window.",
+    limitations: "Lookback drop-off can create misleading readings when an old spike leaves the window.",
     typicalSettings: "12",
   },
   "Price Rate of Change": {
@@ -212,7 +212,7 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
   },
   PPO: {
     formula: "PPO = 100 · (EMA_fast − EMA_slow) / EMA_slow",
-    howToRead: "Percent MACD. Zero-line and signal crosses are the two core signals.",
+    howToRead: "Percent MACD. Zero-line and smoothed-average crosses are the two core events.",
     limitations: "Lags. Not a volatility tool.",
     typicalSettings: "12 / 26 / 9",
   },
@@ -224,7 +224,7 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
   },
   "Chande Momentum Oscillator": {
     formula: "CMO = 100 · (Su − Sd) / (Su + Sd)  over n (Su=sum of up closes, Sd=down)",
-    howToRead: "Scaled roughly −100 to +100. Zero is balanced pressure. Extremes and a signal MA are common.",
+    howToRead: "Scaled roughly −100 to +100. Zero is balanced pressure. Extremes and a smoothing MA are common.",
     limitations: "Can remain extreme in trends. Not volume-aware.",
     typicalSettings: "20",
   },
@@ -241,22 +241,22 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
     typicalSettings: "20",
   },
   "Relative Vigor Index": {
-    formula: "RVI = SMA(C−O) / SMA(H−L) with a 4-weight smoother; signal is a 4-period SMA of RVI",
-    howToRead: "Measures conviction of closes vs the bar range. Signal-line crosses time swings.",
+    formula: "RVI = SMA(C−O) / SMA(H−L) with a 4-weight smoother; the smoothed average is a 4-period SMA of RVI",
+    howToRead: "Measures conviction of closes vs the bar range. Smoothed-average crosses time swings.",
     limitations: "Can stay one-sided in strong trends.",
     typicalSettings: "10",
   },
   TRIX: {
     formula: "TRIX = 1-period rate of change of a triple-smoothed EMA",
-    howToRead: "Zero-line and signal-line crosses mark momentum polarity with heavy smoothing.",
+    howToRead: "Zero-line and smoothed-average crosses mark momentum polarity with heavy smoothing.",
     limitations: "Triple EMA adds lag. Misses short swings.",
-    typicalSettings: "15, signal 9",
+    typicalSettings: "15, smoothing 9",
   },
   "True Strength Index": {
     formula: "TSI = 100 · EMA(EMA(ΔC), r) / EMA(EMA(|ΔC|), r)",
-    howToRead: "Double-smoothed momentum. Signal-line crosses and divergences time swings with less noise than raw momentum.",
+    howToRead: "Double-smoothed momentum. Smoothed-average crosses and divergences time swings with less noise than raw momentum.",
     limitations: "Still lags turning points. Settings are sensitive.",
-    typicalSettings: "25 / 13, signal 13",
+    typicalSettings: "25 / 13, smoothing 13",
   },
   "Ultimate Oscillator": {
     formula: "UO = 100 · (4·BP7/TR7 + 2·BP14/TR14 + BP28/TR28) / 7",
@@ -266,7 +266,7 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
   },
   "Know Sure Thing (KST)": {
     formula: "Weighted sum of four ROC SMAs (typically 10/15/20/30 ROC smoothed 10/10/10/15)",
-    howToRead: "Multi-cycle momentum. Signal-line cross is the main timing event.",
+    howToRead: "Multi-cycle momentum. Smoothed-average cross is the main timing event.",
     limitations: "Many moving parts. Long combined lag.",
     typicalSettings: "Pring defaults 10-15-20-30 / 10-10-10-15",
   },
@@ -398,7 +398,7 @@ const LIVE_GUIDES: Record<string, IndicatorGuide> = {
   },
   "Commitment of Traders (COT)": {
     formula: "Net commercial = commercial long − commercial short. Net large (non-commercial) = noncommercial long − noncommercial short. Held as a weekly step until the next CFTC print.",
-    howToRead: "Green commercials vs red large specs. Extremes and divergences versus price are positioning context, not a trade signal. The forming bar is blank by default (incomplete week).",
+    howToRead: "Green commercials vs red large specs. Extremes and divergences versus price are positioning context, not a trade recommendation. The forming bar is blank by default (incomplete week).",
     limitations: "Weekly CFTC lag. Only futures with a mapped contract. Unmapped symbols and missing FMP keys stay DATA UNAVAILABLE — never invented.",
     typicalSettings: "Legacy CFTC; hide current week on; both nets plotted",
   },
@@ -411,7 +411,7 @@ function defaultGuide(name: string, category: string, liveAbbr: string | null): 
   return {
     formula: `${name} is computed from price, volume, breadth, or macro prints depending on class (${category}). See the description for the defining inputs.`,
     howToRead: `Read ${name} as a labeling tool: it describes a condition (trend, stretch, participation, or macro). Confirm with price structure, not the indicator alone.${overlay}`,
-    limitations: `${name} can lag, repaint (some drawings), or stay extreme in trends. It is not financial advice and not a broker signal.`,
+    limitations: `${name} can lag, repaint (some drawings), or stay extreme in trends. It is not financial advice and not a broker recommendation.`,
     typicalSettings: "Use the author's original defaults first; change one parameter at a time.",
   };
 }

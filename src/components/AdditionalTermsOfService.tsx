@@ -405,7 +405,7 @@ export default function AdditionalTermsOfService({ onBack, profile }: Additional
                     <li>a registered investment adviser;</li>
                     <li>a securities exchange;</li>
                     <li>a prop trading firm;</li>
-                    <li>a signal provider;</li>
+                    <li>a provider of trading recommendations;</li>
                     <li>a financial planner;</li>
                     <li>a fiduciary;</li>
                     <li>a money services business;</li>

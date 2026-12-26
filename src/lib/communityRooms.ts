@@ -32,7 +32,7 @@ export const COMMUNITY_ROOMS: readonly CommunityRoom[] = [
     label: 'Gold Bar',
     feature: 'goldBar',
     minTier: 'silver',
-    blurb: 'The Gold Bar study tool. What the highlight means, not a signal service.',
+    blurb: 'The Gold Bar study tool. Learn what the highlight means, for educational study only.',
   },
   {
     id: 'patterns',

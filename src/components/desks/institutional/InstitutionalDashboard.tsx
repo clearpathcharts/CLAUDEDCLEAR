@@ -434,7 +434,7 @@ export default function InstitutionalDashboard() {
           }
         >
           <p className="mb-1 text-[9px] uppercase text-[var(--desk-muted)]">
-            Derived from the loaded OHLC series. Not signals.
+            Derived from the loaded OHLC series. Not trade recommendations.
           </p>
           {report ? (
             <dl className="mb-2 grid grid-cols-5 gap-1 font-mono text-[10px] uppercase text-[var(--desk-muted)]">

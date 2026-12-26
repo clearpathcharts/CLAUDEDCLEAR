@@ -77,7 +77,7 @@ export const NEURO_PROFILE_BLURBS: Record<ThemeProfileId, string> = {
   dyslexia_readable: 'Reading support for long labels and news.',
   dyscalculia_numeric_relief: 'Numbers spaced for easier scanning.',
   visual_processing_safe: 'Lower visual noise for pattern reading.',
-  apd_assist: 'Fewer competing signals on screen.',
+  apd_assist: 'Fewer competing elements on screen.',
   executive_function_support: 'Clear structure, one job at a time.',
   motor_friendly: 'Larger tap targets and spacing.',
   adhd_dopamine_balanced: 'Clear targets without casino motion.',

@@ -101,7 +101,7 @@ export class RSSService {
       const rawItems = await response.json();
 
       return rawItems.map((item: any) => ({
-        title: item.text || item.title || 'Dynamic Intelligence Signal',
+        title: item.text || item.title || 'Dynamic Intelligence Update',
         link: item.link || '#',
         category: 'RSS',
         image: item.image || '',

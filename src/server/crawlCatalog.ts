@@ -135,8 +135,8 @@ export const PROFILE_SEO: ProfileSeo[] = [
   {
     id: 'apd_assist',
     slug: 'apd_assist',
-    name: 'Reduced Signal Load',
-    headline: 'Fewer competing signals on screen',
+    name: 'Reduced Visual Load',
+    headline: 'Fewer competing elements on screen',
     summary:
       'Cuts secondary noise so primary price and order context stay easier to follow for auditory/processing load relief.',
     benefits: ['Fewer simultaneous cues', 'Teal accent focus', 'Quieter secondary panels'],

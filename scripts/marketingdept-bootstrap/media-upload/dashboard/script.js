@@ -859,7 +859,7 @@ RULES
 - Max 8–12 tags on Instagram/TikTok
 - 3–5 tags on LinkedIn
 - Skip hashtags on WhatsApp
-- Never use broker/signal spam tags
+- Never use broker or trading-advisory spam tags
 - Keep veteran + accessibility tags in every education post`;
 }
 
@@ -926,7 +926,7 @@ function formatCommunityCatalog() {
       lines.push(`${pack.name} (${pack.focus})`, pack.tags, "");
     }
   }
-  lines.push("RULES", "- Grab 3–8 tags max per post", "- Always keep #ClearPathTrader + #NotABrokerage on public social", "- Never use pump, signal, or deposit CTAs");
+  lines.push("RULES", "- Grab 3–8 tags max per post", "- Always keep #ClearPathTrader + #NotABrokerage on public social", "- Never use pump, trading-advisory, or deposit CTAs");
   return lines.join("\n");
 }
 
@@ -1147,7 +1147,7 @@ function renderMission() {
         <header><span class="title">Mission lock</span></header>
         <div class="content howto">
           <p>Clear Path Market Science helps wounded veterans and neurodivergent learners read markets without ticker flash that can trigger PTSD or seizures.</p>
-          <p>This console is a private automation tool for education posts only — not a brokerage, not signal spam, not flashy ads.</p>
+          <p>This console is a private automation tool for education posts only — not a brokerage, not trading-advisory spam, not flashy ads.</p>
           <ul>
             <li>Prefer calm video + audio</li>
             <li>Always include “not a brokerage”</li>
@@ -1198,7 +1198,7 @@ function render() {
             </label>
             <div class="channel-picks" id="channel-picks"></div>
             <label class="check"><input id="f-calm" type="checkbox" /> Calm video — no strobing candles / flash patterns</label>
-            <label class="check"><input id="f-edu" type="checkbox" /> Education only — not a brokerage / no signals</label>
+            <label class="check"><input id="f-edu" type="checkbox" /> Education only — not a brokerage / educational updates only</label>
             <button type="button" class="btn btn-primary" id="btn-queue">Add to automation queue</button>
             <p class="hint">Files upload to ClearPath first. Dispatch sends the file itself — YouTube is optional, not required.</p>
           </div>

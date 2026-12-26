@@ -36,7 +36,7 @@
   <rect x="48" y="56" width="724" height="504" fill="url(#grid)" rx="8"/>
   <rect x="48" y="56" width="724" height="504" fill="none" stroke="#00B6FF" stroke-opacity="0.25" rx="8"/>
   <text x="48" y="28" fill="#00FFD1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2">ZERO LINE CROSS</text>
-  <text x="48" y="46" fill="#00B6FF" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.5">STATISTICAL SIGNAL</text>
+  <text x="48" y="46" fill="#00B6FF" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.5">STATISTICAL READING</text>
   <circle cx="764" cy="28" r="5" fill="#00FFD1"/>
   <text x="752" y="32" text-anchor="end" fill="#00FFD1" fill-opacity="0.8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="1">LIVE</text>
     <line x1="48" y1="175.42857142857144" x2="772" y2="175.42857142857144" stroke="#FF2D95" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 4"/><text x="54" y="171.42857142857144" fill="#FF2D95" fill-opacity="0.85" font-family="ui-monospace, Menlo, monospace" font-size="9">+2σ</text>

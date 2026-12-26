@@ -14,7 +14,7 @@ Financial education should adapt to people — not the other way around.
 
 Before risking capital, understand the system.
 
-Before following signals, understand the logic.
+Before acting on formations, understand the logic.
 
 Before chasing markets, understand the relationships.
 

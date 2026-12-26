@@ -102,7 +102,7 @@ export const MediaGrid: React.FC<MediaGridProps> = React.memo(({ onConfigureYwc 
                 }`}
                 style={activeTab === 'instagram' ? { color: 'var(--cpt-text-pink)' } : undefined}
               >
-                Instagram Signals
+                Instagram Updates
               </button>
             </div>
 
