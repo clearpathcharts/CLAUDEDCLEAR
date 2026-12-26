@@ -276,7 +276,7 @@ export function Practice({ t, lang, initialPattern, onReview }: {
                   </g>;
                 })}
                 {candles.map((c, i) => {
-                  const color = c.c >= c.o ? "#00A8FF" : "#B026FF";
+                  const color = c.c >= c.o ? "#00FFFF" : "#FF1493";
                   return <g key={c.t}>
                     <line x1={x(i)} x2={x(i)} y1={y(c.h)} y2={y(c.l)} stroke={color} strokeWidth="1.2" />
                     <rect x={x(i) - Math.max(1, slot * .3)} y={Math.min(y(c.o), y(c.c))}

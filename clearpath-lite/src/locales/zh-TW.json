@@ -171,5 +171,7 @@
   "lang.en": "English",
   "lang.zh-TW": "繁體中文",
   "lang.zh-CN": "简体中文",
-  "lang.fil": "Filipino"
+  "lang.fil": "Filipino",
+  "candleRose": "青色蠟燭線：價格上升",
+  "candleFell": "粉紅色蠟燭線：價格下跌"
 }

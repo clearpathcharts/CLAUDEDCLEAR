@@ -32,7 +32,7 @@ function LessonPicture({ src, alt, missing }: { src: string; alt: string; missin
   const [failed, setFailed] = useState(false);
   if (failed) return <div className="image-missing">{missing}</div>;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={alt} width={240} height={180} draggable={false} onError={() => setFailed(true)} />;
+  return <img src={src} alt={alt} width={src.endsWith(".png") ? 1080 : 320} height={src.endsWith(".png") ? 1350 : 280} draggable={false} onError={() => setFailed(true)} />;
 }
 
 function Logo({ t }: { t: Translate }) {
@@ -250,6 +250,10 @@ function Lesson({ id, t, onFinish }: { id: LessonId; t: Translate; onFinish: () 
             </figure>
           );
         })}
+      </div>
+      <div className="lesson-legend muted small">
+        <span><i className="lesson-candle-up" aria-hidden="true" />{t("candleRose")}</span>
+        <span><i className="lesson-candle-down" aria-hidden="true" />{t("candleFell")}</span>
       </div>
       <p className="illustration-note muted small">{t("illustration")}</p>
       <div className="lesson-actions">

@@ -45,9 +45,9 @@ Have a native speaker review each translation before launch. The first-visit lan
 
 ## Pictures
 
-`clearpathcharts/CLAUDEDCLEAR` did not contain `/public/patterns` on its main branch when this app was built. The flame logo was copied unchanged from `board-app/public/clearpath-flame.png`. The lesson diagrams in `public/lessons/` were drawn for Lite and are not the original pattern pictures.
+`public/patterns/` contains Richard's original, unchanged pictures for all 13 chart patterns. These are shown as the right-way examples. The Rising Wedge picture is displayed in full without additions.
 
-The Rising Wedge lesson displays one unchanged illustration on the right-way side. If the original pictures become available, replace the corresponding files and update `src/lib/lessons.ts` as needed. Preserve the original Rising Wedge picture exactly.
+Four Up Three Down and the wrong-way examples in `public/lessons/` are candlestick charts drawn for Lite in the same style. Cyan candles show rising prices, pink candles show falling prices, and thin purple lines are guides. The flame logo was copied unchanged from `board-app/public/clearpath-flame.png`.
 
 ## Prices
 

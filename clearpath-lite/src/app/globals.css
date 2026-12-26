@@ -114,8 +114,8 @@ select, input:not([type=range]) { width: 100%; min-width: 0; min-height: 44px; p
 .chart-footer { display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--line); font-size: 12px; }
 .legend { display: flex; align-items: center; gap: 6px; }
 .legend i { width: 8px; height: 8px; display: inline-block; border: 1px solid; }
-.legend-up { border-color: var(--blue); background: var(--blue); }
-.legend-down { border-color: var(--purple); margin-left: 8px; }
+.legend-up { border-color: var(--cyan); background: var(--cyan); }
+.legend-down { border-color: var(--pink); background: var(--pink); margin-left: 8px; }
 .chart-state { min-height: 340px; padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; color: var(--muted); }
 .chart-state h3 { color: var(--text); font-size: 20px; }
 .chart-state p { max-width: 440px; }
@@ -214,4 +214,16 @@ input[type=range] { width: 100%; accent-color: var(--blue); min-height: 28px; }
 }
 @media print {
   .protected { display: none; }
+}
+
+.lesson-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
+.lesson-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.lesson-legend i { display: inline-block; width: 8px; height: 13px; border-radius: 1px; }
+.lesson-candle-up { background: var(--cyan); }
+.lesson-candle-down { background: var(--pink); }
+
+.example { display: flex; flex-direction: column; }
+.example > p { margin-top: auto; padding-top: 14px; }
+@media (max-width: 600px) {
+  .example > p { padding-top: 10px; }
 }

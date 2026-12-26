@@ -27,7 +27,10 @@ export function stepCount(id: LessonId): number {
   return 2;
 }
 
+const originalImages: readonly LessonId[] = lessonIds.filter((id) => id !== "four-up-three-down");
+
 export function lessonImage(id: LessonId, step: number, side: "right" | "wrong"): string {
+  if (side === "right" && originalImages.includes(id)) return `/patterns/${id}.png`;
   if (id === "rising-wedge") return `/lessons/rising-wedge-${side}.svg`;
   return `/lessons/${id}-${step}-${side}.svg`;
 }
