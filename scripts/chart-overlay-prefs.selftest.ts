@@ -96,7 +96,7 @@ assert.match(lc, /MARKET_CHART_MOBILE_LANDSCAPE_MIN_BODY_HEIGHT/);
 assert.match(lc, /placement="overlay"/);
 assert.doesNotMatch(lc, /data-chart-mobile-intel-panels/);
 assert.doesNotMatch(lc, /placement="inline"/);
-assert.match(lc, /CHART-BUILD-2026-10-10-GOLD-BAR/);
+assert.match(lc, /CHART-BUILD-2026-12-16-PATTERN-CALLOUTS/);
 assert.match(lc, /hidden md:block/);
 assert.doesNotMatch(lc, /cp_chart_pattern_hud_open"/);
 assert.doesNotMatch(lc, /localStorage\.getItem\("cp_chart_pattern_hud_open"\)/);
