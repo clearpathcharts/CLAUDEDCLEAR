@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { monthGrid, shiftMonth, WEEKDAY_LABELS } from '../../lib/monthCalendar';
 
@@ -10,8 +10,16 @@ function monthTitle(year: number, monthIndex: number): string {
 
 /** Readable month calendar. Does not invent market events. */
 export function MonthCalendarPanel() {
-  const today = useMemo(() => new Date(), []);
-  const [view, setView] = useState({ year: today.getFullYear(), monthIndex: today.getMonth() });
+  const [today, setToday] = useState(() => new Date());
+  const [view, setView] = useState(() => {
+    const current = new Date();
+    return { year: current.getFullYear(), monthIndex: current.getMonth() };
+  });
+
+  useEffect(() => {
+    const id = window.setInterval(() => setToday(new Date()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
   const cells = useMemo(() => monthGrid(view.year, view.monthIndex), [view.year, view.monthIndex]);
   const todayInView =
     today.getFullYear() === view.year && today.getMonth() === view.monthIndex ? today.getDate() : null;

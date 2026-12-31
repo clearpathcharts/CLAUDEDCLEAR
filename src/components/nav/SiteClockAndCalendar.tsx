@@ -41,6 +41,15 @@ export function SiteClockAndCalendar({ compact = false }: { compact?: boolean })
     return () => window.clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
   useAccessibleDialog(dialogRef, {
     open,
     onClose: () => setOpen(false),
@@ -67,7 +76,6 @@ export function SiteClockAndCalendar({ compact = false }: { compact?: boolean })
       <time
         dateTime={now.toISOString()}
         data-site-clock=""
-        aria-live="polite"
         title={`Current time (${clock.zone})`}
         className={`shrink-0 rounded-md border border-[#00E5FF]/45 bg-[#050505] px-1.5 py-1 font-mono font-bold tabular-nums text-[#00E5FF] ${
           compact ? 'text-[10px]' : 'text-[11px] sm:text-xs'
