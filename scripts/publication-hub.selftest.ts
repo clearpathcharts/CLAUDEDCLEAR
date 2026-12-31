@@ -340,6 +340,6 @@ const candles = readFileSync(
   path.join(repoRoot, 'src/components/charts/LightweightCandles.tsx'),
   'utf8',
 );
-assert.ok(candles.includes('CHART-BUILD-2026-10-10-GOLD-BAR'));
+assert.ok(candles.includes('CHART-BUILD-2026-12-16-PATTERN-CALLOUTS'));
 
 console.log('publication-hub.selftest: ok');
