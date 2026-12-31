@@ -6,6 +6,7 @@
  */
 import "dotenv/config";
 import express from "express";
+
 import path from "path";
 import { fileURLToPath } from "url";
 import { loadJobs, getJob, upsertJob, patchJob, deleteJob, replaceAll } from "./lib/store.js";
@@ -33,6 +34,10 @@ import {
   mediaLimits,
   saveUpload,
 } from "./lib/mediaStore.js";
+
+import { createRequire } from "module";
+const expressMajor = Number(createRequire(import.meta.url)("express/package.json").version.split(".")[0]);
+const spaCatchAll = expressMajor >= 5 ? "/{*splat}" : "*";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -358,7 +363,7 @@ app.delete("/api/treasure/:id", (req, res) => {
 });
 
 app.use(express.static(CONSOLE_DIR));
-app.get("*", (req, res, next) => {
+app.get(spaCatchAll, (req, res, next) => {
   if (req.path.startsWith("/api/")) return next();
   res.sendFile(path.join(CONSOLE_DIR, "index.html"));
 });

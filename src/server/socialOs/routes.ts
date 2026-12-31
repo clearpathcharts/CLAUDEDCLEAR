@@ -100,7 +100,7 @@ export function createSocialOsRouter(): Router {
   });
 
   router.get('/posts/:id', requireCatalogAdmin, (req, res) => {
-    const post = getPost(req.params.id);
+    const post = getPost(String(req.params.id || ''));
     if (!post) {
       res.status(404).json({ error: 'Not found' });
       return;
@@ -155,7 +155,7 @@ export function createSocialOsRouter(): Router {
     if (Array.isArray(req.body?.hashtags)) patch.hashtags = req.body.hashtags;
     if (Array.isArray(req.body?.mediaUrls)) patch.mediaUrls = req.body.mediaUrls;
 
-    const post = updatePost(req.params.id, patch as never);
+    const post = updatePost(String(req.params.id || ''), patch as never);
     if (!post) {
       res.status(404).json({ error: 'Not found' });
       return;
@@ -164,7 +164,7 @@ export function createSocialOsRouter(): Router {
   });
 
   router.delete('/posts/:id', requireCatalogAdmin, (req, res) => {
-    const ok = deletePost(req.params.id);
+    const ok = deletePost(String(req.params.id || ''));
     if (!ok) {
       res.status(404).json({ error: 'Not found' });
       return;
@@ -177,7 +177,7 @@ export function createSocialOsRouter(): Router {
       typeof req.body?.scheduledAt === 'string' && req.body.scheduledAt
         ? req.body.scheduledAt
         : new Date().toISOString();
-    const post = updatePost(req.params.id, { status: 'queued', scheduledAt, lastError: undefined });
+    const post = updatePost(String(req.params.id || ''), { status: 'queued', scheduledAt, lastError: undefined });
     if (!post) {
       res.status(404).json({ error: 'Not found' });
       return;
@@ -186,7 +186,7 @@ export function createSocialOsRouter(): Router {
   });
 
   router.post('/posts/:id/publish', requireCatalogAdmin, async (req, res) => {
-    const existing = getPost(req.params.id);
+    const existing = getPost(String(req.params.id || ''));
     if (!existing) {
       res.status(404).json({ error: 'Not found' });
       return;

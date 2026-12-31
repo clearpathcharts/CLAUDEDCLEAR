@@ -7,6 +7,7 @@
  */
 import path from 'path';
 import express from 'express';
+
 import cors from 'cors';
 import dotenv from 'dotenv';
 import {
@@ -14,6 +15,10 @@ import {
   startSocialOsScheduler,
   getSocialOsConfig,
 } from '../src/server/socialOs';
+
+import { createRequire } from 'module';
+const expressMajor = Number(createRequire(import.meta.url)('express/package.json').version.split('.')[0]);
+const spaCatchAll = expressMajor >= 5 ? '/{*splat}' : '*';
 
 dotenv.config();
 
@@ -70,7 +75,7 @@ async function main() {
   const isProd = process.env.NODE_ENV === 'production';
   if (isProd) {
     app.use(express.static(CLIENT_DIR, { index: false, maxAge: '1h' }));
-    app.get('*', (_req, res) => {
+    app.get(spaCatchAll, (_req, res) => {
       res.sendFile(path.join(CLIENT_DIR, 'index.html'));
     });
   } else {

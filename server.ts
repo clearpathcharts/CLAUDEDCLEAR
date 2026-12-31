@@ -398,6 +398,8 @@ async function startServer() {
 
   // Enable trust proxy for Cloud Run (real client IP behind the load balancer).
   app.set('trust proxy', 1);
+  // Express 5 defaults the query parser to "simple"; keep Express 4 nested parsing.
+  app.set('query parser', 'extended');
 
   // 1. SECURITY & PERFORMANCE MIDDLEWARE
   // Dev: CSP off so Vite HMR works. Prod: nonce'd inline boot/config scripts + HSTS.
@@ -2401,7 +2403,7 @@ async function startServer() {
     requireCatalogAdmin,
     requireFounderActionHeader,
     (req, res) => {
-    const ok = removePublicEntry(req.params.id);
+    const ok = removePublicEntry(String(req.params.id || ''));
     if (!ok) return res.status(404).json({ error: 'Not found.' });
     res.json({ ok: true });
   });
@@ -4345,7 +4347,7 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
   });
 
   app.get('/api/intelligence/briefings/:id', requireIntelligenceAdmin, (req, res) => {
-    const record = getIntelligenceBriefing(req.params.id);
+    const record = getIntelligenceBriefing(String(req.params.id || ''));
     if (!record) {
       return res.status(404).json({ error: 'Briefing not found' });
     }
@@ -4651,7 +4653,7 @@ ${BUDDY_LIVE_TOOLS_PROMPT}`;
         }
       }
     }));
-    app.get('*', handlePageServing);
+    app.get('/{*splat}', handlePageServing);
   }
 
   // 5. GLOBAL ERROR HANDLER

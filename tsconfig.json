@@ -22,7 +22,11 @@
     },
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
-    "noEmit": true
+    "noEmit": true,
+    "strict": false,
+    "types": [
+      "*"
+    ]
   },
   "include": [
     "src/**/*",

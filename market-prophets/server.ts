@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+
 import { createServer as createHttpServer } from "http";
 import path from "path";
 import fs from "fs";
@@ -9,6 +10,10 @@ import cron from "node-cron";
 import { createServer as createViteServer } from "vite";
 import { generateDailyBrief } from "./server/briefGenerator";
 import { listBriefDates, listBriefs, loadBrief, loadLatestBrief } from "./server/briefStore";
+
+import { createRequire } from "module";
+const expressMajor = Number(createRequire(import.meta.url)("express/package.json").version.split(".")[0]);
+const spaCatchAll = expressMajor >= 5 ? "/{*splat}" : "*";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT) || 3001;
@@ -123,7 +128,7 @@ ${urls
     });
     app.use(vite.middlewares);
     templateHtml = fs.readFileSync(path.resolve(ROOT, "index.html"), "utf8");
-    app.use("*", async (req, res, next) => {
+    app.use(spaCatchAll, async (req, res, next) => {
       try {
         const url = req.originalUrl;
         let html = templateHtml;
@@ -150,7 +155,7 @@ ${urls
     const clientDir = path.resolve(ROOT, "dist/client");
     app.use(express.static(clientDir, { index: false }));
     templateHtml = fs.readFileSync(path.join(clientDir, "index.html"), "utf8");
-    app.use("*", (req, res) => {
+    app.use(spaCatchAll, (req, res) => {
       let html = templateHtml;
       const url = req.originalUrl;
       if (url.startsWith("/brief/")) {
