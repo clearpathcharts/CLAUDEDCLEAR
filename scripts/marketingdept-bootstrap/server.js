@@ -358,7 +358,7 @@ app.delete("/api/treasure/:id", (req, res) => {
 });
 
 app.use(express.static(CONSOLE_DIR));
-app.get("*", (req, res, next) => {
+app.get("/{*splat}", (req, res, next) => {
   if (req.path.startsWith("/api/")) return next();
   res.sendFile(path.join(CONSOLE_DIR, "index.html"));
 });

@@ -7,19 +7,19 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [
-      react(), 
+      react(),
       tailwindcss()
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
+        '@': path.resolve(import.meta.dirname, './src'),
       },
     },
     build: {
       outDir: 'dist',
       emptyOutDir: true,
       chunkSizeWarningLimit: 1500,
-      rollupOptions: {
+      rolldownOptions: {
         input: {
           main: path.resolve(process.cwd(), 'index.html'),
         },
@@ -27,43 +27,73 @@ export default defineConfig(({mode}) => {
           entryFileNames: 'assets/[name]-[hash].js',
           chunkFileNames: 'assets/[name]-[hash].js',
           assetFileNames: 'assets/[name]-[hash].[ext]',
-          manualChunks(id) {
-            if (id.includes('node_modules')) {
-              if (id.includes('three') || id.includes('globe.gl') || id.includes('three-globe')) {
-                return 'three-globe-vendor';
-              }
-              if (id.includes('jspdf') || id.includes('html2canvas')) {
-                return 'pdf-canvas-vendor';
-              }
-              if (id.includes('framer-motion') || id.includes('/motion/')) {
-                return 'motion-vendor';
-              }
-              if (id.includes('firebase')) {
-                return 'firebase-vendor';
-              }
-              if (
-                id.includes('lightweight-charts') ||
-                id.includes('chart.js') ||
-                id.includes('react-chartjs-2') ||
-                id.includes('recharts')
-              ) {
-                return 'charts-vendor';
-              }
-              if (id.includes('lucide-react')) {
-                return 'icons-vendor';
-              }
-              return 'common-vendor';
-            }
-            if (id.includes('/src/components/encyclopedia/') || id.includes('/src/components/EncyclopediaOfIndicators')) {
-              return 'encyclopedia-vendor';
-            }
-            if (id.includes('/src/literacy/')) {
-              return 'literacy-vendor';
-            }
-            if (id.includes('/src/education/')) {
-              return 'education-vendor';
-            }
-          }
+          codeSplitting: {
+            groups: [
+              {
+                name: 'three-globe-vendor',
+                priority: 30,
+                test: (id) =>
+                  id.includes('node_modules') &&
+                  (id.includes('three') || id.includes('globe.gl') || id.includes('three-globe')),
+              },
+              {
+                name: 'pdf-canvas-vendor',
+                priority: 30,
+                test: (id) =>
+                  id.includes('node_modules') &&
+                  (id.includes('jspdf') || id.includes('html2canvas')),
+              },
+              {
+                name: 'motion-vendor',
+                priority: 30,
+                test: (id) =>
+                  id.includes('node_modules') &&
+                  (id.includes('framer-motion') || id.includes('/motion/')),
+              },
+              {
+                name: 'firebase-vendor',
+                priority: 30,
+                test: (id) => id.includes('node_modules') && id.includes('firebase'),
+              },
+              {
+                name: 'charts-vendor',
+                priority: 30,
+                test: (id) =>
+                  id.includes('node_modules') &&
+                  (id.includes('lightweight-charts') ||
+                    id.includes('chart.js') ||
+                    id.includes('react-chartjs-2') ||
+                    id.includes('recharts')),
+              },
+              {
+                name: 'icons-vendor',
+                priority: 30,
+                test: (id) => id.includes('node_modules') && id.includes('lucide-react'),
+              },
+              {
+                name: 'common-vendor',
+                priority: 20,
+                test: (id) => id.includes('node_modules'),
+              },
+              {
+                name: 'encyclopedia-vendor',
+                priority: 10,
+                test: (id) =>
+                  id.includes('/src/components/encyclopedia/') ||
+                  id.includes('/src/components/EncyclopediaOfIndicators'),
+              },
+              {
+                name: 'literacy-vendor',
+                priority: 10,
+                test: (id) => id.includes('/src/literacy/'),
+              },
+              {
+                name: 'education-vendor',
+                priority: 10,
+                test: (id) => id.includes('/src/education/'),
+              },
+            ],
+          },
         }
       }
     },

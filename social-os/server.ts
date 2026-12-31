@@ -70,7 +70,7 @@ async function main() {
   const isProd = process.env.NODE_ENV === 'production';
   if (isProd) {
     app.use(express.static(CLIENT_DIR, { index: false, maxAge: '1h' }));
-    app.get('*', (_req, res) => {
+    app.get('/{*splat}', (_req, res) => {
       res.sendFile(path.join(CLIENT_DIR, 'index.html'));
     });
   } else {

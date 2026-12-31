@@ -123,7 +123,7 @@ ${urls
     });
     app.use(vite.middlewares);
     templateHtml = fs.readFileSync(path.resolve(ROOT, "index.html"), "utf8");
-    app.use("*", async (req, res, next) => {
+    app.use("/{*splat}", async (req, res, next) => {
       try {
         const url = req.originalUrl;
         let html = templateHtml;
@@ -150,7 +150,7 @@ ${urls
     const clientDir = path.resolve(ROOT, "dist/client");
     app.use(express.static(clientDir, { index: false }));
     templateHtml = fs.readFileSync(path.join(clientDir, "index.html"), "utf8");
-    app.use("*", (req, res) => {
+    app.use("/{*splat}", (req, res) => {
       let html = templateHtml;
       const url = req.originalUrl;
       if (url.startsWith("/brief/")) {
