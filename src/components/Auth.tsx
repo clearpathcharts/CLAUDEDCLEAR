@@ -23,6 +23,7 @@ import {
   type TraderDeskId,
 } from '../lib/traderDesks';
 import { SessionLogoutButton } from './session/SessionLogoutButton';
+import { SiteClockAndCalendar } from './nav/SiteClockAndCalendar';
 import { fetchQuotesMap } from '../lib/clientMarketCache';
 import { resolveQuotePrice } from '../lib/resolveQuotePrice';
 
@@ -538,6 +539,9 @@ export default function Auth() {
           <a href="/founder" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Founder</a>
           <a href="/press" className="auth-nav-tab-label auth-nav-lava-text shrink-0">Press</a>
           <a href="/faq" className="auth-nav-tab-label auth-nav-lava-text shrink-0">FAQ</a>
+        </div>
+        <div className="flex items-center justify-end border-t border-white/5 pt-1.5">
+          <SiteClockAndCalendar compact />
         </div>
       </nav>
       </header>

@@ -60,6 +60,8 @@ import { chartThemes } from '../config/chartThemes';
 import { AnalysisEvent } from '../types';
 
 import { ClearNav } from './nav/ClearNav';
+import { SiteClockAndCalendar } from './nav/SiteClockAndCalendar';
+import { MonthCalendarPanel } from './nav/MonthCalendarPanel';
 import { getDefaultDashboardTab } from '../lib/platform/defaultTab';
 import { BackToDashboard } from './nav/BackToDashboard';
 import { getClearState, subscribeToClearState } from '../lib/trading/clearState';
@@ -409,7 +411,12 @@ const TabContent = ({
         ['Track positions & P/L', 'Performance analytics', 'Custom dashboard'],
         <PortfolioTracker />
       );
-      case 'Calendar': return <EconomicCalendar />;
+      case 'Calendar': return (
+        <div className="flex h-full flex-col overflow-y-auto">
+          <MonthCalendarPanel />
+          <EconomicCalendar />
+        </div>
+      );
       case 'Geomap': return gate(
         'institutional', 'gold', 'Geographic Intelligence Map',
         ['Global market heat map', 'Gold-sheet views', 'Regional session intel'],
@@ -1301,6 +1308,9 @@ export default function Dashboard({ profile: initialProfile, onProfileChange }: 
 
         {/* PERSISTENT Clear NAV */}
         <ClearNav activeTab={activeTab} onNavigate={handleTabChange} isAdmin={isAdmin()} isFounder={isFounder()} onLogout={handleLogout} lean={isAppShell} />
+        <div className="flex items-center justify-end border-b border-white/5 bg-black/80 px-3 py-1.5">
+          <SiteClockAndCalendar compact={isAppShell} />
+        </div>
 
         {/* TOP MARKET TICKER */}
         {showTicker && !isAppShell && activeTab !== 'StrictlyCharts' && (
