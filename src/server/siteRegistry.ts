@@ -47,6 +47,7 @@ const STATIC_PAGES: Array<[path: string, changefreq: string, priority: string]> 
   ['/about', 'monthly', '0.85'],
   ['/company', 'monthly', '0.88'],
   ['/meet-the-board', 'monthly', '0.88'],
+  ['/professional-opinions-and-publications', 'monthly', '0.8'],
   ['/founder', 'monthly', '0.87'],
   ['/ceo-statement', 'yearly', '0.86'],
   ['/press', 'monthly', '0.9'],

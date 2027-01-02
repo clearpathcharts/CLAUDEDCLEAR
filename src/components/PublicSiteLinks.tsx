@@ -1,4 +1,5 @@
 import React from 'react';
+import { PROFESSIONAL_OPINIONS_PATH, PROFESSIONAL_OPINIONS_TITLE } from '../content/professionalOpinionsPublic';
 
 /** Shared footer links — commercial focus: About + Founder + thin Press (+ Plans). */
 export default function PublicSiteLinks() {
@@ -24,6 +25,9 @@ export default function PublicSiteLinks() {
       </a>
       <a href="/press" className={linkClass}>
         Press
+      </a>
+      <a href={PROFESSIONAL_OPINIONS_PATH} className={linkClass}>
+        {PROFESSIONAL_OPINIONS_TITLE}
       </a>
       <a href="/accessibility" className={linkClass}>
         Accessibility

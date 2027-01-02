@@ -18,6 +18,7 @@ import CommunityOutreachPage from './components/community/CommunityOutreachPage'
 import PressKitPage from './components/PressKitPage';
 import CompanyPage from './components/CompanyPage';
 import LeadershipPage, { LeadershipLegacyRedirect } from './components/LeadershipPage';
+import ProfessionalOpinionsPage from './components/ProfessionalOpinionsPage';
 import FounderPage from './components/FounderPage';
 import CeoCommitmentStatementPage from './components/CeoCommitmentStatementPage';
 import SocialOsMovedPage from './components/SocialOsMovedPage';
@@ -395,6 +396,8 @@ export default function App() {
     content = <CompanyPage />;
   } else if (currentPath === '/meet-the-board') {
     content = <LeadershipPage />;
+  } else if (currentPath === '/professional-opinions-and-publications') {
+    content = <ProfessionalOpinionsPage />;
   } else if (currentPath === '/leadership') {
     content = <LeadershipLegacyRedirect />;
   } else if (currentPath === '/board-portal') {

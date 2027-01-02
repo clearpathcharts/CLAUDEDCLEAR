@@ -6,6 +6,7 @@ export function isPublicIdentityPath(pathname: string): boolean {
     path === '/company' ||
     path === '/meet-the-board' ||
     path === '/leadership' ||
+    path === '/professional-opinions-and-publications' ||
     path === '/founder' ||
     path === '/ceo-statement' ||
     path === '/press' ||

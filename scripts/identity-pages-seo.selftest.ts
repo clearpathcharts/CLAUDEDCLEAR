@@ -14,6 +14,7 @@ const shell = '<html><head><title>x</title></head><body></body></html>';
 const paths = [
   '/company',
   '/meet-the-board',
+  '/professional-opinions-and-publications',
   '/founder',
   '/ceo-statement',
   '/press',
@@ -49,6 +50,15 @@ assert.match(membershipAlias, /canonical"\s+href="https:\/\/clearpathtrader\.com
 const board = enrichHtmlWithMetadata(shell, '/meet-the-board');
 assert.match(board, /"@type": "Person"/);
 assert.match(board, /Brian Weber/);
+assert.doesNotMatch(board, /Sarah Weber/);
+assert.doesNotMatch(board, /sarah-weber-board/);
+
+const opinions = enrichHtmlWithMetadata(shell, '/professional-opinions-and-publications');
+assert.match(opinions, /Professional opinions and publications/);
+assert.match(opinions, /Sarah Weber/);
+assert.doesNotMatch(opinions, /Board Member/);
+assert.doesNotMatch(opinions, /sarah-weber-board/);
+assert.match(opinions, /canonical"\s+href="https:\/\/clearpathtrader\.com\/professional-opinions-and-publications"/);
 
 const statement = renderStaticIdentityPageForBots('/ceo-statement');
 assert.match(statement!, /One-Year Voluntary Salary Waiver &amp; Customer-First Commitment/);
