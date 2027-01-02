@@ -159,7 +159,8 @@ ${footer}`,
     ],
     publishDate: PUBLISHED,
     updatedDate: PUBLISHED,
-    content: `### Start with the honest answer
+    get content() {
+      return `### Start with the honest answer
 
 TradingView is a large, mature charting platform with a huge community, a scripting language (Pine Script), and a very wide range of markets and tools. If you rely on community scripts, publish ideas, or need a specific broker integration, it is a strong choice and switching may not make sense.
 
@@ -189,7 +190,8 @@ ClearPath Trader is **not a brokerage**: it does not hold your money or place tr
 
 Beginners who want fewer distractions and more explanation, neurodivergent traders who need calmer layouts, and anyone who wants pattern marking at a lower monthly price. Start on the free plan and compare side by side with the tool you use today.
 
-${footer}`,
+${footer}`;
+    },
     faqs: [
       {
         question: 'Is there a free TradingView alternative?',
@@ -224,7 +226,8 @@ ${footer}`,
     ],
     publishDate: PUBLISHED,
     updatedDate: PUBLISHED,
-    content: `### What a pattern scanner actually does
+    get content() {
+      return `### What a pattern scanner actually does
 
 A chart pattern is a repeatable shape in price — highs and lows that line up into a triangle, a wedge, or two matching peaks. A pattern scanner looks at the candles (open, high, low, close), finds the swing highs and swing lows, and tests whether those points fit the geometry of a known pattern. When they fit, it draws the lines on the chart so you can see the structure instead of hunting for it.
 
@@ -258,8 +261,10 @@ This is geometry, not prophecy. A scanner tells you *what shape price has made*.
 
 ClearPath Trader detects patterns natively from price geometry — it is not imported from another platform’s scripts, and it does not draw harmonic or Fibonacci patterns it cannot measure reliably. The **pattern overlay is part of the Gold plan (${GOLD()}/month)**. An AI pattern scanner on the Platinum plan (${PLATINUM()}/month) is in progress and not yet complete. Learn each pattern in plain language in the [indicator library](/indicators) and [encyclopedia](/encyclopedia).
 
-${footer}`,
-    faqs: [
+${footer}`;
+    },
+    get faqs() {
+      return [
       {
         question: 'Can software automatically draw chart patterns?',
         answer:
@@ -274,7 +279,8 @@ ${footer}`,
         question: 'Which ClearPath plan includes pattern overlay?',
         answer: `Pattern overlay is included on the Gold plan at ${GOLD()} per month and on Platinum.`,
       },
-    ],
+    ];
+    },
   },
 
   'low-cost-charting-software': {
@@ -292,7 +298,8 @@ ${footer}`,
     ],
     publishDate: PUBLISHED,
     updatedDate: PUBLISHED,
-    content: `### What you actually need while learning
+    get content() {
+      return `### What you actually need while learning
 
 Most new traders pay for features they do not use yet. Before choosing a plan, list what you will touch every week. For most learners that is: one or two clean charts, a handful of indicators, drawing tools for support and resistance, a few alerts, and good explanations. Multi-chart grids, dozens of indicators, and automation matter later.
 
@@ -339,8 +346,10 @@ See the live [plans page](/plans) for current details and trial terms.
 
 Whatever you use, decide risk before you trade with the free [position size calculator](/tools/position-size).
 
-${footer}`,
-    faqs: [
+${footer}`;
+    },
+    get faqs() {
+      return [
       {
         question: 'What is the cheapest charting software with good indicators?',
         answer: `ClearPath Trader has a free Basic plan with five basic indicators, and Silver at ${SILVER()} per month adds fifteen indicators, four charts per window, unlimited alerts, and intraday charts.`,
@@ -354,7 +363,8 @@ ${footer}`,
         question: 'How much does ClearPath Trader cost?',
         answer: `Basic is free. Silver is ${SILVER()}/month, Gold is ${GOLD()}/month, and Platinum is ${PLATINUM()}/month.`,
       },
-    ],
+    ];
+    },
   },
 
   'how-to-read-candlestick-charts': {
