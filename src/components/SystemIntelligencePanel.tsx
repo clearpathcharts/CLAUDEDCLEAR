@@ -173,7 +173,7 @@ export default function SystemIntelligencePanel() {
             <div>
               <div className="font-extrabold uppercase text-zinc-500 text-[10px] tracking-wider mb-2.5 flex items-center justify-between">
                 <span>Ingress Event Sequence Log (Realtime)</span>
-                <span className="text-[9px] font-normal text-zinc-600">LAST 10 TRACE SIGNALS</span>
+                <span className="text-[9px] font-normal text-zinc-600">LAST 10 TRACE UPDATES</span>
               </div>
 
               {displayEvents.length === 0 ? (

@@ -15,6 +15,7 @@
  */
 import tierContentCatalog from '../../data/marketing/tier-content-catalog.json';
 import { MEMBERSHIP_PLANS } from '../content/membershipPricing';
+import { EDUCATIONAL_WORDING_RULE, educationalGeneratedText } from '../lib/educationalWording';
 import { getGroqApiKey } from './secrets';
 
 export type CopyFacts = {
@@ -242,6 +243,7 @@ export function groqWriter(apiKey: string): AiWriter {
       'You write one social media caption body for ClearPath Trader, an educational charting platform.',
       'Use ONLY the facts provided. Never add performance claims, profits, returns, guarantees, win rates, prices or numbers that are not in the facts.',
       'Do not include links, hashtags, or a disclaimer; those are added separately.',
+      EDUCATIONAL_WORDING_RULE,
       `Platform: ${voice.label}. Style: ${voice.style} Keep it under ${voice.maxBodyChars} characters.`,
       'Write it in fresh words. Do not reuse phrasing from the "already used" list.',
       'Reply with the caption body only.',
@@ -278,7 +280,7 @@ export function groqWriter(apiKey: string): AiWriter {
       const text = String(data?.choices?.[0]?.message?.content || '')
         .trim()
         .replace(/^["“]|["”]$/g, '');
-      return text || null;
+      return educationalGeneratedText(text) || null;
     } catch (err) {
       console.warn('[marketing copywriter] Groq failed', err instanceof Error ? err.message : err);
       return null;
@@ -317,7 +319,8 @@ export async function writeUniqueBodies(input: {
     let result: WrittenCopy | null = null;
     if (input.ai) {
       for (let i = 0; i < attempts && !result; i += 1) {
-        const text = await input.ai({ platform, voice, facts: input.facts, avoid });
+        const generated = await input.ai({ platform, voice, facts: input.facts, avoid });
+        const text = generated ? educationalGeneratedText(generated) : generated;
         if (!text || validateBody(text, input.facts, voice)) continue;
         const score = maxSimilarity(text, avoid);
         if (score <= MAX_SIMILARITY) result = { body: text, source: 'ai', similarity: score };

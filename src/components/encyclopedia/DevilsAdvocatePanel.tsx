@@ -122,7 +122,7 @@ export default function DevilsAdvocatePanel({
       opts: [
         { text: "A high-speed fiber internet connection and dual-monitor setup.", score: -10, feedback: "You are fighting an army of specialized server clusters co-located inside the exchange floor with a browser tab? Absolutely suicidal." },
         { text: "Sovereign emotional control and avoiding over-leveraged trades.", score: 20, feedback: "A genuine insight. The only way to survive is to stop playing our high-speed game and control your own psychology." },
-        { text: "Paying $199/month for a premium algorithmic signal indicator package.", score: 0, feedback: "Selling signals to retail traders is the real arbitrage. You paid someone to sell you yesterday's data." },
+        { text: "Paying $199/month for a premium algorithmic trading-alert indicator package.", score: 0, feedback: "Selling trading alerts to retail traders is the real arbitrage. You paid someone to sell you yesterday's data." },
         { text: "Advanced mathematics and manual calculations.", score: 10, feedback: "Unless your pen can write at 150,000 equations per millisecond, your math is just a historical ledger of how you went bust." }
       ]
     },

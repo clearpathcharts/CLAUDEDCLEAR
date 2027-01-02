@@ -1213,7 +1213,7 @@ export default function EconomicMemoryMatrix({ selectFileNode }: EconomicMemoryM
 
               {/* Mini chart grid representing market indexing spikes */}
               <div className="mt-8 pt-4 border-t border-white/5 font-mono text-[9px] text-zinc-500 flex justify-between items-center select-none">
-                <span className="flex items-center gap-1"><Info className="w-3.5 h-3.5" /> High index signals global carry liquidity drain to US.</span>
+                <span className="flex items-center gap-1"><Info className="w-3.5 h-3.5" /> High index indicates global carry liquidity drain to US.</span>
                 <span>CHANNELS STABLE • ACTIVE DATA</span>
               </div>
 

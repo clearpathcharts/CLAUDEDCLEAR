@@ -828,7 +828,7 @@ function renderStats(name, rng) {
   const min = -3.5;
   const max = 3.5;
   return `
-    ${frame(name, 'STATISTICAL SIGNAL')}
+    ${frame(name, 'STATISTICAL READING')}
     ${hLine(yAt(2, min, max, top, bottom), '#FF2D95', true, '+2σ')}
     ${hLine(yAt(-2, min, max, top, bottom), '#00FFD1', true, '-2σ')}
     ${hLine(yAt(0, min, max, top, bottom), '#00B6FF', true, '0')}

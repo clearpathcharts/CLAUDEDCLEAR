@@ -69,7 +69,7 @@ const STATIC_PATTERNS: Array<{
     severity: "info",
     regex: /\blabel\.new\s*\(/,
     message: "label.new() is tolerated but labels are not rendered on charts yet.",
-    hint: "Use plotshape() or plot() for visible signals.",
+    hint: "Use plotshape() or plot() for visible formations.",
   },
   {
     code: "line.new",

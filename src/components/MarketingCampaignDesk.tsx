@@ -12,7 +12,12 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import marketingMetadata from '../../data/marketing/clearpath-marketing-metadata.json';
-import chartPlatformCompetitors from '../../data/marketing/chart-platform-competitors.json';
+import chartPlatformCompetitorData from '../../data/marketing/chart-platform-competitors.json';
+
+const chartPlatformCompetitors = {
+  ...chartPlatformCompetitorData,
+  competitors: chartPlatformCompetitorData.competitors.filter((competitor) => competitor.id !== 'esignal'),
+};
 import searchIntelligence from '../../data/marketing/global-search-intelligence.json';
 import GlobalSearchIntelligencePanel from './GlobalSearchIntelligencePanel';
 import MarketingFunnelDashboard from './MarketingFunnelDashboard';

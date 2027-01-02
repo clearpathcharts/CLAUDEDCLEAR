@@ -35,7 +35,7 @@ export const advancedProfiles: Record<AdvancedProfileId, AdvancedProfile> = {
   dyslexia_readable: { id: "dyslexia_readable", name: "Reading Support", bgTop: "#08131f", bgBottom: "#020617", borderA: "#4D00FF", text: "#f8fafc", chartStyle: 1 },
   dyscalculia_numeric_relief: { id: "dyscalculia_numeric_relief", name: "Numeric Relief", bgTop: "#0a1220", bgBottom: "#020617", borderA: "#4D00FF", text: "#e2e8f0", chartStyle: 1 },
   visual_processing_safe: { id: "visual_processing_safe", name: "Visual Ease", bgTop: "#06111b", bgBottom: "#01040a", borderA: "#60a5fa", text: "#dbeafe", chartStyle: 1 },
-  apd_assist: { id: "apd_assist", name: "Reduced Signal Load", bgTop: "#08131d", bgBottom: "#020617", borderA: "#2dd4bf", text: "#e2e8f0", chartStyle: 1 },
+  apd_assist: { id: "apd_assist", name: "Reduced Visual Load", bgTop: "#08131d", bgBottom: "#020617", borderA: "#2dd4bf", text: "#e2e8f0", chartStyle: 1 },
   executive_function_support: { id: "executive_function_support", name: "Task Structure", bgTop: "#07101b", bgBottom: "#020617", borderA: "#38bdf8", text: "#e2e8f0", chartStyle: 1 },
   motor_friendly: { id: "motor_friendly", name: "Large Target Mode", bgTop: "#09111f", bgBottom: "#020617", borderA: "#4D00FF", text: "#f1f5f9", chartStyle: 1 },
   adhd_dopamine_balanced: { id: "adhd_dopamine_balanced", name: "Balanced Energy", bgTop: "#09091b", bgBottom: "#020617", borderA: "#22d3ee", text: "#f8fafc", chartStyle: 1 },

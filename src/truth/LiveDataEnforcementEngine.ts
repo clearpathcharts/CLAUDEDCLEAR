@@ -98,7 +98,7 @@ export class LiveDataEnforcementEngine {
           if (repeatedCount >= 40) {
             return {
               valid: false,
-              message: `CRITICAL INTEGRITY VIOLATION: Channel ${tick.symbol} has duplicate constant quotes, signaling stagnant simulation fallback.`
+              message: `CRITICAL INTEGRITY VIOLATION: Channel ${tick.symbol} has duplicate constant quotes, indicating stagnant simulation fallback.`
             };
           }
           isRepeatedValue = true;

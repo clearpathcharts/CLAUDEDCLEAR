@@ -47,7 +47,7 @@ export const CEO_DAILY_COLOR_ROWS: readonly {
   { element: "Price Labels", name: "Bright White", hex: CEO_DAILY_TRADING_COLORS.priceLabels },
   { element: "Horizontal Support", name: "Electric Cyan", hex: CEO_DAILY_TRADING_COLORS.horizontalSupport },
   { element: "Resistance Line", name: "Laser Pink", hex: CEO_DAILY_TRADING_COLORS.resistanceLine },
-  { element: "Alert Line", name: "Signal Yellow", hex: CEO_DAILY_TRADING_COLORS.alertLine },
+  { element: "Alert Line", name: "Bright Yellow", hex: CEO_DAILY_TRADING_COLORS.alertLine },
 ];
 
 /** 11 stops, pure black through pure white. */

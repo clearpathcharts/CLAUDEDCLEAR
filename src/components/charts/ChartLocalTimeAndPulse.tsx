@@ -132,7 +132,7 @@ function showBrowserPulse(symbol: string, interval: ChartPulseInterval) {
   if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
   try {
     new Notification(`ClearPath · ${symbol} · ${interval}m`, {
-      body: `Educational chart snapshot you asked for. Not a trade signal.`,
+      body: `Educational chart snapshot you asked for. Not a trade recommendation.`,
       tag: `cpt-pulse-${symbol}-${interval}`,
     });
   } catch {
@@ -303,7 +303,7 @@ export function ChartLocalTimeAndPulse({
       : status.smsConfigured
         ? "Text ready"
         : "Twilio unset — browser alert while this tab is open"
-    : "Educational snapshot · not a trade signal";
+    : "Educational snapshot · not a trade recommendation";
 
   return (
     <div

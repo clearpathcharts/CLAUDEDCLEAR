@@ -199,7 +199,7 @@ function buildFallbackLesson(
   const topic = lessonTitle.replace(/\s+/g, ' ').trim();
   const angle = angleForLesson(lessonId);
   return {
-    summary: `${topic} (${schoolName} · ${unitTitle}) is a ClearPath Education chapter on ${angle}. Not a trade signal. Missing live cells stay DATA UNAVAILABLE.`,
+    summary: `${topic} (${schoolName} · ${unitTitle}) is a ClearPath Education chapter on ${angle}. Not a trade recommendation. Missing live cells stay DATA UNAVAILABLE.`,
     sections: [
       {
         heading: `What “${topic}” is in this school`,

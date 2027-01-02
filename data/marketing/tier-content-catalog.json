@@ -157,7 +157,7 @@
         {
           "id": "gold-20s-pattern-overlay",
           "durationSeconds": 20,
-          "hook": "A pattern label is not a trade signal. It is a lesson in structure.",
+          "hook": "A pattern label is not a trade recommendation. It is a lesson in structure.",
           "beats": [
             "Show an unlabeled chart",
             "Enable Pattern Overlay",

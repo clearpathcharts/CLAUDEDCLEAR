@@ -349,7 +349,7 @@ for (const rel of srcFiles) {
     assert.match(text, /briefing-product-tiers/);
     assert.match(text, /DAILY_BRIEFING_BILLING_NOTE/);
     assert.match(text, /DATA UNAVAILABLE/);
-    assert.match(text, /Not a[\s\S]*signal/);
+    assert.match(text, /Not a[\s\S]*recommendation/);
     assert.doesNotMatch(text, /You should buy|Place order/i);
   }
   if (rel === 'src/components/CeoDashboard.tsx') {
@@ -575,7 +575,7 @@ assert.match(desksLib, /openMemberDesk\(\)/);
 assert.doesNotMatch(desksLib, /assign\(pending \? TRADER_DESKS\[pending\]\.href : '\/'\)/);
 
 const inst = fs.readFileSync(path.join(root, 'src/components/desks/institutional/InstitutionalDashboard.tsx'), 'utf8');
-assert.match(inst, /does not evaluate|Not signals|Educational/i);
+assert.match(inst, /does not evaluate|Not trade recommendations|Educational/i);
 
 const heldCss = fs.readFileSync(path.join(root, 'src/components/desks/heldFile.css'), 'utf8');
 assert.match(heldCss, /rt-bento-x/);

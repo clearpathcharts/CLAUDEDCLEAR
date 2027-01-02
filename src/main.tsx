@@ -8,6 +8,7 @@ import { BootErrorBoundary, BootReadySignal } from './components/BootErrorBounda
 import { markBootFailed } from './lib/bootWatchdog';
 import { scheduleForceFreshBuild } from './lib/forceFreshBuild';
 import { installDocumentH1Guard } from './lib/documentH1';
+import { installDocumentEducationalWording } from './lib/documentEducationalWording';
 import App from './App.tsx';
 import './index.css';
 
@@ -21,6 +22,7 @@ if (!rootEl) {
 }
 
 try {
+  installDocumentEducationalWording();
   createRoot(rootEl).render(
     <StrictMode>
       <BootErrorBoundary>

@@ -69,7 +69,7 @@ export default function RiverGeniePanel({
         {
           role: 'assistant',
           content:
-            "Hi — I'm River Genie. Want to build a special indicator? Paste code you already have, or describe what you want (signals, overlays, inputs). I'll write Pine Script you can compile and apply to every ClearPath chart.",
+            "Hi — I'm River Genie. Want to build a special indicator? Paste code you already have, or describe what you want (formations, overlays, inputs). I'll write Pine Script you can compile and apply to every ClearPath chart.",
         },
       ]);
     }

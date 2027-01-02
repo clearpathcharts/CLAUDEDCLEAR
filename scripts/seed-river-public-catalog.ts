@@ -62,10 +62,10 @@ const entries = [
   {
     name: "Gold Bar — ATR Trailing Stop",
     author: "ClearPath",
-    description: "Classic UT-style ATR trailing stop with buy/sell shapes and gold signal bars.",
+    description: "Classic UT-style ATR trailing stop with buy/sell shapes and gold highlighted bars.",
     pineSource: GOLD_BAR,
     pineVersion: 5,
-    tags: ["trend", "atr", "signals", "overlay"],
+    tags: ["trend", "atr", "formations", "overlay"],
   },
   {
     name: "River RSI Panel",
@@ -89,7 +89,7 @@ const entries = [
     description: "Popular UT variant — request.security stripped for River compatibility.",
     pineSource: alphaSource,
     pineVersion: 5,
-    tags: ["community", "atr", "signals"],
+    tags: ["community", "atr", "formations"],
   },
 ];
 

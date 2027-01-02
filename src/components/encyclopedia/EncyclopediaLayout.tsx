@@ -732,7 +732,7 @@ const DxyObservatoryView: React.FC<{ selectFileNode: (f: string) => void }> = ({
           </div>
           <div className="flex flex-col gap-1 text-center">
             <span className="text-xs font-black text-white uppercase tracking-tight">System Liquidity Index</span>
-            <span className="text-[10.5px] text-zinc-500 leading-normal px-2">High DXY signals severe collateral squeezing across offshore dollar networks.</span>
+            <span className="text-[10.5px] text-zinc-500 leading-normal px-2">High DXY indicates severe collateral squeezing across offshore dollar networks.</span>
           </div>
         </div>
       </div>

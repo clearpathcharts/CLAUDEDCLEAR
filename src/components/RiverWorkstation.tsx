@@ -76,8 +76,8 @@ plot(xATRTrailingStop, title="Trailing Stop", color=color.orange, linewidth=2)
 plotshape(buy, title="Buy", style=shape.labelup, location=location.belowbar, color=color.green, text="Buy")
 plotshape(sell, title="Sell", style=shape.labeldown, location=location.abovebar, color=color.red, text="Sell")
 barcolor(buy or sell ? #FFD700 : na)
-alertcondition(buy, title="Long Signal", message="Gold Bar: Long")
-alertcondition(sell, title="Short Signal", message="Gold Bar: Short")
+alertcondition(buy, title="Long Alert", message="Gold Bar: Long")
+alertcondition(sell, title="Short Alert", message="Gold Bar: Short")
 `;
 
 export default function RiverWorkstation() {
@@ -339,7 +339,7 @@ export default function RiverWorkstation() {
             {pendingImport && detectedLang && detectedLang.language !== 'pine' && (
               <div className="bg-[#FFD700]/5 border border-[#FFD700]/30 rounded-xl p-5 space-y-3">
                 <p className="text-[#FFD700] text-xs font-bold uppercase tracking-wider">
-                  Detected: {detectedLang.platform} · {detectedLang.label}
+                  Detected: {detectedLang.language === 'efs' ? 'EFS scripting' : detectedLang.platform} · {detectedLang.label}
                   <span className="text-white/40 font-normal normal-case ml-2">({detectedLang.confidence} confidence)</span>
                 </p>
                 <p className="text-white/50 text-xs">
@@ -484,7 +484,7 @@ export default function RiverWorkstation() {
             <p className="text-white/40 text-sm mb-8 max-w-md mx-auto">
               Your script is compiled and running bar-by-bar on real chart data. Open any chart and toggle
               <span className="text-[#FF007F] font-bold"> MINE </span>
-              to see it — plots, buy/sell shapes and signal-colored candles included.
+              to see it — plots, buy/sell shapes and highlighted candles included.
             </p>
             <button onClick={reset} className="px-8 py-3 bg-white/5 border border-white/10 text-white/50 rounded-xl hover:bg-white/10 transition-all">
               Import Another Indicator

@@ -829,7 +829,7 @@ export default function PoliticalErasView({ selectFileNode, pedagogyMode = 'coll
                 </div>
                 <div className="flex gap-2.5 items-start">
                   <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full shrink-0 mt-1.5" />
-                  <p className="font-semibold"><b className="text-white font-black">Asian Engine (AXY Rise)</b>: A rising AXY signals strong domestic consumer demand across China and Korea, boosting technology import indices.</p>
+                  <p className="font-semibold"><b className="text-white font-black">Asian Engine (AXY Rise)</b>: A rising AXY indicates strong domestic consumer demand across China and Korea, boosting technology import indices.</p>
                 </div>
                 <div className="flex gap-2.5 items-start">
                   <span className="w-1.5 h-1.5 bg-pink-400 rounded-full shrink-0 mt-1.5" />

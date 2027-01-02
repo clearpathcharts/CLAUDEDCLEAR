@@ -68,7 +68,7 @@ export const RIVER_PAGE_CONTENT = {
     wePromise: [
       "These 47 lines converted.",
       "These 3 lines need a manual swap — Genie suggests the fix.",
-      "This is a strategy bot — we import the signal math, not live orders.",
+      "This is a strategy bot — we import the formation calculations, not live orders.",
     ],
     closing:
       "That beats platforms that pretend full compatibility and break on bar 2. INDACREATOR reports honestly — never fake success.",

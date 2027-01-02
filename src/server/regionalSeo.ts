@@ -542,7 +542,7 @@ export const REGIONAL_FX_ENRICHMENTS: RegionalFxEnrichment[] = [
       {
         question: 'Is USD/RUB a major FX pair?',
         answer:
-          'It is typically treated as an exotic / EM pair versus G10 majors. Spreads, session liquidity, and headline sensitivity can differ from EUR/USD or USD/JPY — study structure before treating patterns as signals.',
+          'It is typically treated as an exotic / EM pair versus G10 majors. Spreads, session liquidity, and headline sensitivity can differ from EUR/USD or USD/JPY — study structure before treating patterns as trading instructions.',
       },
       {
         question: 'Does ClearPath execute USD/RUB trades?',
@@ -569,7 +569,7 @@ export const REGIONAL_FX_ENRICHMENTS: RegionalFxEnrichment[] = [
     seoDescription:
       'Study USD/CNY: policy differentials, trade flows, and China-hub education links on ClearPath. Crawlable FX literacy — not brokerage execution.',
     lead:
-      'USD/CNY (and closely watched onshore/offshore renminbi narratives) sits at the intersection of U.S. rates, China growth/policy signals, and global trade flows. ClearPath documents the pair for literacy — not for order routing.',
+      'USD/CNY (and closely watched onshore/offshore renminbi narratives) sits at the intersection of U.S. rates, China growth/policy updates, and global trade flows. ClearPath documents the pair for literacy — not for order routing.',
     type: 'Exotic',
     countries: ['United States', 'China'],
     drivers: [
@@ -639,7 +639,7 @@ export const REGIONAL_FX_ENRICHMENTS: RegionalFxEnrichment[] = [
           'Asia hours often show active yen price discovery. ClearPath’s Japan hub and this pair page give a crawlable path from language landing → drivers → education → chart.',
       },
       {
-        question: 'Is ClearPath giving USD/JPY trade signals?',
+        question: 'Is ClearPath giving USD/JPY trade recommendations?',
         answer:
           'No. Pages explain structure and link to literacy tools. Patterns on a chart are context for learning, not instructions to buy or sell.',
       },

@@ -9,6 +9,7 @@ import {
   type AffectReading,
   type BuddyBondProfile,
 } from './buddyAffect';
+import { EDUCATIONAL_WORDING_RULE, educationalWording } from '../lib/educationalWording';
 import { normalizeConversationBullets } from '../lib/buddyMemory';
 
 async function groqJsonChat(params: {
@@ -111,7 +112,7 @@ export async function extractBuddyGrowth(params: {
     apiKey: params.apiKey,
     model: 'llama-3.1-8b-instant',
     maxTokens: 400,
-    system: `You extract lasting growth signals for a platonic AI buddy.
+    system: `You extract lasting growth observations for a platonic AI buddy.
 Return ONLY JSON:
 {"facts":["short plain facts about the user"],"conversationBullets":["one short recap of THIS turn"],"knownNeuro":["only if user self-disclosed"],"emotionalThemes":["loss","fear",...],"preferredPace":"short|warm|deep|null","likesDayCheckIn":true|false|null,"growthNotes":["short note for future continuity"]}
 Rules:
@@ -121,6 +122,7 @@ Rules:
 - emotionalThemes: stable themes (grief_loss, fear, loneliness, love_care, frustration with learning, etc.)
 - preferredPace / likesDayCheckIn: only if clearly implied or stated; else null
 - Ignore one-off questions with no personal content for facts — still add a conversation bullet if they asked something real.
+- ${EDUCATIONAL_WORDING_RULE}
 - No sexuality. If user asked for sexual content, note fact "Asked for romantic/sexual chat — declined; keep platonic." only if that happened.`,
     user: `User (${params.displayName}) said: "${params.question}"
 Affect read: ${params.affect.primary} @ ${params.affect.intensity}/5 crisis=${params.affect.crisis}`,
@@ -176,7 +178,14 @@ Affect read: ${params.affect.primary} @ ${params.affect.intensity}/5 crisis=${pa
     };
   }
 
-  return { newFacts: facts, conversationBullets, bondPatch };
+  return {
+    newFacts: facts.map(educationalWording),
+    conversationBullets: conversationBullets.map(educationalWording),
+    bondPatch: {
+      ...bondPatch,
+      ...(bondPatch.growthNotes ? { growthNotes: bondPatch.growthNotes.map(educationalWording) } : {}),
+    },
+  };
 }
 
 export function mergeBondProfile(

@@ -124,7 +124,7 @@ function Hub({
     },
     {
       title: "Learning feeds",
-      blurb: "Study RSS and explainers in Media Pantry — information diet, not trade signals.",
+      blurb: "Study RSS and explainers in Media Pantry — information diet, not trade recommendations.",
       icon: Newspaper,
       color: "#FF1493",
       onClick: () => onOpenRoom("pantry"),

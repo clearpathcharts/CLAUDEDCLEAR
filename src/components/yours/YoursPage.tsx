@@ -353,7 +353,7 @@ export default function YoursPageHub() {
       image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=600',
       time: 'Tue, 26 May 2026',
       desc: 'Aid cuts mean eastern DRC has a weaker health system now than it did before the 2018-20 outbreak that killed more than 2,000 people. IRC calls for urgent funding.',
-      longText: 'Aid cuts mean eastern DRC has a weaker health system now than it did before the 2018-20 outbreak that killed more than 2,000 people. IRC calls for urgent funding and coordination to contain epidemic. Suspected cases are rising exponentially, signaling that response logistics must scale immediately.'
+      longText: 'Aid cuts mean eastern DRC has a weaker health system now than it did before the 2018-20 outbreak that killed more than 2,000 people. IRC calls for urgent funding and coordination to contain epidemic. Suspected cases are rising exponentially, indicating that response logistics must scale immediately.'
     },
     {
       id: 'relief-9',

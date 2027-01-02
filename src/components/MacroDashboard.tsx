@@ -131,7 +131,7 @@ export default function MacroDashboard() {
              <div className="text-3xl font-black italic tracking-tighter text-white">
                {hasCurve ? `${(yieldData[2].value - yieldData[0].value).toFixed(2)}%` : <span className="text-sm text-gray-500 not-italic">{UNAVAILABLE}</span>}
              </div>
-             <p className="text-[10px] text-gray-500 font-mono mt-2 uppercase">Critical recession signal indicator</p>
+             <p className="text-[10px] text-gray-500 font-mono mt-2 uppercase">Critical recession indicator</p>
            </div>
 
            <div className="p-6 rounded-3xl bg-indigo-500/5 border border-indigo-500/10 relative overflow-hidden group">

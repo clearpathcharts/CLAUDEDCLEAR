@@ -342,7 +342,7 @@ export function SourceSentinelPanel({ api }: { api: StoreApi }) {
   return (
     <PanelShell
       title="Source Sentinel"
-      subtitle="Watch Fed / SEC / Treasury (and other public pages) — alert only when page text actually changes. Study diffs, never trade signals."
+      subtitle="Watch Fed / SEC / Treasury (and other public pages) — alert only when page text actually changes. Study diffs, never trade recommendations."
       accent="#FF6A00"
     >
       {error && <p className="text-xs text-[#FF1493] mb-3">{error}</p>}

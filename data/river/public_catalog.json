@@ -8,7 +8,7 @@
     "tags": [
       "community",
       "atr",
-      "signals"
+      "formations"
     ],
     "id": "pub-9283055a97703afb-mrr05ckj",
     "fingerprint": "9283055a97703afb",
@@ -50,13 +50,13 @@
   {
     "name": "Gold Bar — ATR Trailing Stop",
     "author": "ClearPath",
-    "description": "Classic UT-style ATR trailing stop with buy/sell shapes and gold signal bars.",
+    "description": "Classic UT-style ATR trailing stop with buy/sell shapes and gold highlighted bars.",
     "pineSource": "//@version=5\nindicator(\"Gold Bar — ATR Trailing Stop\", overlay=true)\na = input.float(1.0, title=\"Sensitivity\")\nc = input.int(10, title=\"ATR Period\")\nxATR = ta.atr(c)\nnLoss = a * xATR\nsrc = close\nvar float xATRTrailingStop = na\nxATRTrailingStop := if src > nz(xATRTrailingStop[1], 0) and src[1] > nz(xATRTrailingStop[1], 0)\n    math.max(nz(xATRTrailingStop[1]), src - nLoss)\nelse if src < nz(xATRTrailingStop[1], 0) and src[1] < nz(xATRTrailingStop[1], 0)\n    math.min(nz(xATRTrailingStop[1]), src + nLoss)\nelse if src > nz(xATRTrailingStop[1], 0)\n    src - nLoss\nelse\n    src + nLoss\nbuy = src > xATRTrailingStop and src[1] <= nz(xATRTrailingStop[1], 0)\nsell = src < xATRTrailingStop and src[1] >= nz(xATRTrailingStop[1], 0)\nplot(xATRTrailingStop, title=\"Trailing Stop\", color=color.orange, linewidth=2)\nplotshape(buy, title=\"Buy\", style=shape.labelup, location=location.belowbar, color=color.green, text=\"Buy\")\nplotshape(sell, title=\"Sell\", style=shape.labeldown, location=location.abovebar, color=color.red, text=\"Sell\")\nbarcolor(buy or sell ? #FFD700 : na)\n",
     "pineVersion": 5,
     "tags": [
       "trend",
       "atr",
-      "signals",
+      "formations",
       "overlay"
     ],
     "id": "pub-9488c56c99b29d41-mrr05cki",

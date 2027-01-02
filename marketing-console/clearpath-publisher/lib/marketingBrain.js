@@ -70,7 +70,7 @@ function buildFaq(topic, intentMeta) {
   return [
     {
       q: `What is ${t}?`,
-      a: `${t} is explained in ClearPath Trader as market education, not a trade signal and not a brokerage. ${TRUTH}`,
+      a: `${t} is explained in ClearPath Trader as market education, not a trade recommendation and not a brokerage. ${TRUTH}`,
     },
     {
       q: `How do I analyze markets without a noisy trading platform?`,
@@ -157,7 +157,7 @@ export function buildBrainPack({ topic, lesson, intent, mediaKind }) {
     {
       channel: "reddit",
       title: `${t} — education, not a broker pitch`,
-      caption: `${body}\n\nCalm market analysis education (not a brokerage). Lesson: ${SITE}\n\nNot a signal service.`,
+      caption: `${body}\n\nCalm market analysis education (not a brokerage). Lesson: ${SITE}\n\nEducational content only.`,
       tags: [],
       capabilities: ["AEO", "EEAT", "SMO"],
     },

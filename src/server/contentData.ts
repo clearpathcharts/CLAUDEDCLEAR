@@ -21,13 +21,13 @@ export const GUIDE_RECORDS: Record<string, GuideRecord> = {
     id: 'macro-spreads',
     title: 'Macro Spreads: Reading Yield Curves & Credit Spreads',
     summary:
-      'A practical guide to macro spreads — the yield curve, credit spreads, and cross-market differentials — and what widening or narrowing spreads signal about growth, risk appetite, and liquidity.',
+      'A practical guide to macro spreads — the yield curve, credit spreads, and cross-market differentials — and what widening or narrowing spreads indicate about growth, risk appetite, and liquidity.',
     keywords: ['yield curve', 'credit spreads', '2s10s', 'inversion', 'high yield spread', 'TED spread', 'macro trading'],
     publishDate: '2026-06-07',
     updatedDate: '2026-07-19',
     content: `### What a "spread" actually measures
 
-A macro spread is the difference between two related interest rates or yields. Because both legs respond to the same underlying economy, the *difference* between them isolates a single signal — growth expectations, default risk, or funding stress — that neither rate shows cleanly on its own.
+A macro spread is the difference between two related interest rates or yields. Because both legs respond to the same underlying economy, the *difference* between them isolates a single factor — growth expectations, default risk, or funding stress — that neither rate shows cleanly on its own.
 
 #### 1. The yield curve (term spreads)
 
@@ -41,7 +41,7 @@ The most watched spread on Earth is the term spread between long-dated and short
 
 Credit spreads measure the extra yield investors demand to hold corporate debt instead of government debt of the same maturity.
 
-*   **Investment-grade (IG) spread:** Compensation for holding high-quality corporate bonds. Normally stable; widening here signals genuine institutional stress.
+*   **Investment-grade (IG) spread:** Compensation for holding high-quality corporate bonds. Normally stable; widening here indicates genuine institutional stress.
 *   **High-yield (HY) spread:** Compensation for holding speculative-grade debt. This is the market's real-time default-risk gauge — HY spreads widen violently in risk-off regimes and compress during liquidity expansions.
 
 A simple rule: equities can rally on hope, but credit spreads rarely lie. When stocks make new highs while high-yield spreads quietly widen, risk appetite is narrower than the index suggests.
@@ -55,13 +55,13 @@ A simple rule: equities can rally on hope, but credit spreads rarely lie. When s
 #### How traders use spreads in practice
 
 1. Track the *direction and speed* of the spread, not its absolute level. A fast 50 basis-point widening in high-yield matters more than a slow 100.
-2. Confirm equity signals against credit. Divergences between stock indices and credit spreads tend to resolve in credit's favor.
+2. Confirm equity formations against credit. Divergences between stock indices and credit spreads tend to resolve in credit's favor.
 3. Watch curve steepening after an inversion. Historically, the recession begins not when the curve inverts but when it *re-steepens* as the central bank starts cutting.`,
     faqs: [
       {
         question: 'What does an inverted yield curve mean for traders?',
         answer:
-          'An inverted curve means short-term rates exceed long-term rates, signaling that monetary policy is restrictive relative to long-run growth expectations. It has preceded most modern recessions, though the lag between inversion and downturn varies from months to over a year.',
+          'An inverted curve means short-term rates exceed long-term rates, indicating that monetary policy is restrictive relative to long-run growth expectations. It has preceded most modern recessions, though the lag between inversion and downturn varies from months to over a year.',
       },
       {
         question: 'Why do credit spreads widen during market stress?',
@@ -199,7 +199,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   { term: 'Beta', definition: 'A measure of how much an asset moves relative to the overall market. Beta above 1.0 means larger swings than the index; below 1.0 means smaller.' },
   { term: 'Bid', definition: 'The highest price a buyer is currently willing to pay for an asset. Market sell orders execute against the bid.' },
   { term: 'Bid-Ask Spread', definition: 'The gap between the best bid and best ask. A core transaction cost and a real-time gauge of liquidity — spreads widen when liquidity is scarce.' },
-  { term: 'Breakout', definition: 'A price move beyond a defined support or resistance level, often accompanied by increased volume, signaling potential trend continuation or initiation.' },
+  { term: 'Breakout', definition: 'A price move beyond a defined support or resistance level, often accompanied by increased volume, indicating potential trend continuation or initiation.' },
   { term: 'Bull Market', definition: 'A sustained rise in prices, typically driven by expanding liquidity, earnings growth, or improving sentiment.' },
   { term: 'Candlestick', definition: 'A chart element encoding open, high, low, and close for a time period. The body shows open-to-close range; wicks show the extremes.' },
   { term: 'Carry Trade', definition: 'Borrowing in a low-yield currency or instrument to invest in a higher-yielding one, profiting from the rate differential while accepting exchange-rate or price risk.' },
@@ -215,7 +215,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   { term: 'Limit Order', definition: 'An order to buy or sell at a specified price or better. Rests in the order book supplying liquidity until filled or cancelled.' },
   { term: 'Liquidation', definition: 'The forced closure of a levered position by a broker or exchange when account equity falls below maintenance margin requirements.' },
   { term: 'Liquidity', definition: 'The ease of transacting in size without moving the price. Deep order books and tight spreads indicate high liquidity.' },
-  { term: 'MACD', definition: 'Moving Average Convergence Divergence — a momentum indicator comparing two exponential moving averages, with a signal line and histogram showing momentum shifts.' },
+  { term: 'MACD', definition: 'Moving Average Convergence Divergence — a momentum indicator comparing two exponential moving averages, with a smoothed average line and histogram showing momentum shifts.' },
   { term: 'Margin', definition: 'Collateral posted to open and maintain a levered position. Initial margin opens the trade; maintenance margin is the minimum to keep it alive.' },
   { term: 'Market Maker', definition: 'A participant that continuously quotes both bid and ask prices, earning the spread while providing liquidity to the market.' },
   { term: 'Market Order', definition: 'An order to buy or sell immediately at the best available price, consuming liquidity from the order book and guaranteeing execution but not price.' },
@@ -234,5 +234,5 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   { term: 'Volatility', definition: 'The magnitude of price fluctuations over time, measured by standard deviation or ATR. Higher volatility means wider price swings and larger position risk.' },
   { term: 'Volume', definition: 'The number of shares, contracts, or units traded in a period. Confirms the conviction behind price moves — breakouts on high volume carry more weight.' },
   { term: 'WACC', definition: 'Weighted Average Cost of Capital — the blended required return across a company\u2019s debt and equity financing, used as the discount rate in DCF valuation.' },
-  { term: 'Yield Curve', definition: 'The plot of government bond yields across maturities. Steep curves signal growth expectations; inverted curves (short rates above long) historically precede recessions.' },
+  { term: 'Yield Curve', definition: 'The plot of government bond yields across maturities. Steep curves indicate growth expectations; inverted curves (short rates above long) historically precede recessions.' },
 ];

@@ -2,6 +2,7 @@
  * C.P.T. Buddy live tools — quote, COT, open charts, where-am-I, encyclopedia.
  * Numbers come only from existing ClearPath feeds. Never invent prices or COT.
  */
+import { EDUCATIONAL_WORDING_RULE, educationalGeneratedText } from '../lib/educationalWording';
 import { getMarketQuote } from './marketDataGateway';
 import { getTwelveDataApiKey } from './secrets';
 import { fetchCftcLegacyHistory } from './cftcCot';
@@ -171,7 +172,7 @@ function compactQuote(symbol: string, data: Record<string, unknown>): Record<str
     previous_close: Number.isFinite(prev) ? prev : null,
     percent_change: Number.isFinite(pct) ? pct : null,
     timestamp: typeof data.timestamp === 'number' ? data.timestamp : null,
-    note: 'Educational last print from ClearPath market gateway. Not a trade signal.',
+    note: 'Educational last print from ClearPath market gateway. Not a trade recommendation.',
   };
 }
 
@@ -235,7 +236,7 @@ export async function executeBuddyTool(
         institutionalFlow: a.institutionalFlow,
         extremeCommercial: a.extremeCommercial,
         extremeLarge: a.extremeLarge,
-        note: 'Official CFTC weekly positioning. Educational. Not a trade signal.',
+        note: 'Official CFTC weekly positioning. Educational. Not a trade recommendation.',
       });
     }
 
@@ -290,7 +291,8 @@ LIVE TOOLS (use them — do not guess numbers):
 
 If they ask a price, COT, what the chart shows, where they are, or what a term/indicator means — call the matching tool before you answer.
 If a tool returns ok:false, say that feed is unavailable. Never invent prices, COT nets, or encyclopedia quotes.
-Educational only. Not a brokerage. Not a signal.
+Educational only. Not a brokerage. For educational study only.
+${EDUCATIONAL_WORDING_RULE}
 `.trim();
 
 export async function runBuddyWithLiveTools(params: {
@@ -335,7 +337,7 @@ export async function runBuddyWithLiveTools(params: {
 
     if (!toolCalls.length) {
       return {
-        answer: text || 'I want to answer you properly — try saying that again in your own words.',
+        answer: educationalGeneratedText(text) || 'I want to answer you properly — try saying that again in your own words.',
         toolsUsed,
       };
     }

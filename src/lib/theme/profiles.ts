@@ -145,7 +145,7 @@ export const themeProfiles: Record<ThemeProfileId, ThemeProfile> = {
   },
   apd_assist: {
     id: "apd_assist",
-    label: "Reduced Signal Load",
+    label: "Reduced Visual Load",
     bgTop: "#08131d",
     bgBottom: "#020617",
     panel: "rgba(8,19,29,0.93)",

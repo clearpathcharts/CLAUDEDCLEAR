@@ -1038,7 +1038,7 @@ export const LightweightCandles = memo(function LightweightCandles({
                 const signalLineData = macdOutput.map((d: any) => ({ time: d.time as Time, value: d.signal }));
 
                 const mLine = addOscillatorSeries({ color: "#2979FF", lineWidth: 2, title: "MACD Line" });
-                const sLine = addOscillatorSeries({ color: "#FF6D00", lineWidth: 2, title: "Signal Line" });
+                const sLine = addOscillatorSeries({ color: "#FF6D00", lineWidth: 2, title: "Smoothed Average" });
                 mLine.setData(macdLineData);
                 sLine.setData(signalLineData);
               }
@@ -1154,7 +1154,7 @@ export const LightweightCandles = memo(function LightweightCandles({
                 addOscillatorSeries({ color, lineWidth: 2, title: indAbbr }).setData(
                   multi.map((d: any) => ({ time: d.time as Time, value: d[primaryKey] }))
                 );
-                addOscillatorSeries({ color: "#FF6D00", lineWidth: 1, title: `${indAbbr} signal` }).setData(
+                addOscillatorSeries({ color: "#FF6D00", lineWidth: 1, title: `${indAbbr} smoothed average` }).setData(
                   multi.map((d: any) => ({ time: d.time as Time, value: d[secondaryKey] }))
                 );
               }

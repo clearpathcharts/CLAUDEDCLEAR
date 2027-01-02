@@ -1146,7 +1146,7 @@ ${metaGrid([
 <h2>How to study this</h2>
 <p>${escapeHtml(lesson.body)}</p>
 <p>${escapeHtml(lesson.neuroHint)}</p>
-<p>This is a literacy drill, not a trade signal. Missing vendor cells stay DATA UNAVAILABLE.</p>
+<p>This is a literacy drill, not a trade recommendation. Missing vendor cells stay DATA UNAVAILABLE.</p>
 ${relatedLinksSection('Concept wiki', wikiCards)}
 <p><a href="/literacy/${track.id}">← ${escapeHtml(track.title)}</a> · <a href="/literacy">Literacy OS</a></p>
 </article>`;
@@ -1953,7 +1953,7 @@ ${metaGrid([
 <article>
 <h2>Market context</h2>
 <p>${escapeHtml(c.description || '')}</p>
-<p>Commodity prices are driven by physical supply, inventories, shipping, and the dollar’s path — study those forces before treating any chart pattern as a signal.</p>
+<p>Commodity prices are driven by physical supply, inventories, shipping, and the dollar’s path — study those forces before treating any chart pattern as a trading instruction.</p>
 ${affected.length ? `<h2>Common drivers</h2>${listHtml(affected)}` : ''}
 <h2>Related study</h2>
 <ul>

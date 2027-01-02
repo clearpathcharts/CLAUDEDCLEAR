@@ -123,7 +123,12 @@ export function createPublicMarketingRouter(): Router {
       version: catalog.version,
       updated: catalog.updated,
       scope: catalog.scope,
-      byCategory: chartPlatformCompetitorsByCategory(),
+      byCategory: chartPlatformCompetitorsByCategory()
+        .map((group) => ({
+          ...group,
+          competitors: group.competitors.filter((competitor) => competitor.id !== 'esignal'),
+        }))
+        .filter((group) => group.competitors.length > 0),
     });
   });
 

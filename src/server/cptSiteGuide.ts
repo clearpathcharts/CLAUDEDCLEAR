@@ -68,7 +68,7 @@ Profile guide (id → friendly label → when to suggest it):
 3. dyslexia_readable → "Reading Support" — Stronger contrast and clearer candle color separation to make the chart easier to read.
 4. dyscalculia_numeric_relief → "Numeric Relief" — Lower visual density and wider spacing so price action feels less number-heavy.
 5. visual_processing_safe → "Visual Ease" — Soft contrast, motion off, low glow. Helpful when busy graphics are hard to process.
-6. apd_assist → "Reduced Signal Load" — Medium density with clearer up/down color split; less "noise" feeling.
+6. apd_assist → "Reduced Visual Load" — Medium density with clearer up/down color split; less "noise" feeling.
 7. executive_function_support → "Task Structure" — Clear, structured colors and wide spacing so the chart feels organized.
 8. motor_friendly → "Large Target Mode" — Wider spacing, motion off — easier hit targets and less twitchy UI.
 9. adhd_dopamine_balanced → "Balanced Energy" — Cyan/pink energy with medium glow and normal motion — engaging but not chaotic.
@@ -128,7 +128,7 @@ Open ENCYCLOPEDIA OF INDICATORS (or /indicators).
 - MEMBERSHIPS: compare plans and join options.
 - PROFILE: account / biography settings.
 - NEWS: reading feed for updates.
-- SENTINEL: platform checks / integrity status — not a trading signal tool.
+- SENTINEL: platform checks / integrity status — not a trading recommendation tool.
 - Y.W.C.: community / yours hub content.
 - There is no FOUNDERS tab anymore (removed — do not send users there).
 

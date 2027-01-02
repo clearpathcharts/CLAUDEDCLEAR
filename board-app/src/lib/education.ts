@@ -22,8 +22,8 @@ export const LESSONS: Lesson[] = [
     body: [
       "Each candle summarizes a time window: the body spans open to close; wicks mark the extremes.",
       "A green (or teal) body usually means close above open; red means close below open — conventions vary by desk theme.",
-      "Long wicks with small bodies often signal rejection: buyers or sellers pushed hard, then gave ground back.",
-      "ClearPath treats candles as learning objects first — not trade signals. Context (desk, timeframe, instrument) comes before any decision.",
+      "Long wicks with small bodies often indicate rejection: buyers or sellers pushed hard, then gave ground back.",
+      "ClearPath treats candles as learning objects first — not trade recommendations. Context (desk, timeframe, instrument) comes before any decision.",
     ],
   },
   {
